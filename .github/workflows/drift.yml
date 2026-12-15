@@ -50,5 +50,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
+      - name: Vänta tills artefakten syns (GitHub listar den med fördröjning)
+        run: sleep 30
       - id: deploy
         uses: actions/deploy-pages@v4
