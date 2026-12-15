@@ -6,6 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#002554">
 <title>Oddsmodellen</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/ikon-180.png">
+<meta name="apple-mobile-web-app-title" content="Oddsmodellen">
+<meta property="og:image" content="https://helbig75.github.io/oddsmodellen/img/ikon-512.png">
 <meta name="claude:search" content="Mobilapp för värdespel i fotboll (1X2) i tio europeiska ligor. Visar marknadens rättvisa odds, bästa odds hos svenska spelbolag, lägsta odds att ta och ett insatsförslag, färgkodat efter värdet. Flikar för spel, alla matcher, facit med CLV och kalibrering samt en hjälpsida om ansvarsfullt spel. Liknar en spelkupong eller en oddsjämförelsesajt.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
@@ -33,7 +37,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--sky) 0 72%,var(--gold) 72% 88%,var(--red) 88%)}
 #top .wrap{padding-bottom:23px}
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-h1{flex:1 1 auto;font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.brand{flex:1 1 auto;display:flex;align-items:center;gap:12px}
+.av{flex:none;width:clamp(50px,13vw,62px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:end center;background:radial-gradient(circle at 72% 22%,var(--sky),#0b4a8c 68%);box-shadow:0 0 0 2px var(--gold),0 8px 18px rgba(0,8,30,.45)}
+.av img{width:96%;height:auto;margin-bottom:-3%}
+h1{font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
 .acts{display:flex;gap:8px;flex:none}
 .ib{min-height:44px;min-width:44px;white-space:nowrap;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;padding:0 14px;font-weight:600;font-size:15px}
 .ib:active{background:rgba(255,255,255,.15)}
@@ -130,7 +137,11 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
 footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer a{color:inherit}
 .sig{flex-basis:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
-.sig .mono{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800;font-size:19px;letter-spacing:-.02em;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
+.sig .mascot{height:132px;width:auto;margin-bottom:6px;filter:drop-shadow(0 10px 12px rgba(0,10,35,.28));transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.sig:hover .mascot{transform:rotate(-4deg) scale(1.03)}
+.sig .rule{width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--sky) 0 60%,var(--gold) 60% 82%,var(--red) 82%)}
+.empty h2{color:var(--ink);margin-top:0}
+.empty .pal{display:block;height:150px;width:auto;margin:4px auto 14px;filter:drop-shadow(0 10px 12px rgba(0,10,35,.25))}
 .sig .by{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
 .sig .name{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1}
 .sig .name i{font-style:normal;color:var(--deep);font-weight:600}
@@ -141,7 +152,7 @@ footer a{color:inherit}
 <body>
 <div id="banner"><div class="wrap"><span>Exempeldata, inte riktiga matcher.</span><button id="exitDemo">Avsluta exempel</button></div></div>
 <header id="top"><div class="wrap">
- <div class="hd"><h1>Oddsmodellen</h1><div class="acts"><button id="share" class="ib" aria-label="Dela appen">Dela</button><button id="refresh" class="ib" aria-label="Läs in på nytt">Uppdatera</button></div></div>
+ <div class="hd"><div class="brand"><span class="av"><img src="img/apa-huvud.png" alt="" width="128" height="98"></span><h1>Oddsmodellen</h1></div><div class="acts"><button id="share" class="ib" aria-label="Dela appen">Dela</button><button id="refresh" class="ib" aria-label="Läs in på nytt">Uppdatera</button></div></div>
  <div id="status">Laddar …</div>
  <div id="hero" aria-live="polite"></div>
 </div></header>
@@ -154,7 +165,7 @@ footer a{color:inherit}
 </div></nav>
 <main class="wrap" id="view"></main>
 <footer><div class="wrap"><span>18+. Spel kan vara beroendeframkallande.</span><span>Stödlinjen: 020-81 91 00, <a href="https://www.stodlinjen.se" rel="noopener">stodlinjen.se</a></span><span>Spelpaus: <a href="https://www.spelpaus.se" rel="noopener">spelpaus.se</a></span>
- <div class="sig"><span class="mono" aria-hidden="true">H</span><span class="by">Produced by</span><span class="name">Helbig <i>· 2026</i></span></div></div></footer>
+ <div class="sig"><img class="mascot" src="img/apa.png" alt="Oddsmodellens maskot: en apa i blårandig tröja och solglasögon" width="159" height="257" loading="lazy"><span class="rule" aria-hidden="true"></span><span class="by">Produced by</span><span class="name">Helbig <i>· 2026</i></span></div></div></footer>
 <div id="toast" role="status"></div>
 <script src="data.js" onerror="void 0"></script>
 <script>
@@ -238,7 +249,7 @@ function slip(m,d){
 const legend=d=>`<div class="legend"><span class="t tS">Starkt ≥ ${pct(d.strong_threshold)}</span><span class="t tV">Värde ≥ ${pct(d.value_threshold)}</span><span class="t tN">Nära, under ${pct(d.value_threshold)}</span></div>`;
 
 function emptyNoData(){
- return `<div class="empty"><p>Inga kommande matcher just nu.</p><p class="note">Nya odds hämtas tisdag, fredag och lördag morgon.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;
+ return `<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><p>Inga kommande matcher just nu.</p><p class="note">Nya odds hämtas tisdag, fredag och lördag morgon.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;
 }
 
 function viewSignals(d){
@@ -246,7 +257,7 @@ function viewSignals(d){
  if(!ms.length)return emptyNoData();
  const sig=ms.filter(m=>m.pick).sort((a,b)=>b.value-a.value);
  const bank=`<div class="bank"><label for="bankIn">Din kassa</label><input id="bankIn" inputmode="numeric" placeholder="t.ex. 2000" value="${state.bank||""}"><span class="note">kr. Ger insatsen i kronor. Sparas bara på din enhet.</span></div>`;
- if(!sig.length)return `<h2>Inga värdespel just nu</h2><p class="note">Inget bästa odds ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Alla ${ms.length} matcher finns under Matcher.</p>`;
+ if(!sig.length)return `<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><h2>Inga värdespel just nu</h2><p>Apan väntar ut marknaden. Att låta bli är också ett bra beslut.</p><p class="note">Inget bästa odds ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Alla ${ms.length} matcher finns under Matcher.</p></div>`;
  return `<h2>${sig.length} ${sig.length===1?"spel":"spel"} med värde</h2>
   <p class="note">Spela bara om ditt bolag ger minst <b>Ta om minst</b>. Oddsen ändras, så kontrollera innan du spelar.</p>${legend(d)}${bank}<div style="height:12px"></div>`
   +sig.map(m=>slip(m,d)).join("");

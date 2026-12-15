@@ -1,4 +1,6 @@
-# Oddsmodellen
+<p align="center"><img src="web/img/apa.png" alt="Oddsmodellens maskot" height="200"></p>
+
+<h1 align="center">Oddsmodellen</h1>
 
 **Hitta spel där spelbolagets odds är högre än matchens verkliga chans. Appen gör räkningen, du fattar beslutet.**
 
