@@ -64,7 +64,7 @@ ALIAS = {
     "Sporting Charleroi": "Charleroi", "Oud-Heverlee Leuven": "Oud-Heverlee Leuven",
     "AZ Alkmaar": "AZ Alkmaar", "Feyenoord": "Feyenoord", "FC Twente": "Twente", "FC Utrecht": "Utrecht",
     "FC Groningen": "Groningen", "Sparta Rotterdam": "Sparta Rotterdam", "NEC Nijmegen": "Nijmegen",
-    "Fenerbahçe": "Fenerbahce", "Beşiktaş": "Besiktas", "İstanbul Başakşehir": "Buyuksehyr",
+    "Fenerbahçe": "Fenerbahce", "Beşiktaş": "Besiktas", "İstanbul Başakşehir": "Buyuksehyr", "Basaksehir": "Buyuksehyr", "Erzurum BB": "Erzurumspor",
 }
 
 
