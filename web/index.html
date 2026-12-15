@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Oddsmodellen</title>
+<meta name="claude:search" content="Mobilapp som visar värdespel i fotboll (1X2) i tio europeiska ligor: marknadens rättvisa odds, bästa odds och lägsta odds att ta, färgkodat efter hur stort värdet är. Flikar för spel, alla matcher och facit med CLV och ROI, samt ett exempelläge. Liknar en enkel oddsjämförelsesajt.">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f3ef,#121211);--card:light-dark(#fff,#1d1d1b);--ink:light-dark(#1b1b19,#eeede9);
+ --mute:light-dark(#6b6964,#a09e97);--line:light-dark(#e2e0d9,#32312e);
+ --s:light-dark(#0e6b3d,#2fa86a);--sInk:#fff;
+ --v:light-dark(#d6f0e0,#1f4632);--vInk:light-dark(#0e5a34,#a6e9c4);
+ --n:light-dark(#efeee9,#2a2a27);--nInk:light-dark(#55534e,#b9b7b0);
+ --neg:light-dark(#b3402e,#ec8a76);--demo:light-dark(#ffe9a8,#4a3b00);--demoInk:light-dark(#4a3800,#ffe9a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+header{padding:calc(14px + env(safe-area-inset-top)) 16px 6px;max-width:720px;margin:0 auto}
+h1{font-size:26px;line-height:1.05;margin:0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fn{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 16px;border-radius:999px;background:var(--s);color:var(--sInk);font-weight:700;text-decoration:none;font-size:15px}
+.rf{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;font-weight:600;font-size:15px}
+.sub{color:var(--mute);font-size:13px;margin-top:4px}
+#banner{background:var(--demo);color:var(--demoInk);font-size:14px;padding:8px 16px;display:flex;justify-content:center;gap:12px;align-items:center}
+#banner button{background:none;border:1px solid currentColor;color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;min-height:32px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;margin:0 auto;padding:6px 12px;gap:6px}
+button{cursor:pointer;font:inherit}
+nav button{min-height:44px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:15px;font-weight:600}
+nav button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--s);outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:12px 16px 48px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:13px}
+.t{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:700;font-size:13px;white-space:nowrap}
+.tS{background:var(--s);color:var(--sInk)}.tV{background:var(--v);color:var(--vInk)}.tN{background:var(--n);color:var(--nInk)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.card.S{border:2px solid var(--s)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.teams{font-weight:650;font-size:17px;margin:2px 0 8px}
+.bet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bet div{background:var(--bg);border-radius:10px;padding:6px 8px}
+.bet b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.bet span{font-size:12px;color:var(--mute)}
+details{margin-top:8px}
+summary{color:var(--mute);font-size:13px;cursor:pointer;min-height:32px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th{font-size:12px;color:var(--mute);font-weight:500;text-align:right;padding:3px 4px}
+td{text-align:right;padding:5px 4px;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,52px);gap:6px;align-items:center}
+.row .o{text-align:center;border-radius:8px;padding:6px 0;font-variant-numeric:tabular-nums;font-size:15px;background:var(--n);color:var(--nInk)}
+.o.S{background:var(--s);color:var(--sInk);font-weight:700}.o.V{background:var(--v);color:var(--vInk);font-weight:700}.o.N{background:var(--n);color:var(--ink)}
+.row small{display:block;color:var(--mute);font-size:12px}
+.mrow{border-top:1px solid var(--line);padding:8px 0}
+.mrow summary{display:block;min-height:0;color:var(--ink);font-size:15px;list-style:none}
+.mrow summary::-webkit-details-marker{display:none}
+.day{font-size:14px;font-weight:700;margin:16px 0 4px;color:var(--mute)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.chips button{flex:none;min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mute)}
+.bar{height:10px;border-radius:5px;background:var(--n);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--s)}
+.pos{color:var(--s)}.neg{color:var(--neg)}
+.note{font-size:14px;color:var(--mute)}
+.empty{text-align:center;padding:36px 12px;color:var(--mute)}
+.btn{min-height:44px;border:0;border-radius:12px;background:var(--s);color:var(--sInk);font-weight:700;padding:0 18px;margin-top:12px}
+h2{font-size:17px;margin:20px 0 8px}
+.help p{margin:0 0 10px}
+</style>
+</head>
+<body>
+<div id="banner" hidden>Exempeldata, inte riktiga matcher <button id="exitDemo">Avsluta</button></div>
+<header><div class="hd"><h1>Oddsmodellen</h1><button id="refresh" class="rf">Uppdatera</button></div><div class="sub" id="updated">Laddar …</div><div class="sub" id="next"></div><a id="fetchNew" class="fn" hidden>Hämta ny omgång nu</a></header>
+<nav><div id="tabs">
+ <button data-tab="signals" class="on">Spel</button>
+ <button data-tab="matches">Matcher</button>
+ <button data-tab="track">Facit</button>
+ <button data-tab="help">Hjälp</button>
+</div></nav>
+<main id="view"></main>
+<script src="data.js" onerror="void 0"></script>
+<script>
+{
+"use strict";
+const OUT=["1","X","2"],KEYS=["H","D","A"];
+const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const state={tab:store.get("om_tab","signals"),league:store.get("om_league","ALL"),data:null,real:null,demo:false};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=(x,d)=>x.toFixed(d).replace(".",",");
+const pct=x=>x==null?"–":num(x*100,0)+" %";
+const sgn=(x,d=1)=>x==null?"–":(x>0?"+":"")+num(x*100,d)+" %";
+const odd=x=>x==null||!isFinite(x)?"–":num(x,2);
+const DAYS=["söndag","måndag","tisdag","onsdag","torsdag","fredag","lördag"];
+const dateObj=d=>new Date(d+"T12:00:00");
+const dayLong=d=>{const t=dateObj(d);return `${DAYS[t.getDay()]} ${t.getDate()}/${t.getMonth()+1}`};
+const dayShort=d=>{const t=dateObj(d);return `${DAYS[t.getDay()].slice(0,3)} ${t.getDate()}/${t.getMonth()+1}`};
+
+// Färgnivå för ett värde: S = stark (≥ stark tröskel), V = värde (≥ tröskel), N = nära (0 till tröskel), "" = inget värde.
+const tier=(v,d)=>v==null||isNaN(v)?"":v>=d.strong_threshold?"S":v>=d.value_threshold?"V":v>0?"N":"";
+const TIER_TXT={S:"Starkt värde",V:"Värde",N:"Nära"};
+const values=m=>m.best.map((o,i)=>o&&m.fair[i]?o*m.fair[i]-1:null);
+const minOdds=(p,d)=>p?(1+d.value_threshold)/p:null;   // lägsta odds som ger värde ≥ tröskeln
+const pickName=(m,k)=>k===0?m.home:k===2?m.away:"Oavgjort";
+
+function allMatches(d){
+ return d.leagues.flatMap(l=>l.matches.map(m=>({...m,league:l.code,leagueName:l.name})))
+  .sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+}
+
+function detail(m,d){
+ const v=values(m);
+ return `<table>
+  <tr><th></th><th>1</th><th>X</th><th>2</th></tr>
+  <tr><td>Rättvis chans</td>${m.fair.map(p=>`<td>${pct(p)}</td>`).join("")}</tr>
+  <tr><td>Rättvist odds</td>${m.fair.map(p=>`<td>${odd(p?1/p:null)}</td>`).join("")}</tr>
+  <tr><td>Lägsta odds att ta</td>${m.fair.map(p=>`<td>${odd(minOdds(p,d))}</td>`).join("")}</tr>
+  <tr><td>Bästa odds</td>${m.best.map(o=>`<td>${odd(o)}</td>`).join("")}</tr>
+  <tr><td>Värde</td>${v.map(x=>`<td class="${x>0?"pos":""}">${sgn(x)}</td>`).join("")}</tr>
+  <tr><td>Snittodds</td>${m.avg.map(o=>`<td>${odd(o)}</td>`).join("")}</tr>
+  <tr><td>Elo (jämförelse)</td>${m.elo.map(p=>`<td>${pct(p)}</td>`).join("")}</tr>
+ </table>`;
+}
+
+function betCard(m,d){
+ const k=KEYS.indexOf(m.pick),t=tier(m.value,d);
+ return `<div class="card ${t}">
+  <div class="meta"><span>${esc(m.leagueName)} · ${dayShort(m.date)}${m.time?" "+esc(m.time):""}</span><span class="t t${t}">${TIER_TXT[t]} ${sgn(m.value)}</span></div>
+  <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>
+  <div class="bet">
+   <div><span>Spela</span><b>${OUT[k]}</b><span>${esc(pickName(m,k))}</span></div>
+   <div><span>Bästa odds</span><b>${odd(m.best[k])}</b></div>
+   <div><span>Ta om minst</span><b>${odd(minOdds(m.fair[k],d))}</b></div>
+  </div>
+  <details><summary>Detaljer</summary>${detail(m,d)}</details>
+ </div>`;
+}
+
+const legend=d=>`<div class="legend"><span class="t tS">Starkt ≥ ${pct(d.strong_threshold)}</span><span class="t tV">Värde ≥ ${pct(d.value_threshold)}</span><span class="t tN">Nära, under ${pct(d.value_threshold)}</span></div>`;
+
+function emptyNoData(){
+ return `<div class="empty">Inga kommande matcher just nu.<br><span class="note">Nästa omgång brukar komma torsdag–fredag.</span><br>
+  <button class="btn" data-demo="1">Visa exempel</button></div>`;
+}
+
+function viewSignals(d){
+ const ms=allMatches(d);
+ if(!ms.length)return emptyNoData();
+ const sig=ms.filter(m=>m.pick).sort((a,b)=>b.value-a.value);
+ if(!sig.length)return `<div class="empty">Inga värdespel i den här omgången.<br><span class="note">Inget bästa odds ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Se fliken Matcher.</span></div>`;
+ return legend(d)+`<p class="note">${sig.length} spel. "Ta om minst" är det lägsta odds ditt spelbolag måste ge för att spelet ska ha värde.</p>`
+  +sig.map(m=>betCard(m,d)).join("");
+}
+
+function matchRow(m,d){
+ const v=values(m);
+ return `<details class="mrow"><summary><div class="row">
+  <div>${esc(m.home)} – ${esc(m.away)}<small>${m.time?esc(m.time)+" · ":""}${esc(m.leagueName)}</small></div>
+  ${m.best.map((o,i)=>`<div class="o ${tier(v[i],d)}">${odd(o)}</div>`).join("")}
+ </div></summary>${detail(m,d)}</details>`;
+}
+
+function viewMatches(d){
+ let ms=allMatches(d);
+ if(!ms.length)return emptyNoData();
+ const ls=[{code:"ALL",name:"Alla"},...d.leagues.filter(l=>l.matches.length)];
+ if(!ls.some(l=>l.code===state.league))state.league="ALL";
+ if(state.league!=="ALL")ms=ms.filter(m=>m.league===state.league);
+ let h=`<div class="chips">${ls.map(l=>`<button data-league="${esc(l.code)}" class="${state.league===l.code?"on":""}">${esc(l.name)}</button>`).join("")}</div>`
+  +legend(d)+`<p class="note">Bästa odds för 1, X och 2. Färgen visar värdet. Tryck på en match för detaljer.</p>`;
+ let last="";
+ for(const m of ms){if(m.date!==last){h+=`<div class="day">${dayLong(m.date)}</div>`;last=m.date}h+=matchRow(m,d)}
+ return h;
+}
+
+function viewTrack(d){
+ const t=d.track,c=v=>v==null?"":v>0?"pos":"neg";
+ let h=`<div class="stats">
+  <div class="stat"><b>${t.n}</b><span>avgjorda spel</span></div>
+  <div class="stat"><b class="${c(t.clv)}">${sgn(t.clv)}</b><span>snitt-CLV</span></div>
+  <div class="stat"><b class="${c(t.roi)}">${sgn(t.roi)}</b><span>ROI</span></div></div>
+  <div class="note">${t.n<300?`${t.n} av 300 spel som krävs för en slutsats`:"Över 300 spel. CLV avgör om fördelen är verklig."}</div>
+  <div class="bar"><i style="width:${Math.min(100,t.n/3)}%"></i></div>
+  <p class="note">Titta främst på CLV. Positiv ROI utan positivt CLV är tur.</p>`;
+ const per=d.leagues.filter(l=>l.track&&l.track.n);
+ if(per.length)h+=`<h2>Per liga</h2><table><tr><th>Liga</th><th>Spel</th><th>CLV</th><th>ROI</th></tr>`+
+  per.map(l=>`<tr><td>${esc(l.name)}</td><td>${l.track.n}</td><td class="${c(l.track.clv)}">${sgn(l.track.clv)}</td><td class="${c(l.track.roi)}">${sgn(l.track.roi)}</td></tr>`).join("")+`</table>`;
+ const hist=d.history||[];
+ h+=`<h2>Senaste spelen</h2>`+(hist.length?`<table><tr><th>Match</th><th>Spel</th><th>CLV</th><th>Vinst</th></tr>`+
+  hist.map(r=>`<tr><td>${dayShort(r.date)}<br>${esc(r.home)}–${esc(r.away)} ${esc(r.result)}</td><td>${OUT[KEYS.indexOf(r.pick)]} @ ${odd(r.odds)}</td>
+   <td class="${c(r.clv)}">${sgn(r.clv)}</td><td class="${c(r.profit)}">${r.profit==null?"–":(r.profit>0?"+":"")+num(r.profit,2)}</td></tr>`).join("")+`</table>`
+  :`<div class="empty">Inga avgjorda spel än. De fylls i när matcherna är spelade.</div>`);
+ return h;
+}
+
+function viewHelp(d){
+ return `<div class="card help">
+  <p><b>Så använder du appen</b><br>1. Öppna <b>Spel</b>. 2. Kolla oddset hos ditt spelbolag. 3. Spela bara om det är minst lika högt som <b>Ta om minst</b>.</p>
+  <p><b>Färgerna</b></p>${legend(d)}
+  <p><b>Ny omgång</b> hämtas automatiskt tisdag, fredag och lördag morgon. Vill du hämta direkt: tryck på "Hämta ny omgång nu", välj "Run workflow" och vänta ungefär 3 minuter. Tryck sedan på Uppdatera.</p>
+  <p><b>Bästa odds</b> kommer från svenska spelbolag (Svenska Spel, Unibet, Betsson, LeoVegas med flera).</p>
+  <p><b>Rättvis chans</b> är marknadens snittodds med bolagens marginal borttagen. I test har den varit bättre än vår egen modell.</p>
+  <p><b>Värde</b> = odds × rättvis chans − 1. Ett spel visas när värdet är minst ${pct(d.value_threshold)}.</p>
+  <p><b>CLV</b> visar om oddset var bättre än stängningsoddset. Positivt CLV över minst 300 spel tyder på en verklig fördel. I historiska test gav signalerna CLV +4,5 % (227 spel).</p>
+  <p><b>Elo</b> visas bara som jämförelse och ger aldrig spelsignal.</p>
+  <p class="note">Kontrollera alltid oddset hos ditt bolag innan du spelar. Spela bara för pengar du har råd att förlora.</p>
+  <button class="btn" data-demo="${state.demo?"0":"1"}">${state.demo?"Avsluta exempel":"Visa exempel"}</button></div>`;
+}
+
+function render(){
+ const d=state.data,v=document.getElementById("view");
+ document.getElementById("banner").hidden=!state.demo;
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===state.tab));
+ if(!d){v.innerHTML=`<div class="empty">Hittar ingen data.<br><button class="btn" data-demo="1">Visa exempel</button></div>`;document.getElementById("updated").textContent="";return}
+ document.getElementById("updated").textContent=state.demo?"Exempel":"Uppdaterad "+d.updated;
+ const ms=allMatches(d);
+ document.getElementById("next").textContent=ms.length?`Omgång: ${dayLong(ms[0].date)} – ${dayLong(ms[ms.length-1].date)}, ${ms.length} matcher`:"Nästa omgång läggs ut oftast torsdag–fredag";
+ v.innerHTML=({signals:viewSignals,matches:viewMatches,track:viewTrack,help:viewHelp}[state.tab]||viewSignals)(d);
+}
+
+function demoData(){
+ const days=n=>{const t=new Date();t.setDate(t.getDate()+n);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+ const mk=(h,a,fair,best,avg,elo,date,time)=>{const v=best.map((o,i)=>o*fair[i]-1),k=v.indexOf(Math.max(...v));
+  return {id:h+a,date,time,home:h,away:a,fair,elo,avg,best,pick:v[k]>=0.01?KEYS[k]:null,value:v[k]}};
+ return {updated:"exempel",value_threshold:0.01,strong_threshold:0.02,track:{n:84,clv:0.038,roi:0.051},
+  leagues:[
+   {code:"E0",name:"Premier League",track:{n:31,clv:0.042,roi:0.12},matches:[
+    mk("Arsenal","Everton",[0.62,0.22,0.16],[1.64,4.40,6.90],[1.58,4.10,6.10],[0.58,0.24,0.18],days(2),"16:00"),
+    mk("Chelsea","Liverpool",[0.36,0.27,0.37],[2.70,3.55,2.62],[2.62,3.45,2.55],[0.40,0.27,0.33],days(3),"17:30"),
+    mk("Fulham","Brentford",[0.44,0.27,0.29],[2.30,3.80,3.40],[2.22,3.55,3.30],[0.46,0.26,0.28],days(2),"16:00")]},
+   {code:"SP1",name:"La Liga",track:{n:28,clv:0.035,roi:-0.04},matches:[
+    mk("Sevilla","Betis",[0.41,0.29,0.30],[2.52,3.45,3.40],[2.40,3.30,3.25],[0.44,0.28,0.28],days(3),"21:00"),
+    mk("Getafe","Girona",[0.33,0.31,0.36],[3.00,3.25,2.80],[2.95,3.15,2.70],[0.35,0.30,0.35],days(2),"14:00")]},
+   {code:"D1",name:"Bundesliga",track:{n:25,clv:0.036,roi:0.07},matches:[
+    mk("Freiburg","Mainz",[0.47,0.27,0.26],[2.18,3.70,4.05],[2.10,3.55,3.75],[0.45,0.27,0.28],days(2),"15:30")]}],
+  history:[
+   {date:days(-4),home:"Brighton",away:"Wolves",pick:"H",odds:1.95,result:"2–0",clv:0.05,profit:0.95},
+   {date:days(-4),home:"Valencia",away:"Osasuna",pick:"D",odds:3.40,result:"1–2",clv:0.02,profit:-1},
+   {date:days(-5),home:"Köln",away:"Bochum",pick:"A",odds:4.10,result:"1–1",clv:-0.01,profit:-1}]};
+}
+
+function prep(d){if(d)d.leagues.forEach(l=>l.matches.forEach(m=>{if(m.pick&&!(m.value>=d.value_threshold))m.pick=null}));return d}
+function setDemo(on){state.demo=on;state.data=on?prep(demoData()):state.real;try{history.replaceState(null,"",on?"#demo":location.pathname+location.search)}catch(e){}render()}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.tab){state.tab=b.dataset.tab;store.set("om_tab",state.tab);scrollTo(0,0)}
+ else if(b.dataset.league){state.league=b.dataset.league;store.set("om_league",state.league)}
+ else if(b.dataset.demo){setDemo(b.dataset.demo==="1");return}
+ else if(b.id==="exitDemo"){setDemo(false);return}
+ else if(b.id==="refresh"){b.textContent="Hämtar …";location.reload();return}
+ else return;
+ render();
+});
+addEventListener("hashchange",()=>setDemo(location.hash==="#demo"));
+
+(async()=>{
+ // På GitHub Pages: länk till körningen som hämtar ny data (tryck "Run workflow" där).
+ if(location.hostname.endsWith("github.io")){const u=location.hostname.split(".")[0],r=location.pathname.split("/")[1]||"oddsmodellen",a=document.getElementById("fetchNew");a.href=`https://github.com/${u}/${r}/actions/workflows/drift.yml`;a.hidden=false}
+ if(window.ODDS)state.real=window.ODDS;
+ else{try{state.real=await(await fetch("data.json",{cache:"no-store"})).json()}catch(e){state.real=null}}
+ prep(state.real);
+ setDemo(location.hash==="#demo");
+})();
+}
+</script>
+</body>
+</html>

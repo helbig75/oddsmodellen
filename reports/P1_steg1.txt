@@ -1,0 +1,31 @@
+STEG 1 – P1   (2026-12-15)
+Matcher: 3491  säsonger: 12
+(a) Dubbletter: 0  -> OK
+(b) Lagnamn per säsong (lag som bara finns i en säsong kan vara stavfel):
+    32 lag totalt. En säsong: Academica, Academico Viseu, Uniao Madeira
+    Namn med konstiga mellanslag: inga
+(c) Saknade värden (spelade matcher):
+    date         0 (0.0%)
+    hg           0 (0.0%)
+    ag           0 (0.0%)
+    hst        612 (17.5%)
+    ast        612 (17.5%)
+    open_h      17 (0.5%)
+    close_h     17 (0.5%)
+    Oddskälla per säsong:
+    odds_src  avg  none  pinnacle
+    season                       
+    1516        0     1       305
+    1617        0     1       305
+    1718        0     7       299
+    1819        0     8       298
+    1920        1     0       305
+    2021        1     0       305
+    2122        0     0       306
+    2223        0     0       306
+    2324        1     0       305
+    2425        0     0       306
+    2526      153     0       153
+    2627      125     0         0
+(d) Öppnings- och stängningsodds i separata kolumner: OK
+Kommande matcher i filen (används bara för prognos): 0

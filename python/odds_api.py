@@ -1,0 +1,184 @@
+"""Kommande matcher och odds från The Odds API (gratisnivån).
+
+Kör:  python odds_api.py ALLA        (nyckeln läses från miljövariabeln ODDS_API_KEY)
+
+Skriver data/<LIGA>_api_fixtures.csv i samma format som manual_fixtures, som
+step5_drift.py läser in. Rättvist pris = snittet av alla bolag i regionerna se+eu.
+Bästa odds = högsta oddset bland svenska bolag (regionen se). Signalen gäller alltså
+odds du faktiskt kan spela till.
+
+LAG: PROJEKTET FÅR ALDRIG KOSTA PENGAR (se CLAUDE.md, grundregel 6).
+- Bara gratisnivån (500 krediter/mån) används, och inget betalkort registreras.
+- Ett anrop kostar 1 kredit per region och marknad. Här: 2 regioner × 1 marknad = 2 per liga.
+- Före varje anrop kontrolleras att förbrukningen stannar under MAX_PER_MONTH (400).
+  Annars stoppas körningen. Marginalen på 100 krediter skyddar mot felräkning.
+- Endpointen /sports är gratis och används för att läsa kvoten innan något kostar.
+"""
+import csv
+import difflib
+import os
+import re
+import sys
+import unicodedata
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import requests
+
+HERE = Path(__file__).parent
+REPORTS = HERE.parent / "reports"
+API = "https://api.the-odds-api.com/v4"
+REGIONS = "se,eu"            # 2 krediter per liga
+COST_PER_CALL = 2
+MAX_PER_MONTH = 400          # hård gräns, långt under gratisnivåns 500
+SWEDISH = {"atg_se", "betinia_se", "betmgm_se", "betsson", "campobet_se", "expekt_se", "hajper_se",
+           "leovegas_se", "mrgreen_se", "nordicbet", "sport888_se", "svenskaspel_se", "unibet_se"}
+DAYS_AHEAD = 8
+SPORT = {"E0": "soccer_epl", "E1": "soccer_efl_champ", "SP1": "soccer_spain_la_liga",
+         "I1": "soccer_italy_serie_a", "D1": "soccer_germany_bundesliga", "F1": "soccer_france_ligue_one",
+         "P1": "soccer_portugal_primeira_liga", "N1": "soccer_netherlands_eredivisie",
+         "B1": "soccer_belgium_first_div", "T1": "soccer_turkey_super_league"}
+# Namn i The Odds API -> namn i football-data. Övriga matchas automatiskt (likhet).
+ALIAS = {
+    "Manchester United": "Man United", "Manchester City": "Man City", "Nottingham Forest": "Nott'm Forest",
+    "Wolverhampton Wanderers": "Wolves", "Newcastle United": "Newcastle", "Tottenham Hotspur": "Tottenham",
+    "Brighton and Hove Albion": "Brighton", "West Ham United": "West Ham", "Leeds United": "Leeds",
+    "Sheffield Wednesday": "Sheffield Weds", "Sheffield United": "Sheffield United", "Queens Park Rangers": "QPR",
+    "West Bromwich Albion": "West Brom", "Preston North End": "Preston", "Oxford United": "Oxford",
+    "Athletic Bilbao": "Ath Bilbao", "Atlético Madrid": "Ath Madrid", "Atletico Madrid": "Ath Madrid",
+    "Real Sociedad": "Sociedad", "Celta Vigo": "Celta", "Rayo Vallecano": "Vallecano", "Espanyol": "Espanol",
+    "Real Betis": "Betis", "Deportivo Alavés": "Alaves", "Alavés": "Alaves", "Real Oviedo": "Oviedo",
+    "Borussia Dortmund": "Dortmund", "Borussia Monchengladbach": "M'gladbach", "Bayer Leverkusen": "Leverkusen",
+    "Eintracht Frankfurt": "Ein Frankfurt", "FC St. Pauli": "St Pauli", "1. FC Köln": "FC Koln",
+    "1. FC Heidenheim": "Heidenheim", "TSG Hoffenheim": "Hoffenheim", "VfL Wolfsburg": "Wolfsburg",
+    "VfB Stuttgart": "Stuttgart", "FSV Mainz 05": "Mainz", "Werder Bremen": "Werder Bremen",
+    "Hamburger SV": "Hamburg", "Union Berlin": "Union Berlin", "RB Leipzig": "RB Leipzig",
+    "Paris Saint Germain": "Paris SG", "Paris Saint-Germain": "Paris SG", "AS Monaco": "Monaco",
+    "Olympique Lyonnais": "Lyon", "Olympique Marseille": "Marseille", "Stade Rennais": "Rennes",
+    "Inter Milan": "Inter", "AC Milan": "Milan", "AS Roma": "Roma", "Hellas Verona": "Verona",
+    "Sporting Lisbon": "Sp Lisbon", "Sporting CP": "Sp Lisbon", "FC Porto": "Porto", "Sporting Braga": "Sp Braga",
+    "Vitória SC": "Guimaraes", "Vitoria Guimaraes": "Guimaraes",
+    "Union Saint-Gilloise": "St. Gilloise", "Royal Antwerp": "Antwerp", "Standard Liège": "Standard",
+    "Sporting Charleroi": "Charleroi", "Oud-Heverlee Leuven": "Oud-Heverlee Leuven",
+    "AZ Alkmaar": "AZ Alkmaar", "Feyenoord": "Feyenoord", "FC Twente": "Twente", "FC Utrecht": "Utrecht",
+    "FC Groningen": "Groningen", "Sparta Rotterdam": "Sparta Rotterdam", "NEC Nijmegen": "Nijmegen",
+    "Fenerbahçe": "Fenerbahce", "Beşiktaş": "Besiktas", "İstanbul Başakşehir": "Buyuksehyr",
+}
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\b(fc|afc|cf|sc|ac|as|ss|sv|vfl|vfb|tsg|fk|sk|cd|ud|rc|club|de|calcio)\b", " ", s)
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def team_matcher(known):
+    """Funktion som översätter ett API-namn till ett football-data-namn, eller None."""
+    by_norm = {norm(k): k for k in known}
+
+    def match(name):
+        if name in known:
+            return name
+        if ALIAS.get(name) in known:
+            return ALIAS[name]
+        n = norm(name)
+        if n in by_norm:
+            return by_norm[n]
+        hit = difflib.get_close_matches(n, list(by_norm), n=1, cutoff=0.75)
+        if hit:
+            return by_norm[hit[0]]
+        for k_norm, k in by_norm.items():        # t.ex. "brentford" i "brentford fc"
+            if len(k_norm) >= 4 and (k_norm in n or n in k_norm):
+                return k
+        return None
+    return match
+
+
+def quota(key):
+    """Kvoten läses från gratis-endpointen /sports (kostar inget)."""
+    r = requests.get(f"{API}/sports", params={"apiKey": key}, timeout=30)
+    r.raise_for_status()
+    return int(r.headers.get("x-requests-used", 0)), int(r.headers.get("x-requests-remaining", 0))
+
+
+def fetch(key, lg):
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    r = requests.get(f"{API}/sports/{SPORT[lg]}/odds", timeout=30, params={
+        "apiKey": key, "regions": REGIONS, "markets": "h2h", "oddsFormat": "decimal",
+        "commenceTimeFrom": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "commenceTimeTo": (now + timedelta(days=DAYS_AHEAD)).strftime("%Y-%m-%dT%H:%M:%SZ")})
+    r.raise_for_status()
+    return r.json(), int(r.headers.get("x-requests-used", 0))
+
+
+def rows(events, match):
+    out, missing = [], set()
+    tz = ZoneInfo("Europe/Stockholm")
+    for ev in events:
+        h, a = match(ev["home_team"]), match(ev["away_team"])
+        if h is None or a is None or h == a:
+            missing |= {n for n, m in ((ev["home_team"], h), (ev["away_team"], a)) if m is None}
+            continue
+        allp, sep = {0: [], 1: [], 2: []}, {0: [], 1: [], 2: []}
+        for bk in ev.get("bookmakers", []):
+            for mk in bk.get("markets", []):
+                if mk.get("key") != "h2h":
+                    continue
+                price = {o["name"]: o["price"] for o in mk["outcomes"]}
+                trio = [price.get(ev["home_team"]), price.get("Draw"), price.get(ev["away_team"])]
+                if any(p is None or p <= 1 for p in trio):
+                    continue
+                for i, p in enumerate(trio):
+                    allp[i].append(p)
+                    if bk["key"] in SWEDISH:
+                        sep[i].append(p)
+        if len(allp[0]) < 3 or not sep[0]:      # för få bolag för ett pålitligt snitt
+            continue
+        t = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")).astimezone(tz)
+        out.append({"date": t.strftime("%Y-%m-%d"), "time": t.strftime("%H:%M"), "home": h, "away": a,
+                    **{f"odds_{k}": round(sum(allp[i]) / len(allp[i]), 3) for i, k in enumerate("hda")},
+                    **{f"best_{k}": max(sep[i]) for i, k in enumerate("hda")},
+                    "n_books": len(allp[0]), "n_se": len(sep[0])})
+    return out, sorted(missing)
+
+
+def main(leagues):
+    key = os.environ.get("ODDS_API_KEY", "").strip()
+    if not key:
+        return "ODDS_API_KEY saknas. Inga odds hämtades (kostar inget)."
+    used, remaining = quota(key)
+    lines = [f"Kvot före: använt {used}, kvar {remaining}. Gräns i projektet: {MAX_PER_MONTH}/mån."]
+    for lg in leagues:
+        # LAG: aldrig överskrida gränsen. Räkna med full kostnad innan anropet görs.
+        if used + COST_PER_CALL > MAX_PER_MONTH or remaining - COST_PER_CALL < 100:
+            lines.append(f"{lg}: STOPP – månadens gräns nådd ({used} använt). Inget hämtat.")
+            continue
+        hist = pd.read_csv(HERE / "data" / f"{lg}_matches.csv", usecols=["season", "home", "away"])
+        hist = hist[hist["season"] >= sorted(hist["season"].unique())[-2]]   # lag från de två senaste säsongerna
+        known = set(hist["home"]) | set(hist["away"])
+        events, used_after = fetch(key, lg)
+        spent = max(used_after - used, 0)
+        used, remaining = used + spent, remaining - spent
+        out, missing = rows(events, team_matcher(known))
+        f = HERE / "data" / f"{lg}_api_fixtures.csv"
+        cols = ["date", "time", "home", "away", "odds_h", "odds_d", "odds_a", "best_h", "best_d", "best_a",
+                "n_books", "n_se"]
+        with open(f, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=cols)
+            w.writeheader()
+            w.writerows(out)
+        lines.append(f"{lg}: {len(out)} matcher" + (f" | okända lag: {missing}" if missing else ""))
+    lines.append(f"Kvot efter: använt {used}.")
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    arg = sys.argv[1] if len(sys.argv) > 1 else "ALLA"
+    lg = list(SPORT) if arg.upper() == "ALLA" else arg.split(",")
+    txt = f"{datetime.now():%Y-%m-%d %H:%M}\n" + main(lg)
+    REPORTS.mkdir(exist_ok=True)
+    (REPORTS / "odds_api.txt").write_text(txt, encoding="utf-8")
+    print(txt)

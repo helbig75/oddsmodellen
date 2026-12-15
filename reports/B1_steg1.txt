@@ -1,0 +1,31 @@
+STEG 1 – B1   (2026-12-15)
+Matcher: 3171  säsonger: 12
+(a) Dubbletter: 0  -> OK
+(b) Lagnamn per säsong (lag som bara finns i en säsong kan vara stavfel):
+    28 lag totalt. En säsong: Beveren, Lommel SK, RWD Molenbeek, Mouscron-Peruwelz
+    Namn med konstiga mellanslag: inga
+(c) Saknade värden (spelade matcher):
+    date         0 (0.0%)
+    hg           0 (0.0%)
+    ag           0 (0.0%)
+    hst        486 (15.3%)
+    ast        486 (15.3%)
+    open_h      12 (0.4%)
+    close_h     12 (0.4%)
+    Oddskälla per säsong:
+    odds_src  avg  none  pinnacle
+    season                       
+    1516        0     0       240
+    1617        0     9       231
+    1718        0     2       238
+    1819        0     1       239
+    1920        0     0       232
+    2021        1     0       305
+    2122        1     0       305
+    2223        2     0       304
+    2324        0     0       312
+    2425        1     0       311
+    2526      215     0        96
+    2627      126     0         0
+(d) Öppnings- och stängningsodds i separata kolumner: OK
+Kommande matcher i filen (används bara för prognos): 0

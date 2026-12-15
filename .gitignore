@@ -1,0 +1,13 @@
+# Privat eller lokalt – laddas inte upp till det publika repot
+CLAUDE.md
+LOGG.md
+INSTRUKTION.md
+README_DRIFT.md
+app/
+tools/
+**/__pycache__/
+.pytest_cache/
+.claude/
+python/data/E0_bets.csv
+python/data/*predictions.csv
+python/data/*xg*.csv

@@ -1,0 +1,31 @@
+STEG 1 – F1   (2026-12-15)
+Matcher: 3983  säsonger: 12
+(a) Dubbletter: 0  -> OK
+(b) Lagnamn per säsong (lag som bara finns i en säsong kan vara stavfel):
+    34 lag totalt. En säsong: Ajaccio, Ajaccio GFCO, Le Mans, Nancy
+    Namn med konstiga mellanslag: inga
+(c) Saknade värden (spelade matcher):
+    date         0 (0.0%)
+    hg           0 (0.0%)
+    ag           0 (0.0%)
+    hst          1 (0.0%)
+    ast          1 (0.0%)
+    open_h       6 (0.2%)
+    close_h      6 (0.2%)
+    Oddskälla per säsong:
+    odds_src  avg  none  pinnacle
+    season                       
+    1516        0     0       380
+    1617        0     2       378
+    1718        0     3       377
+    1819        0     1       379
+    1920        0     0       279
+    2021        2     0       378
+    2122        0     0       380
+    2223        0     0       380
+    2324        0     0       306
+    2425        0     0       306
+    2526      153     0       153
+    2627      126     0         0
+(d) Öppnings- och stängningsodds i separata kolumner: OK
+Kommande matcher i filen (används bara för prognos): 0

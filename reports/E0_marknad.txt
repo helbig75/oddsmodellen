@@ -1,0 +1,13 @@
+E0: Tillför Elo något utöver öppningsoddsen? 3950 testmatcher, säsong 1617–2627, säsongsvis walk-forward.
+
+Modell                 Log loss  Spel 5 %     ROI     CLV     ±
+elo                      0.9762      2930   -6.9%   -2.9%  0.2%
+marknad                  0.9588      1085  -13.5%   -1.4%  0.3%
+marknad+elo              0.9600       998  -15.3%   -1.6%  0.3%
+marknad open             0.9553
+marknad close            0.9521
+
+Vikter i marknad+elo (standardiserade, rad = H/D/A):
+  H: m_ha +0.634  m_d -0.059  elo_d -0.056
+  D: m_ha +0.070  m_d +0.110  elo_d -0.022
+  A: m_ha -0.704  m_d -0.051  elo_d +0.079

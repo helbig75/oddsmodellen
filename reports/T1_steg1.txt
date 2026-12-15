@@ -1,0 +1,31 @@
+STEG 1 – T1   (2026-12-15)
+Matcher: 3835  säsonger: 12
+(a) Dubbletter: 0  -> OK
+(b) Lagnamn per säsong (lag som bara finns i en säsong kan vara stavfel):
+    42 lag totalt. En säsong: Adanaspor, Altay, Amedspor, Bodrumspor, Corum, Erzurumspor, Eskisehirspor, Mersin Idman Yurdu, Pendikspor, Umraniyespor
+    Namn med konstiga mellanslag: inga
+(c) Saknade värden (spelade matcher):
+    date         0 (0.0%)
+    hg           0 (0.0%)
+    ag           0 (0.0%)
+    hst        643 (16.8%)
+    ast        643 (16.8%)
+    open_h      46 (1.2%)
+    close_h     46 (1.2%)
+    Oddskälla per säsong:
+    odds_src  avg  none  pinnacle
+    season                       
+    1516        0     1       305
+    1617        0     5       301
+    1718        0    11       295
+    1819        0     0       306
+    1920        4     0       302
+    2021        0     0       420
+    2122        1     0       379
+    2223        0    29       313
+    2324        1     0       379
+    2425        2     0       340
+    2526      174     0       132
+    2627      135     0         0
+(d) Öppnings- och stängningsodds i separata kolumner: OK
+Kommande matcher i filen (används bara för prognos): 0

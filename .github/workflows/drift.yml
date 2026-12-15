@@ -1,0 +1,54 @@
+# Uppdaterar oddsmodellen i molnet och publicerar appen på GitHub Pages.
+# LAG: projektet får aldrig kosta pengar (CLAUDE.md, grundregel 6).
+#  - Publikt repo: GitHub Actions och Pages är gratis. Inget betalkort i GitHub-kontot.
+#  - timeout-minutes stoppar en körning som hänger sig.
+#  - odds_api.py stannar själv under 400 krediter/mån (gratisnivån har 500).
+name: Uppdatera oddsmodellen
+on:
+  schedule:
+    - cron: "0 6 * * 2,5,6"     # tis, fre, lör 06:00 UTC (07:00 svensk vintertid)
+  workflow_dispatch:            # knappen "Run workflow" = manuell uppdatering
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: drift
+  cancel-in-progress: false
+jobs:
+  uppdatera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Hämta odds från The Odds API
+        working-directory: python
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python odds_api.py ALLA
+      - name: Prognos, värdesignaler och facit
+        working-directory: python
+        env:
+          TZ: Europe/Stockholm
+        run: python step5_drift.py ALLA || echo "Någon liga gav fel, se reports/korlogg.txt"
+      - name: Spara data i repot
+        run: |
+          git config user.name "oddsmodellen-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add python/data reports web
+          git commit -m "Automatisk uppdatering $(date +'%Y-%m-%d %H:%M')" || echo "Inget nytt"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deploy
+        uses: actions/deploy-pages@v4

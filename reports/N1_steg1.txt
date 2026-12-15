@@ -1,0 +1,31 @@
+STEG 1 – N1   (2026-12-15)
+Matcher: 3434  säsonger: 12
+(a) Dubbletter: 0  -> OK
+(b) Lagnamn per säsong (lag som bara finns i en säsong kan vara stavfel):
+    28 lag totalt. En säsong: -
+    Namn med konstiga mellanslag: inga
+(c) Saknade värden (spelade matcher):
+    date         0 (0.0%)
+    hg           0 (0.0%)
+    ag           0 (0.0%)
+    hst        612 (17.8%)
+    ast        612 (17.8%)
+    open_h      24 (0.7%)
+    close_h     24 (0.7%)
+    Oddskälla per säsong:
+    odds_src  avg  none  pinnacle
+    season                       
+    1516        0     1       305
+    1617        0     3       303
+    1718        0    16       290
+    1819        0     4       302
+    1920        0     0       232
+    2021        0     0       306
+    2122        0     0       306
+    2223        0     0       306
+    2324        0     0       306
+    2425        0     0       306
+    2526      164     0       142
+    2627      142     0         0
+(d) Öppnings- och stängningsodds i separata kolumner: OK
+Kommande matcher i filen (används bara för prognos): 0

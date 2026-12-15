@@ -1,0 +1,32 @@
+Steg 3 – modell, E0
+Testmatcher: 3950 spelade (säsong 1617–2627), tränat säsong för säsong på tidigare säsonger.
+
+Modell                                  Log loss   Brier
+Basfrekvens                               1.0672  0.6456
+Poisson/Dixon-Coles                       0.9732  0.5783
+Baslinje: Elo -> LR                       0.9762  0.5795
+Huvudmodell: alla variabler -> LR         0.9765  0.5790
+Utmanare: LightGBM                        0.9863  0.5856
+Marknad, öppningsodds                     0.9553  0.5659
+Marknad, stängningsodds                   0.9521  0.5637
+
+Log loss per testsäsong:
+          n     bas  elo_lr  full_lr    lgbm    open   close
+1617  380.0  1.0555  0.9576   0.9563  0.9782  0.9061  0.9065
+1718  380.0  1.0666  0.9668   0.9772  0.9818  0.9446  0.9405
+1819  380.0  1.0469  0.9102   0.9158  0.9195  0.8925  0.8907
+1920  380.0  1.0645  0.9783   0.9744  0.9868  0.9722  0.9722
+2021  380.0  1.0890  1.0436   1.0397  1.0602  1.0059  0.9971
+2122  380.0  1.0695  0.9566   0.9611  0.9741  0.9363  0.9367
+2223  380.0  1.0510  0.9761   0.9780  0.9843  0.9663  0.9622
+2324  380.0  1.0540  0.9285   0.9165  0.9313  0.9085  0.8995
+2425  380.0  1.0811  0.9856   0.9802  0.9816  0.9703  0.9664
+2526  380.0  1.0838  1.0328   1.0365  1.0375  1.0158  1.0139
+2627  150.0  1.0929  1.0422   1.0496  1.0558  1.0425  1.0417
+
+Godkänt-krav:
+  Poisson/Dixon-Coles: lägre log loss än basfrekvens (0.9732 vs 1.0672)
+  Baslinje: Elo -> LR: lägre log loss än basfrekvens (0.9762 vs 1.0672)
+  Huvudmodell: alla variabler -> LR: lägre log loss än basfrekvens (0.9765 vs 1.0672)
+  Utmanare: LightGBM: lägre log loss än basfrekvens (0.9863 vs 1.0672)
+  P(1)+P(X)+P(2) = 1 för alla rader: True
