@@ -12,8 +12,13 @@ Per liga och vecka:
    Testat 2025/26–2026/27, alla tio ligor: 1 % → CLV +4,5 % (227 spel), 2 % → +7,9 % (LOGG.md).
 4. Elo→LR (tränad på alla spelade matcher före i dag) visas som jämförelse. Den
    har inte slagit marknaden och ger aldrig signal.
-5. Loggar allt i data/drift_log.csv. Senare körningar fyller i stängningsodds,
-   resultat, CLV och vinst för spelade matcher.
+5. Loggar allt i data/drift_log.csv. En match loggas första gången den syns. Blir den
+   en signal i en senare körning (före avspark) låses signalen då, med de oddsen.
+   Senare körningar fyller i stängningsodds, resultat, CLV och vinst för spelade matcher.
+   CLV räknas för ALLA matcher (utfallet med störst värde), så att sambandet värde → CLV
+   kan följas långt innan 300 signaler finns (kalibrering).
+5b. Oddskontroll per match: marginal i snittet, arbitrage (summan av 1/bästa odds < 100 %)
+   och varning när värdet är orimligt stort (≥ 10 %, troligen felodds eller fel lag).
 6. Skriver ../reports/<LIGA>_prognos.txt och ../web/data.json (till gränssnittet).
 
 Saknas kommande matcher i fixtures-filen kan de läggas i data/<LIGA>_manual_fixtures.csv
@@ -41,13 +46,18 @@ LOG = HERE / "data" / "drift_log.csv"
 DAYS_AHEAD = 8
 VALUE = 0.01
 STRONG = 0.02
+CHECK = 0.10                 # värde över detta: kontrollera, troligen felodds/fel matchning
+KELLY_FRACTION = 0.25        # kvarts-Kelly
+KELLY_CAP = 0.02             # aldrig mer än 2 % av kassan på ett spel
+BUCKETS = [(-1.0, 0.0, "under 0 %"), (0.0, VALUE, "0–1 %"), (VALUE, STRONG, "1–2 %"), (STRONG, 9.0, "minst 2 %")]
 LEAGUES = {"E0": "Premier League", "E1": "Championship", "SP1": "La Liga", "I1": "Serie A",
            "D1": "Bundesliga", "F1": "Ligue 1", "P1": "Primeira Liga", "N1": "Eredivisie",
            "B1": "Pro League", "T1": "Süper Lig"}
 LOG_COLS = ["logged", "league", "match_id", "date", "time", "home", "away",
             "elo_H", "elo_D", "elo_A", "fair_H", "fair_D", "fair_A",
             "avg_h", "avg_d", "avg_a", "best_h", "best_d", "best_a", "pick", "value",
-            "close_h", "close_d", "close_a", "hg", "ag", "clv", "profit", "manual_note"]
+            "close_h", "close_d", "close_a", "hg", "ag", "clv", "profit", "manual_note",
+            "signal_at", "margin", "pin_h", "pin_d", "pin_a", "mclv"]
 
 
 def add_manual(df, lg):
@@ -76,6 +86,7 @@ def add_file(df, lg, f, override=False):
         new[f"open_{k}"] = man.get(f"odds_{k}")
         new[f"max_{k}"] = man.get(f"best_{k}", man.get(f"odds_{k}"))
         new[f"book_{k}"] = man.get(f"book_{k}")
+        new[f"pin_{k}"] = man.get(f"pin_{k}")
     new["time"] = man.get("time")
     if override:
         df = df[~(df["match_id"].isin(new["match_id"]) & df["hg"].isna())]
@@ -114,7 +125,25 @@ def forecast(df, today, days_ahead=DAYS_AHEAD):
     up[["best_h", "best_d", "best_a"]] = best
     pick, val = value_signals(up[[f"fair_{l}" for l in LABELS]].to_numpy(float), best)
     up["pick"], up["value"] = np.array(LABELS)[pick], val
+    avg = up[["open_h", "open_d", "open_a"]].to_numpy(float)
+    up["margin"] = (1 / avg).sum(axis=1) - 1                 # bolagens marginal i snittet
+    up["book_sum"] = (1 / best).sum(axis=1)                  # < 1 = arbitrage mellan svenska bolag
+    up["arb"] = up["book_sum"] < 1
+    up["check"] = up["value"] >= CHECK
+    odds = best[np.arange(len(up)), pick]
+    up["stake"] = kelly(val, odds)
+    for k in "hda":
+        if f"pin_{k}" not in up:
+            up[f"pin_{k}"] = np.nan
     return up
+
+
+def kelly(value, odds):
+    """Insats som andel av kassan: kvarts-Kelly, tak KELLY_CAP. Kelly = värde / (odds − 1)."""
+    value, odds = np.asarray(value, float), np.asarray(odds, float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        f = KELLY_FRACTION * value / (odds - 1)
+    return np.where(np.isfinite(f) & (value >= VALUE), np.clip(f, 0, KELLY_CAP), 0.0)
 
 
 def report(lg, up, today):
@@ -134,14 +163,41 @@ def report(lg, up, today):
     return "\n".join(lines)
 
 
-def update_log(lg, up, df, now):
-    """Nya matcher läggs till (första prognosen behålls). Spelade matcher fylls i med stängning, CLV, vinst."""
-    log = pd.read_csv(LOG, parse_dates=["date"]) if LOG.exists() else pd.DataFrame(columns=LOG_COLS)
+SNAP = ["elo_H", "elo_D", "elo_A", "fair_H", "fair_D", "fair_A", "avg_h", "avg_d", "avg_a",
+        "best_h", "best_d", "best_a", "pick", "value", "margin", "pin_h", "pin_d", "pin_a"]
+
+
+TEXT_COLS = ["logged", "league", "match_id", "time", "home", "away", "pick", "manual_note", "signal_at"]
+
+
+def is_signal(v):
+    return pd.notna(v) and float(v) >= VALUE
+
+
+def update_log(lg, up, df, now, log=None):
+    """Loggen är facit. Regler (allt före avspark, inget i efterhand):
+    - En match loggas första gången den syns.
+    - Blir den en signal senare (före avspark) skrivs den körningens prognos in och signalen låses.
+    - En låst signal ändras aldrig, även om värdet försvinner.
+    - Spelade matcher fylls i med stängning och resultat. CLV för utfallet med störst värde
+      räknas för alla matcher (mclv); CLV och vinst för signaler (clv, profit)."""
+    if log is None:
+        log = pd.read_csv(LOG, parse_dates=["date"]) if LOG.exists() else pd.DataFrame(columns=LOG_COLS)
+    log = log.reindex(columns=LOG_COLS).astype({c: object for c in TEXT_COLS})
     if len(up):
-        new = up[~up["match_id"].isin(log["match_id"])].rename(
-            columns={"open_h": "avg_h", "open_d": "avg_d", "open_a": "avg_a"}).assign(
+        snap = up.rename(columns={"open_h": "avg_h", "open_d": "avg_d", "open_a": "avg_a"}).assign(
             logged=now, league=lg, manual_note="")
-        new = new.reindex(columns=LOG_COLS)
+        snap["signal_at"] = np.where(snap["value"] >= VALUE, now, None)
+        snap = snap.reindex(columns=LOG_COLS)
+        pos = {mid: i for i, mid in log["match_id"].items()}
+        for r in snap.itertuples(index=False):
+            i = pos.get(r.match_id)
+            if i is None or not pd.isna(log.at[i, "hg"]):
+                continue
+            if not is_signal(log.at[i, "value"]) and is_signal(r.value):
+                for c in SNAP + ["signal_at"]:
+                    log.at[i, c] = getattr(r, c)
+        new = snap[~snap["match_id"].isin(log["match_id"])]
         log = new if not len(log) else pd.concat([log, new], ignore_index=True)
     res = df.set_index("match_id")
     for i, r in log[log["league"] == lg].iterrows():
@@ -150,13 +206,16 @@ def update_log(lg, up, df, now):
         m = res.loc[r["match_id"]]
         for c in ("close_h", "close_d", "close_a", "hg", "ag"):
             log.at[i, c] = m[c]
-        if not isinstance(r["pick"], str) or pd.isna(r["value"]) or r["value"] < VALUE:
+        if not isinstance(r["pick"], str) or pd.isna(r["value"]):
             continue
         k = LABELS.index(r["pick"])
-        odds = r[f"best_{'hda'[k]}"]
+        odds = float(r[f"best_{'hda'[k]}"])
         close = [m["close_h"], m["close_d"], m["close_a"]]
-        if not any(pd.isna(x) for x in close):
-            log.at[i, "clv"] = odds * power_fair([close])[0, k] - 1
+        clv = np.nan if any(pd.isna(x) for x in close) else odds * power_fair([close])[0, k] - 1
+        log.at[i, "mclv"] = clv
+        if r["value"] < VALUE:
+            continue
+        log.at[i, "clv"] = clv
         log.at[i, "profit"] = odds - 1 if outcome(m["hg"], m["ag"]) == k else -1.0
     log = log.reindex(columns=LOG_COLS)
     LOG.parent.mkdir(exist_ok=True)
@@ -172,13 +231,50 @@ def track_record(log, lg=None):
             "roi": float(b["profit"].mean()) if len(b) else None}
 
 
+def calibration(log):
+    """Alla avgjorda matcher grupperade efter värdet vid prognosen: snitt-CLV per grupp.
+    Fungerar värdemåttet ska CLV stiga med värdet. Ger svar långt före 300 signaler."""
+    b = log[log["mclv"].notna()]
+    out = []
+    for lo, hi, name in BUCKETS:
+        g = b[(b["value"] >= lo) & (b["value"] < hi)]["mclv"]
+        out.append({"bucket": name, "n": int(len(g)), "clv": float(g.mean()) if len(g) else None,
+                    "se": float(g.std(ddof=1) / np.sqrt(len(g))) if len(g) > 1 else None})
+    return out
+
+
+def accuracy(log):
+    """Log loss på avgjorda matcher: marknadens rättvisa chans mot Elo (lägre är bättre)."""
+    b = log[log["hg"].notna() & log["fair_H"].notna()]
+    if not len(b):
+        return {"n": 0, "market": None, "elo": None}
+    y = np.asarray(outcome(b["hg"].to_numpy(float), b["ag"].to_numpy(float)))
+    r = np.arange(len(b))
+    ll = lambda P: float(-np.log(np.clip(P[r, y], 1e-9, 1)).mean())
+    return {"n": int(len(b)), "market": ll(b[["fair_H", "fair_D", "fair_A"]].to_numpy(float)),
+            "elo": ll(b[["elo_H", "elo_D", "elo_A"]].to_numpy(float))}
+
+
 def num(x, d=4):
     return None if x is None or pd.isna(x) else round(float(x), d)
 
 
+def backtest_summary():
+    """Det historiska signaltestet (signal_test.py), för jämförelse i Facit."""
+    f = REPORTS / "signaltest.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def export_json(results, log, now):
     """Allt gränssnittet behöver, i en fil."""
-    out = {"updated": now, "value_threshold": VALUE, "strong_threshold": STRONG, "track": track_record(log), "leagues": []}
+    out = {"updated": now, "value_threshold": VALUE, "strong_threshold": STRONG, "check_threshold": CHECK,
+           "kelly_fraction": KELLY_FRACTION, "kelly_cap": KELLY_CAP,
+           "track": track_record(log), "calibration": calibration(log), "accuracy": accuracy(log),
+           "pending": int(log["value"].ge(VALUE).sum() - log["profit"].notna().sum()),
+           "backtest": backtest_summary(), "leagues": []}
     for lg, up in results.items():
         matches = []
         for r in (up.itertuples() if len(up) else []):
@@ -191,10 +287,11 @@ def export_json(results, log, now):
                 "best": [num(x, 2) for x in (r.best_h, r.best_d, r.best_a)],
                 "books": [None if pd.isna(b) else str(b) for b in (getattr(r, f"book_{k}", None) for k in "hda")],
                 "pick": r.pick if num(r.value) is not None and r.value >= VALUE else None,
-                "value": num(r.value)})
+                "value": num(r.value), "margin": num(r.margin), "book_sum": num(r.book_sum),
+                "arb": bool(r.arb), "check": bool(r.check), "stake": num(r.stake)})
         out["leagues"].append({"code": lg, "name": LEAGUES.get(lg, lg), "matches": matches,
                                "track": track_record(log, lg)})
-    settled = log[log["profit"].notna()].sort_values("date", ascending=False).head(50)
+    settled = log[log["profit"].notna()].sort_values("date", ascending=False).head(60)
     out["history"] = [{"date": str(pd.Timestamp(r.date).date()), "league": r.league, "home": r.home,
                        "away": r.away, "pick": r.pick, "odds": num(getattr(r, f"best_{r.pick.lower()}"), 2),
                        "result": f"{int(r.hg)}–{int(r.ag)}", "clv": num(r.clv), "profit": num(r.profit, 2)}

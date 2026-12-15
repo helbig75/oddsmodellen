@@ -7,6 +7,13 @@ CLV mot marknadssnittets stängning utan marginal (power). ± = standardfel.
       1%    227    4.5%  0.8%    72%   12.7%  14.0%
       2%     99    7.9%  1.4%    76%   44.9%  30.0%
 
+Kalibrering, alla matcher (utfallet med störst värde):
+Värde       Matcher     CLV     ±
+under 0 %      2716   -1.5%  0.1%
+0–1 %           394    0.7%  0.3%
+1–2 %           128    1.9%  0.7%
+minst 2 %        99    7.9%  1.4%
+
 Per liga vid 1 %:
 Liga    Spel     CLV     ROI
 E0        27   10.6%   25.3%

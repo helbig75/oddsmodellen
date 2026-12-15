@@ -29,12 +29,16 @@ import requests
 
 HERE = Path(__file__).parent
 REPORTS = HERE.parent / "reports"
+OUT_DIR = HERE / "data"       # testerna pekar om den, så att riktig data aldrig skrivs över
 API = "https://api.the-odds-api.com/v4"
 REGIONS = "se,eu"            # 2 krediter per liga
 COST_PER_CALL = 2
 MAX_PER_MONTH = 400          # hård gräns, långt under gratisnivåns 500
 SWEDISH = {"atg_se", "betinia_se", "betmgm_se", "betsson", "campobet_se", "expekt_se", "hajper_se",
            "leovegas_se", "mrgreen_se", "nordicbet", "sport888_se", "svenskaspel_se", "unibet_se"}
+# Börser räknas inte in i snittet: football-datas Avg, som signalen testades på, är bara spelbolag.
+EXCHANGES = {"betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "matchbook", "smarkets"}
+SHARP = "pinnacle"           # sparas separat för framtida test (kostar inget extra)
 DAYS_AHEAD = 8
 SPORT = {"E0": "soccer_epl", "E1": "soccer_efl_champ", "SP1": "soccer_spain_la_liga",
          "I1": "soccer_italy_serie_a", "D1": "soccer_germany_bundesliga", "F1": "soccer_france_ligue_one",
@@ -121,7 +125,7 @@ def rows(events, match):
         if h is None or a is None or h == a:
             missing |= {n for n, m in ((ev["home_team"], h), (ev["away_team"], a)) if m is None}
             continue
-        allp, sep, book = {0: [], 1: [], 2: []}, {0: [], 1: [], 2: []}, {}
+        allp, sep, book, pin = {0: [], 1: [], 2: []}, {0: [], 1: [], 2: []}, {}, None
         for bk in ev.get("bookmakers", []):
             for mk in bk.get("markets", []):
                 if mk.get("key") != "h2h":
@@ -130,8 +134,11 @@ def rows(events, match):
                 trio = [price.get(ev["home_team"]), price.get("Draw"), price.get(ev["away_team"])]
                 if any(p is None or p <= 1 for p in trio):
                     continue
+                if bk["key"] == SHARP:
+                    pin = trio
                 for i, p in enumerate(trio):
-                    allp[i].append(p)
+                    if bk["key"] not in EXCHANGES:
+                        allp[i].append(p)
                     if bk["key"] in SWEDISH:
                         sep[i].append(p)
                         if p > book.get(i, ("", 0))[1]:
@@ -143,6 +150,7 @@ def rows(events, match):
                     **{f"odds_{k}": round(sum(allp[i]) / len(allp[i]), 3) for i, k in enumerate("hda")},
                     **{f"best_{k}": max(sep[i]) for i, k in enumerate("hda")},
                     **{f"book_{k}": book[i][0] for i, k in enumerate("hda")},
+                    **{f"pin_{k}": (pin[i] if pin else None) for i, k in enumerate("hda")},
                     "n_books": len(allp[0]), "n_se": len(sep[0])})
     return out, sorted(missing)
 
@@ -165,10 +173,9 @@ def main(leagues):
         spent = max(used_after - used, 0)
         used, remaining = used + spent, remaining - spent
         out, missing = rows(events, team_matcher(known))
-        f = HERE / "data" / f"{lg}_api_fixtures.csv"
+        f = OUT_DIR / f"{lg}_api_fixtures.csv"
         cols = ["date", "time", "home", "away", "odds_h", "odds_d", "odds_a", "best_h", "best_d", "best_a",
-                "book_h", "book_d", "book_a",
-                "n_books", "n_se"]
+                "book_h", "book_d", "book_a", "pin_h", "pin_d", "pin_a", "n_books", "n_se"]
         with open(f, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=cols)
             w.writeheader()

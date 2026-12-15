@@ -1,4 +1,6 @@
 """Tester för odds_api.py. Inga riktiga anrop görs (API:et byts ut mot attrapper)."""
+import tempfile
+from pathlib import Path
 import odds_api
 
 
@@ -6,6 +8,7 @@ def fake(monkeypatch, used, remaining):
     calls = []
     monkeypatch.setenv("ODDS_API_KEY", "test")
     monkeypatch.setattr(odds_api, "quota", lambda key: (used, remaining))
+    monkeypatch.setattr(odds_api, "OUT_DIR", Path(tempfile.mkdtemp()))   # skriv aldrig över riktig data
 
     def fetch(key, lg):
         calls.append(lg)
@@ -39,3 +42,14 @@ def test_basta_odds_bara_fran_svenska_bolag():
     out, missing = odds_api.rows(ev, odds_api.team_matcher({"Arsenal", "Everton"}))
     assert missing == [] and out[0]["best_h"] == 1.62     # inte Pinnacles 1,70
     assert abs(out[0]["odds_h"] - (1.70 + 1.60 + 1.62 + 1.55) / 4) < 0.01
+
+
+def test_borser_utanfor_snittet_och_pinnacle_sparas():
+    ev = [{"commence_time": "2026-12-19T15:00:00Z", "home_team": "Arsenal", "away_team": "Everton",
+           "bookmakers": [{"key": k, "markets": [{"key": "h2h", "outcomes": [
+               {"name": "Arsenal", "price": p}, {"name": "Draw", "price": 4.0}, {"name": "Everton", "price": 6.0}]}]}
+               for k, p in [("pinnacle", 1.70), ("unibet_se", 1.60), ("betsson", 1.62),
+                            ("williamhill", 1.55), ("betfair_ex_eu", 1.80)]]}]
+    out, _ = odds_api.rows(ev, odds_api.team_matcher({"Arsenal", "Everton"}))
+    assert abs(out[0]["odds_h"] - (1.70 + 1.60 + 1.62 + 1.55) / 4) < 0.01     # börsens 1,80 räknas inte
+    assert out[0]["pin_h"] == 1.70 and out[0]["n_books"] == 4

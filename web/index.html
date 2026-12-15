@@ -4,232 +4,374 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#00a86b">
 <title>Oddsmodellen</title>
-<meta name="claude:search" content="Mobilapp som visar värdespel i fotboll (1X2) i tio europeiska ligor: marknadens rättvisa odds, bästa odds och lägsta odds att ta, färgkodat efter hur stort värdet är. Flikar för spel, alla matcher och facit med CLV och ROI, samt ett exempelläge. Liknar en enkel oddsjämförelsesajt.">
+<meta name="claude:search" content="Mobilapp för värdespel i fotboll (1X2) i tio europeiska ligor. Visar marknadens rättvisa odds, bästa odds hos svenska spelbolag, lägsta odds att ta och ett insatsförslag, färgkodat efter värdet. Flikar för spel, alla matcher, facit med CLV och kalibrering samt en hjälpsida om ansvarsfullt spel. Liknar en spelkupong eller en oddsjämförelsesajt.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
- --bg:light-dark(#f4f3ef,#121211);--card:light-dark(#fff,#1d1d1b);--ink:light-dark(#1b1b19,#eeede9);
- --mute:light-dark(#6b6964,#a09e97);--line:light-dark(#e2e0d9,#32312e);
- --s:light-dark(#0e6b3d,#2fa86a);--sInk:#fff;
- --v:light-dark(#d6f0e0,#1f4632);--vInk:light-dark(#0e5a34,#a6e9c4);
- --n:light-dark(#efeee9,#2a2a27);--nInk:light-dark(#55534e,#b9b7b0);
- --neg:light-dark(#b3402e,#ec8a76);--demo:light-dark(#ffe9a8,#4a3b00);--demoInk:light-dark(#4a3800,#ffe9a8)}
+ --bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#eef5f1);--mute:light-dark(#5d6661,#9fb3a8);
+ --line:light-dark(#e3e8e5,#173126);--soft:light-dark(#f3f6f4,#0a2117);--card:light-dark(#ffffff,#071b12);
+ --em:#00a86b;--emInk:#ffffff;--deep:light-dark(#00704a,#00a86b);
+ --v:light-dark(#d4f3e5,#0f3f2a);--vInk:light-dark(#00553a,#9ff0cb);
+ --n:light-dark(#eef0ef,#13241c);--nInk:light-dark(#4f5853,#b6c4bc);
+ --pink:light-dark(#ffd6e0,#3a1420);--pinkInk:light-dark(#8a1238,#ffb3c6);
+ --neg:light-dark(#b3203f,#ff8fa9);--warn:light-dark(#fff1c2,#3a2e05);--warnInk:light-dark(#5c4300,#ffe08a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
-header{padding:calc(14px + env(safe-area-inset-top)) 16px 6px;max-width:720px;margin:0 auto}
-h1{font-size:26px;line-height:1.05;margin:0}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.fn{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 16px;border-radius:999px;background:var(--s);color:var(--sInk);font-weight:700;text-decoration:none;font-size:15px}
-.rf{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;font-weight:600;font-size:15px}
-.sub{color:var(--mute);font-size:13px;margin-top:4px}
-#banner{background:var(--demo);color:var(--demoInk);font-size:14px;padding:8px 16px;display:flex;justify-content:center;gap:12px;align-items:center}
-#banner button{background:none;border:1px solid currentColor;color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;min-height:32px}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;margin:0 auto;padding:6px 12px;gap:6px}
-button{cursor:pointer;font:inherit}
-nav button{min-height:44px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:15px;font-weight:600}
-nav button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
-button:focus-visible,summary:focus-visible{outline:2px solid var(--s);outline-offset:2px}
-main{max-width:720px;margin:0 auto;padding:12px 16px 48px}
-.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:13px}
-.t{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:700;font-size:13px;white-space:nowrap}
-.tS{background:var(--s);color:var(--sInk)}.tV{background:var(--v);color:var(--vInk)}.tN{background:var(--n);color:var(--nInk)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.card.S{border:2px solid var(--s)}
-.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
-.teams{font-weight:650;font-size:17px;margin:2px 0 8px}
-.bet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.bet div{background:var(--bg);border-radius:10px;padding:6px 8px}
-.bet b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-.bet span{font-size:12px;color:var(--mute)}
-details{margin-top:8px}
-summary{color:var(--mute);font-size:13px;cursor:pointer;min-height:32px;display:flex;align-items:center}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
-th{font-size:12px;color:var(--mute);font-weight:500;text-align:right;padding:3px 4px}
-td{text-align:right;padding:5px 4px;border-top:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}
-.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,52px);gap:6px;align-items:center}
-.row .o{text-align:center;border-radius:8px;padding:6px 0;font-variant-numeric:tabular-nums;font-size:15px;background:var(--n);color:var(--nInk)}
-.o.S{background:var(--s);color:var(--sInk);font-weight:700}.o.V{background:var(--v);color:var(--vInk);font-weight:700}.o.N{background:var(--n);color:var(--ink)}
-.row small{display:block;color:var(--mute);font-size:12px}
-.mrow{border-top:1px solid var(--line);padding:8px 0}
-.mrow summary{display:block;min-height:0;color:var(--ink);font-size:15px;list-style:none}
-.mrow summary::-webkit-details-marker{display:none}
-.day{font-size:14px;font-weight:700;margin:16px 0 4px;color:var(--mute)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
-.chips button{flex:none;min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}
-.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
-.stat span{font-size:12px;color:var(--mute)}
-.bar{height:10px;border-radius:5px;background:var(--n);overflow:hidden;margin:6px 0 4px}
-.bar i{display:block;height:100%;background:var(--s)}
-.pos{color:var(--s)}.neg{color:var(--neg)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+#top{background:var(--em);color:var(--emInk);padding-top:calc(16px + env(safe-area-inset-top))}
+#top .wrap{padding-bottom:18px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+h1{font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.acts{display:flex;gap:8px;flex:none}
+.ib{min-height:44px;min-width:44px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;padding:0 14px;font-weight:600;font-size:15px}
+.ib:active{background:rgba(255,255,255,.15)}
+#status{margin-top:6px;font-size:14px;opacity:.95}
+#hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+#hero div{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px}
+#hero b{display:block;font-size:clamp(24px,6.5vw,32px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+#hero span{font-size:13px}
+#alert{display:none}#alert.on{display:block;background:var(--warn);color:var(--warnInk);font-size:14px;padding:10px 0}
+#banner{display:none}#banner.on{display:block;background:var(--pink);color:var(--pinkInk);font-size:14px;padding:8px 0}
+#banner .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#banner button{min-height:36px;border:1.5px solid currentColor;background:none;border-radius:999px;padding:0 12px;font-size:14px}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:6px;padding-bottom:6px}
+nav button{min-height:44px;border:0;border-radius:12px;background:none;color:var(--mute);font-size:15px;font-weight:600}
+nav button.on{background:var(--ink);color:var(--bg)}
+main{padding-top:14px;padding-bottom:56px}
+h2{font-size:22px;line-height:1.15;margin:26px 0 10px;font-weight:800}
+h2:first-child{margin-top:4px}
+p{margin:0 0 10px}
 .note{font-size:14px;color:var(--mute)}
+.t{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.tS{background:var(--deep);color:#fff}.tV{background:var(--v);color:var(--vInk)}.tN{background:var(--n);color:var(--nInk)}
+.tW{background:var(--warn);color:var(--warnInk)}.tA{background:var(--pink);color:var(--pinkInk)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.slip{border:1.5px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden;background:var(--card)}
+.slip.S{border-color:var(--deep)}
+.sh{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 14px 0;font-size:13px;color:var(--mute)}
+.teams{font-weight:800;font-size:19px;line-height:1.25;padding:4px 14px 10px}
+.pickrow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));border-top:1.5px dashed var(--line)}
+.pickrow>div{padding:10px 14px}
+.pickrow>div+div{border-left:1.5px dashed var(--line)}
+.pickrow span{display:block;font-size:13px;color:var(--mute)}
+.pickrow b{display:block;font-size:26px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
+.pickrow .who{font-size:14px;color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slip.S .pickrow>div:first-child{background:var(--deep);color:#fff}
+.slip.S .pickrow>div:first-child span,.slip.S .pickrow>div:first-child .who{color:#fff}
+.slip.V .pickrow>div:first-child{background:var(--v);color:var(--vInk)}
+.slip.V .pickrow>div:first-child span,.slip.V .pickrow>div:first-child .who{color:var(--vInk)}
+.sf{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 14px;border-top:1.5px dashed var(--line);font-size:14px}
+.sf .stake{font-weight:700}
+details>summary{cursor:pointer;color:var(--mute);font-size:14px;list-style:none;min-height:36px;display:flex;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"▾";margin-left:6px;transition:transform .15s}
+details[open]>summary::after{transform:rotate(180deg)}
+.slip details{padding:0 14px 8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:right;padding:4px 6px}
+td{text-align:right;padding:6px;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.pos{color:var(--deep)}.neg{color:var(--neg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tools input{flex:1 1 200px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;font-size:14px;font-weight:600}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day{font-size:14px;font-weight:800;margin:18px 0 2px;text-transform:none}
+.mrow{border-top:1px solid var(--line)}
+.mrow>summary{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,54px);gap:6px;align-items:center;color:var(--ink);font-size:15px;padding:8px 0;min-height:56px}
+.mrow>summary::after{display:none}
+.mrow small{display:block;color:var(--mute);font-size:13px}
+.o{text-align:center;border-radius:10px;padding:8px 0;font-variant-numeric:tabular-nums;font-weight:600;background:var(--n);color:var(--nInk)}
+.o.S{background:var(--deep);color:#fff;font-weight:800}.o.V{background:var(--v);color:var(--vInk);font-weight:800}.o.N{color:var(--ink)}
+.mrow .detail{padding:0 0 12px}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.kpis div{background:var(--soft);border-radius:14px;padding:12px}
+.kpis b{display:block;font-size:clamp(22px,6vw,30px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--mute)}
+.prog{height:12px;border-radius:6px;background:var(--n);overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--em)}
+.cal{display:grid;gap:10px;margin:8px 0 6px}
+.cb{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 10px;align-items:center;font-size:14px}
+.cb>span{font-weight:700}
+.bars{display:grid;gap:3px}
+.bl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:18px}
+.bl .l{display:flex;justify-content:flex-end;border-right:1.5px solid var(--ink)}
+.bl i{display:block;height:100%;border-radius:3px}
+.bl .l i{background:var(--neg);opacity:.8}
+.bl .r i{background:var(--em)}
+.bl.h i{opacity:.35}
+.bv{font-size:13px;color:var(--mute)}
+.card{background:var(--soft);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.btn{min-height:44px;border:0;border-radius:12px;background:var(--em);color:#fff;font-weight:700;padding:0 18px}
+.btn.alt{background:var(--ink);color:var(--bg)}
 .empty{text-align:center;padding:36px 12px;color:var(--mute)}
-.btn{min-height:44px;border:0;border-radius:12px;background:var(--s);color:var(--sInk);font-weight:700;padding:0 18px;margin-top:12px}
-h2{font-size:17px;margin:20px 0 8px}
-.help p{margin:0 0 10px}
+.bank{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.bank input{width:130px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:380px){.pickrow b{font-size:22px}.mrow>summary{grid-template-columns:minmax(0,1fr) repeat(3,48px)}}
 </style>
 </head>
 <body>
-<div id="banner" hidden>Exempeldata, inte riktiga matcher <button id="exitDemo">Avsluta</button></div>
-<header><div class="hd"><h1>Oddsmodellen</h1><button id="refresh" class="rf">Uppdatera</button></div><div class="sub" id="updated">Laddar …</div><div class="sub" id="next"></div><a id="fetchNew" class="fn" hidden>Hämta ny omgång nu</a></header>
-<nav><div id="tabs">
+<div id="banner"><div class="wrap"><span>Exempeldata, inte riktiga matcher.</span><button id="exitDemo">Avsluta exempel</button></div></div>
+<header id="top"><div class="wrap">
+ <div class="hd"><h1>Oddsmodellen</h1><div class="acts"><button id="share" class="ib" aria-label="Dela appen">Dela</button><button id="refresh" class="ib" aria-label="Läs in på nytt">Uppdatera</button></div></div>
+ <div id="status">Laddar …</div>
+ <div id="hero" aria-live="polite"></div>
+</div></header>
+<div id="alert" role="status"><div class="wrap" id="alertTxt"></div></div>
+<nav aria-label="Flikar"><div class="wrap" id="tabs">
  <button data-tab="signals" class="on">Spel</button>
  <button data-tab="matches">Matcher</button>
  <button data-tab="track">Facit</button>
- <button data-tab="help">Hjälp</button>
+ <button data-tab="help">Om</button>
 </div></nav>
-<main id="view"></main>
+<main class="wrap" id="view"></main>
+<footer><div class="wrap"><span>18+. Spel kan vara beroendeframkallande.</span><span>Stödlinjen: 020-81 91 00, <a href="https://www.stodlinjen.se" rel="noopener">stodlinjen.se</a></span><span>Spelpaus: <a href="https://www.spelpaus.se" rel="noopener">spelpaus.se</a></span></div></footer>
+<div id="toast" role="status"></div>
 <script src="data.js" onerror="void 0"></script>
 <script>
 {
 "use strict";
 const OUT=["1","X","2"],KEYS=["H","D","A"];
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const state={tab:store.get("om_tab","signals"),league:store.get("om_league","ALL"),data:null,real:null,demo:false};
+const state={tab:store.get("om_tab","signals"),league:store.get("om_league","ALL"),q:"",bank:Number(store.get("om_bank",""))||0,data:null,real:null,demo:false};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num=(x,d)=>x.toFixed(d).replace(".",",");
-const pct=x=>x==null?"–":num(x*100,0)+" %";
-const sgn=(x,d=1)=>x==null?"–":(x>0?"+":"")+num(x*100,d)+" %";
+const num=(x,d)=>x.toFixed(d).replace(".",",").replace("-","−");
+const pct=(x,d=0)=>x==null||!isFinite(x)?"–":num(x*100,d)+" %";
+const sgn=(x,d=1)=>x==null||!isFinite(x)?"–":(x>0?"+":"")+num(x*100,d)+" %";
 const odd=x=>x==null||!isFinite(x)?"–":num(x,2);
+const cls=v=>v==null?"":v>0?"pos":v<0?"neg":"";
+const kr=x=>Math.round(x).toLocaleString("sv-SE")+" kr";
 const DAYS=["söndag","måndag","tisdag","onsdag","torsdag","fredag","lördag"];
+const pad=n=>String(n).padStart(2,"0");
+const localDate=t=>`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
 const dateObj=d=>new Date(d+"T12:00:00");
 const dayLong=d=>{const t=dateObj(d);return `${DAYS[t.getDay()]} ${t.getDate()}/${t.getMonth()+1}`};
 const dayShort=d=>{const t=dateObj(d);return `${DAYS[t.getDay()].slice(0,3)} ${t.getDate()}/${t.getMonth()+1}`};
+// Avspark i lokal tid. Saknas tid räknas matchen som startad först vid dagens slut.
+const kickoff=m=>new Date(`${m.date}T${/^\d\d:\d\d$/.test(m.time||"")?m.time:"23:59"}:00`);
+const book=b=>String(b||"").replace(" (SE)","");
 
-// Färgnivå för ett värde: S = stark (≥ stark tröskel), V = värde (≥ tröskel), N = nära (0 till tröskel), "" = inget värde.
+// Färgnivå: S = starkt, V = värde, N = nära (0 till tröskel), "" = inget värde.
 const tier=(v,d)=>v==null||isNaN(v)?"":v>=d.strong_threshold?"S":v>=d.value_threshold?"V":v>0?"N":"";
 const TIER_TXT={S:"Starkt värde",V:"Värde",N:"Nära"};
 const values=m=>m.best.map((o,i)=>o&&m.fair[i]?o*m.fair[i]-1:null);
-const minOdds=(p,d)=>p?(1+d.value_threshold)/p:null;   // lägsta odds som ger värde ≥ tröskeln
+const minOdds=(p,d)=>p?(1+d.value_threshold)/p:null;
 const pickName=(m,k)=>k===0?m.home:k===2?m.away:"Oavgjort";
+// Kvarts-Kelly med tak, om data saknar insats (äldre data.json).
+const stakeOf=(m,d)=>{if(m.stake!=null)return m.stake;const k=KEYS.indexOf(m.pick);if(k<0)return 0;const o=m.best[k];return Math.min(d.kelly_cap??0.02,Math.max(0,(d.kelly_fraction??0.25)*m.value/(o-1)))};
 
-function allMatches(d){
+function upcoming(d){
+ const now=Date.now();
  return d.leagues.flatMap(l=>l.matches.map(m=>({...m,league:l.code,leagueName:l.name})))
+  .filter(m=>state.demo||kickoff(m).getTime()>now)
   .sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+}
+
+function flags(m){
+ const f=[];
+ if(m.check)f.push(`<span class="t tW">Kontrollera oddset</span>`);
+ if(m.arb)f.push(`<span class="t tA">Arbitrage ${pct(1-m.book_sum,1)}</span>`);
+ return f.length?`<div class="flags">${f.join("")}</div>`:"";
 }
 
 function detail(m,d){
  const v=values(m);
- return `<table>
+ return `<div class="scroll"><table>
   <tr><th></th><th>1</th><th>X</th><th>2</th></tr>
   <tr><td>Rättvis chans</td>${m.fair.map(p=>`<td>${pct(p)}</td>`).join("")}</tr>
   <tr><td>Rättvist odds</td>${m.fair.map(p=>`<td>${odd(p?1/p:null)}</td>`).join("")}</tr>
-  <tr><td>Lägsta odds att ta</td>${m.fair.map(p=>`<td>${odd(minOdds(p,d))}</td>`).join("")}</tr>
+  <tr><td>Ta om minst</td>${m.fair.map(p=>`<td>${odd(minOdds(p,d))}</td>`).join("")}</tr>
   <tr><td>Bästa odds</td>${m.best.map(o=>`<td>${odd(o)}</td>`).join("")}</tr>
-  ${m.books&&m.books.some(Boolean)?`<tr><td>Hos</td>${m.books.map(b=>`<td>${esc((b||"–").replace(" (SE)",""))}</td>`).join("")}</tr>`:""}
+  ${m.books&&m.books.some(Boolean)?`<tr><td>Hos</td>${m.books.map(b=>`<td>${esc(book(b)||"–")}</td>`).join("")}</tr>`:""}
   <tr><td>Värde</td>${v.map(x=>`<td class="${x>0?"pos":""}">${sgn(x)}</td>`).join("")}</tr>
   <tr><td>Snittodds</td>${m.avg.map(o=>`<td>${odd(o)}</td>`).join("")}</tr>
   <tr><td>Elo (jämförelse)</td>${m.elo.map(p=>`<td>${pct(p)}</td>`).join("")}</tr>
- </table>`;
+ </table></div>
+ <p class="note" style="margin-top:8px">Marginal i snittet ${pct(m.margin,1)}${m.book_sum!=null?` · summa 1/bästa odds ${pct(m.book_sum,1)}`:""}</p>${flags(m)}`;
 }
 
-function betCard(m,d){
- const k=KEYS.indexOf(m.pick),t=tier(m.value,d);
- return `<div class="card ${t}">
-  <div class="meta"><span>${esc(m.leagueName)} · ${dayShort(m.date)}${m.time?" "+esc(m.time):""}</span><span class="t t${t}">${TIER_TXT[t]} ${sgn(m.value)}</span></div>
+function slip(m,d){
+ const k=KEYS.indexOf(m.pick),t=tier(m.value,d),st=stakeOf(m,d);
+ return `<article class="slip ${t}">
+  <div class="sh"><span>${esc(m.leagueName)} · ${dayShort(m.date)}${m.time?" "+esc(m.time):""}</span><span class="t t${t}">${TIER_TXT[t]} ${sgn(m.value)}</span></div>
   <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>
-  <div class="bet">
-   <div><span>Spela</span><b>${OUT[k]}</b><span>${esc(pickName(m,k))}</span></div>
-   <div><span>Bästa odds</span><b>${odd(m.best[k])}</b><span>${esc(((m.books||[])[k]||"").replace(" (SE)",""))}</span></div>
-   <div><span>Ta om minst</span><b>${odd(minOdds(m.fair[k],d))}</b></div>
+  <div class="pickrow">
+   <div><span>Spela</span><b>${OUT[k]}</b><span class="who">${esc(pickName(m,k))}</span></div>
+   <div><span>Bästa odds</span><b>${odd(m.best[k])}</b><span class="who">${esc(book((m.books||[])[k])||"–")}</span></div>
+   <div><span>Ta om minst</span><b>${odd(minOdds(m.fair[k],d))}</b><span class="who">rättvist ${odd(1/m.fair[k])}</span></div>
   </div>
+  <div class="sf"><span class="stake">Insats ${pct(st,1)} av kassan${state.bank?` = ${kr(st*state.bank)}`:""}</span><span class="note">kvarts-Kelly</span></div>
+  ${m.check||m.arb?`<div style="padding:0 14px">${flags(m)}</div>`:""}
   <details><summary>Detaljer</summary>${detail(m,d)}</details>
- </div>`;
+ </article>`;
 }
 
 const legend=d=>`<div class="legend"><span class="t tS">Starkt ≥ ${pct(d.strong_threshold)}</span><span class="t tV">Värde ≥ ${pct(d.value_threshold)}</span><span class="t tN">Nära, under ${pct(d.value_threshold)}</span></div>`;
 
 function emptyNoData(){
- return `<div class="empty">Inga kommande matcher just nu.<br><span class="note">Nästa omgång brukar komma torsdag–fredag.</span><br>
-  <button class="btn" data-demo="1">Visa exempel</button></div>`;
+ return `<div class="empty"><p>Inga kommande matcher just nu.</p><p class="note">Nya odds hämtas tisdag, fredag och lördag morgon.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;
 }
 
 function viewSignals(d){
- const ms=allMatches(d);
+ const ms=upcoming(d);
  if(!ms.length)return emptyNoData();
  const sig=ms.filter(m=>m.pick).sort((a,b)=>b.value-a.value);
- if(!sig.length)return `<div class="empty">Inga värdespel i den här omgången.<br><span class="note">Inget bästa odds ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Se fliken Matcher.</span></div>`;
- return legend(d)+`<p class="note">${sig.length} spel. "Ta om minst" är det lägsta odds ditt spelbolag måste ge för att spelet ska ha värde.</p>`
-  +sig.map(m=>betCard(m,d)).join("");
+ const bank=`<div class="bank"><label for="bankIn">Din kassa</label><input id="bankIn" inputmode="numeric" placeholder="t.ex. 2000" value="${state.bank||""}"><span class="note">kr. Ger insatsen i kronor. Sparas bara på din enhet.</span></div>`;
+ if(!sig.length)return `<h2>Inga värdespel just nu</h2><p class="note">Inget bästa odds ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Alla ${ms.length} matcher finns under Matcher.</p>`;
+ return `<h2>${sig.length} ${sig.length===1?"spel":"spel"} med värde</h2>
+  <p class="note">Spela bara om ditt bolag ger minst <b>Ta om minst</b>. Oddsen ändras, så kontrollera innan du spelar.</p>${legend(d)}${bank}<div style="height:12px"></div>`
+  +sig.map(m=>slip(m,d)).join("");
 }
 
 function matchRow(m,d){
  const v=values(m);
- return `<details class="mrow"><summary><div class="row">
-  <div>${esc(m.home)} – ${esc(m.away)}<small>${m.time?esc(m.time)+" · ":""}${esc(m.leagueName)}</small></div>
-  ${m.best.map((o,i)=>`<div class="o ${tier(v[i],d)}">${odd(o)}</div>`).join("")}
- </div></summary>${detail(m,d)}</details>`;
+ return `<details class="mrow"><summary>
+  <div>${esc(m.home)} – ${esc(m.away)}<small>${m.time?esc(m.time)+" · ":""}${esc(m.leagueName)}${m.check?" · kontrollera":""}${m.arb?" · arbitrage":""}</small></div>
+  ${m.best.map((o,i)=>`<div class="o ${tier(v[i],d)}" aria-label="${OUT[i]} ${odd(o)}">${odd(o)}</div>`).join("")}
+ </summary><div class="detail">${detail(m,d)}</div></details>`;
 }
 
 function viewMatches(d){
- let ms=allMatches(d);
+ let ms=upcoming(d);
  if(!ms.length)return emptyNoData();
- const ls=[{code:"ALL",name:"Alla"},...d.leagues.filter(l=>l.matches.length)];
+ const ls=[{code:"ALL",name:"Alla"},...d.leagues.filter(l=>ms.some(m=>m.league===l.code))];
  if(!ls.some(l=>l.code===state.league))state.league="ALL";
  if(state.league!=="ALL")ms=ms.filter(m=>m.league===state.league);
- let h=`<div class="chips">${ls.map(l=>`<button data-league="${esc(l.code)}" class="${state.league===l.code?"on":""}">${esc(l.name)}</button>`).join("")}</div>`
-  +legend(d)+`<p class="note">Bästa odds för 1, X och 2. Färgen visar värdet. Tryck på en match för detaljer.</p>`;
+ const q=state.q.trim().toLowerCase();
+ if(q)ms=ms.filter(m=>(m.home+" "+m.away).toLowerCase().includes(q));
+ let h=`<div class="tools"><input id="search" type="search" placeholder="Sök lag" value="${esc(state.q)}" aria-label="Sök lag"></div>
+  <div class="chips">${ls.map(l=>`<button data-league="${esc(l.code)}" class="${state.league===l.code?"on":""}">${esc(l.name)}</button>`).join("")}</div>
+  ${legend(d)}<p class="note">Bästa odds hos svenska bolag för 1, X och 2. Färgen visar värdet. Tryck på en match för detaljer.</p>`;
+ if(!ms.length)return h+`<div class="empty">Ingen match matchar sökningen.</div>`;
  let last="";
  for(const m of ms){if(m.date!==last){h+=`<div class="day">${dayLong(m.date)}</div>`;last=m.date}h+=matchRow(m,d)}
  return h;
 }
 
+function calBars(d){
+ const live=d.calibration||[],bt=(d.backtest&&d.backtest.buckets)||[];
+ if(!live.length&&!bt.length)return "";
+ const all=[...live,...bt].map(b=>Math.abs(b.clv||0)),mx=Math.max(0.02,...all);
+ const bar=(v,h)=>{const w=v==null?0:Math.min(100,Math.abs(v)/mx*100);return `<div class="bl${h?" h":""}"><div class="l">${v<0?`<i style="width:${w}%"></i>`:""}</div><div class="r">${v>0?`<i style="width:${w}%"></i>`:""}</div></div>`};
+ const names=(bt.length?bt:live).map(b=>b.bucket);
+ return `<div class="cal">${names.map(n=>{const l=live.find(b=>b.bucket===n)||{},b=bt.find(x=>x.bucket===n)||{};
+  return `<div class="cb"><span>${esc(n)}</span><div class="bars">${bar(l.clv,false)}<div class="bv">Live ${sgn(l.clv)} (${l.n||0} matcher)</div>${bt.length?bar(b.clv,true)+`<div class="bv">Historiskt ${sgn(b.clv)} (${b.n} matcher)</div>`:""}</div></div>`}).join("")}</div>`;
+}
+
 function viewTrack(d){
- const t=d.track,c=v=>v==null?"":v>0?"pos":"neg";
- let h=`<div class="stats">
-  <div class="stat"><b>${t.n}</b><span>avgjorda spel</span></div>
-  <div class="stat"><b class="${c(t.clv)}">${sgn(t.clv)}</b><span>snitt-CLV</span></div>
-  <div class="stat"><b class="${c(t.roi)}">${sgn(t.roi)}</b><span>ROI</span></div></div>
-  <div class="note">${t.n<300?`${t.n} av 300 spel som krävs för en slutsats`:"Över 300 spel. CLV avgör om fördelen är verklig."}</div>
-  <div class="bar"><i style="width:${Math.min(100,t.n/3)}%"></i></div>
-  <p class="note">Titta främst på CLV. Positiv ROI utan positivt CLV är tur.</p>`;
+ const t=d.track,a=d.accuracy||{};
+ let h=`<h2>${t.n<300?"Facit byggs upp":"Över 300 spel avgjorda"}</h2>
+  <div class="kpis">
+   <div><b>${t.n}</b><span>avgjorda spel${d.pending?` · ${d.pending} väntar`:""}</span></div>
+   <div><b class="${cls(t.clv)}">${sgn(t.clv)}</b><span>snitt-CLV</span></div>
+   <div><b class="${cls(t.roi)}">${sgn(t.roi)}</b><span>ROI</span></div></div>
+  <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="300" aria-valuenow="${Math.min(300,t.n)}"><i style="width:${Math.min(100,t.n/3)}%"></i></div>
+  <p class="note">${t.n<300?`${t.n} av 300 spel som krävs för en slutsats.`:"CLV avgör om fördelen är verklig."} Titta främst på CLV. Positiv ROI utan positivt CLV är tur.</p>
+  <h2>Stiger CLV med värdet?</h2>
+  <p class="note">Varje avgjord match grupperas efter värdet vid prognosen. Fungerar värdemåttet ska stapeln växa åt höger ju högre värdet är. Det syns långt innan 300 spel finns. Ljus stapel = historiskt test ${esc(d.backtest?d.backtest.seasons:"")}.</p>
+  ${calBars(d)}`;
+ if(a.n)h+=`<h2>Träffsäkerhet</h2><p class="note">Log loss på ${a.n} avgjorda matcher, lägre är bättre. Marknaden ${a.market!=null?num(a.market,3):"–"} · Elo ${a.elo!=null?num(a.elo,3):"–"}.</p>`;
  const per=d.leagues.filter(l=>l.track&&l.track.n);
- if(per.length)h+=`<h2>Per liga</h2><table><tr><th>Liga</th><th>Spel</th><th>CLV</th><th>ROI</th></tr>`+
-  per.map(l=>`<tr><td>${esc(l.name)}</td><td>${l.track.n}</td><td class="${c(l.track.clv)}">${sgn(l.track.clv)}</td><td class="${c(l.track.roi)}">${sgn(l.track.roi)}</td></tr>`).join("")+`</table>`;
+ if(per.length)h+=`<h2>Per liga</h2><div class="scroll"><table><tr><th>Liga</th><th>Spel</th><th>CLV</th><th>ROI</th></tr>`+
+  per.map(l=>`<tr><td>${esc(l.name)}</td><td>${l.track.n}</td><td class="${cls(l.track.clv)}">${sgn(l.track.clv)}</td><td class="${cls(l.track.roi)}">${sgn(l.track.roi)}</td></tr>`).join("")+`</table></div>`;
  const hist=d.history||[];
- h+=`<h2>Senaste spelen</h2>`+(hist.length?`<table><tr><th>Match</th><th>Spel</th><th>CLV</th><th>Vinst</th></tr>`+
-  hist.map(r=>`<tr><td>${dayShort(r.date)}<br>${esc(r.home)}–${esc(r.away)} ${esc(r.result)}</td><td>${OUT[KEYS.indexOf(r.pick)]} @ ${odd(r.odds)}</td>
-   <td class="${c(r.clv)}">${sgn(r.clv)}</td><td class="${c(r.profit)}">${r.profit==null?"–":(r.profit>0?"+":"")+num(r.profit,2)}</td></tr>`).join("")+`</table>`
-  :`<div class="empty">Inga avgjorda spel än. De fylls i när matcherna är spelade.</div>`);
+ h+=`<h2>Senaste spelen</h2>`+(hist.length?`<div class="scroll"><table><tr><th>Match</th><th>Spel</th><th>CLV</th><th>Vinst</th></tr>`+
+  hist.map(r=>`<tr><td>${dayShort(r.date)} · ${esc(r.result)}<br>${esc(r.home)}–${esc(r.away)}</td><td>${OUT[KEYS.indexOf(r.pick)]} @ ${odd(r.odds)}</td>
+   <td class="${cls(r.clv)}">${sgn(r.clv)}</td><td class="${cls(r.profit)}">${r.profit==null?"–":(r.profit>0?"+":"")+num(r.profit,2)}</td></tr>`).join("")+`</table></div><p class="note">Vinst i enheter per spelad enhet.</p>`
+  :`<div class="empty">Inga avgjorda spel än. De fylls i när matcherna är spelade och stängningsoddsen publicerats, oftast inom några dagar.</div>`);
+ const bt=d.backtest;
+ if(bt&&bt.thresholds)h+=`<h2>Historiskt test</h2><div class="scroll"><table><tr><th>Tröskel</th><th>Spel</th><th>CLV</th><th>ROI</th></tr>`+
+  bt.thresholds.map(r=>`<tr><td>≥ ${pct(r.threshold)}</td><td>${r.n}</td><td class="${cls(r.clv)}">${sgn(r.clv)} ± ${num(r.se*100,1)}</td><td class="${cls(r.roi)}">${sgn(r.roi)}</td></tr>`).join("")+
+  `</table></div><p class="note">${bt.matches} matcher ${esc(bt.seasons)}, tio ligor. Bästa odds där kom från alla bolag i football-data, även sådana som inte finns i Sverige.</p>`;
  return h;
 }
 
 function viewHelp(d){
- return `<div class="card help">
-  <p><b>Så använder du appen</b><br>1. Öppna <b>Spel</b>. 2. Kolla oddset hos ditt spelbolag. 3. Spela bara om det är minst lika högt som <b>Ta om minst</b>.</p>
-  <p><b>Färgerna</b></p>${legend(d)}
-  <p><b>Ny omgång</b> hämtas automatiskt tisdag, fredag och lördag morgon. Vill du hämta direkt: tryck på "Hämta ny omgång nu", välj "Run workflow" och vänta ungefär 3 minuter. Tryck sedan på Uppdatera.</p>
-  <p><b>Bästa odds</b> kommer från svenska spelbolag (Svenska Spel, Unibet, Betsson, LeoVegas med flera).</p>
-  <p><b>Rättvis chans</b> är marknadens snittodds med bolagens marginal borttagen. I test har den varit bättre än vår egen modell.</p>
-  <p><b>Värde</b> = odds × rättvis chans − 1. Ett spel visas när värdet är minst ${pct(d.value_threshold)}.</p>
-  <p><b>CLV</b> visar om oddset var bättre än stängningsoddset. Positivt CLV över minst 300 spel tyder på en verklig fördel. I historiska test gav signalerna CLV +4,5 % (227 spel).</p>
-  <p><b>Elo</b> visas bara som jämförelse och ger aldrig spelsignal.</p>
-  <p class="note">Kontrollera alltid oddset hos ditt bolag innan du spelar. Spela bara för pengar du har råd att förlora.</p>
-  <button class="btn" data-demo="${state.demo?"0":"1"}">${state.demo?"Avsluta exempel":"Visa exempel"}</button></div>`;
+ const gh=location.hostname.endsWith("github.io");
+ const u=gh?location.hostname.split(".")[0]:"",r=gh?(location.pathname.split("/")[1]||"oddsmodellen"):"";
+ return `<h2>Så använder du appen</h2>
+  <div class="card"><p>1. Öppna <b>Spel</b>. 2. Kolla oddset hos ditt bolag. 3. Spela bara om det är minst <b>Ta om minst</b>. 4. Satsa högst insatsförslaget.</p></div>
+  <h2>Vad betyder det?</h2>
+  <div class="card">
+  <p><b>Rättvis chans</b> är marknadens snittodds (bara spelbolag, inga börser) med bolagens marginal borttagen. Den har varit bättre än vår egen Elo-modell i alla tester.</p>
+  <p><b>Värde</b> = bästa odds × rättvis chans − 1. Ett spel visas från ${pct(d.value_threshold)} och räknas som starkt från ${pct(d.strong_threshold)}.</p>
+  <p><b>Bästa odds</b> är det högsta oddset hos svenska licensierade bolag (Svenska Spel, ATG, Unibet, Betsson, LeoVegas med flera).</p>
+  <p><b>Insats</b> är kvarts-Kelly: en fjärdedel av den teoretiskt bästa andelen av kassan, aldrig mer än ${pct(d.kelly_cap??0.02)}. Den skyddar mot att modellen överskattar sitt värde.</p>
+  <p><b>CLV</b> visar om oddset var bättre än marknadens stängningsodds. Det är det snabbaste ärliga måttet på om man har en fördel. Positivt CLV över minst 300 spel krävs innan något kallas belagt.</p>
+  <p><b>Kontrollera oddset</b> visas när värdet är ${pct(d.check_threshold??0.1)} eller mer. Så stora värden beror nästan alltid på ett felaktigt odds som bolaget kan annullera, eller på att matchen inte finns hos bolaget.</p>
+  <p><b>Arbitrage</b> visas när bästa odds hos olika svenska bolag tillsammans ger mindre än 100 %. Det är sällsynt och försvinner snabbt.</p>
+  <p><b>Elo</b> visas bara som jämförelse och ger aldrig spelsignal.</p></div>
+  <h2>Ärligt läge</h2>
+  <div class="card"><p>I historiska test gav signalerna CLV ${d.backtest&&d.backtest.thresholds?sgn(d.backtest.thresholds[0].clv):"+4,5 %"} (${d.backtest&&d.backtest.thresholds?d.backtest.thresholds[0].n:227} spel). Det är under 300 spel och gjordes med bolag som inte alla finns i Sverige. Det är alltså inte belagt än. Facit fylls i automatiskt.</p></div>
+  <h2>Ansvarsfullt spel</h2>
+  <div class="card"><p>Spel ska vara underhållning. Bestäm en kassa du har råd att förlora och höj den aldrig för att jaga förluster. 18 år krävs.</p>
+  <p>Stödlinjen: 020-81 91 00, <a href="https://www.stodlinjen.se" rel="noopener">stodlinjen.se</a>. Stäng av dig från allt licensierat spel på <a href="https://www.spelpaus.se" rel="noopener">spelpaus.se</a>.</p></div>
+  <h2>Uppdatering</h2>
+  <div class="card"><p>Nya odds hämtas automatiskt tisdag, fredag och lördag morgon. Tryck <b>Uppdatera</b> för att läsa in den senaste versionen.</p>
+  ${gh?`<p class="note">För ägaren: <a href="https://github.com/${esc(u)}/${esc(r)}/actions/workflows/drift.yml" rel="noopener">hämta ny omgång nu</a> (Run workflow, cirka 3 minuter).</p>`:""}
+  <button class="btn alt" data-demo="${state.demo?"0":"1"}">${state.demo?"Avsluta exempel":"Visa exempel"}</button></div>`;
 }
+
+function header(d){
+ const ms=d?upcoming(d):[],sig=ms.filter(m=>m.pick);
+ const best=sig.reduce((a,m)=>Math.max(a,m.value),0);
+ document.getElementById("hero").innerHTML=d?[
+  [sig.length,sig.length===1?"spel med värde":"spel med värde"],
+  [sig.length?sgn(best):"–","högsta värde"],
+  [ms.length,"kommande matcher"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join(""):"";
+ let st="";
+ if(!d)st="Ingen data hittades.";
+ else if(state.demo)st="Exempelläge";
+ else{
+  st="Uppdaterad "+updatedTxt(d.updated);
+  if(ms.length)st+=` · ${dayShort(ms[0].date)}–${dayShort(ms[ms.length-1].date)}`;
+ }
+ document.getElementById("status").textContent=st;
+ const age=d&&!state.demo?(Date.now()-new Date(String(d.updated).replace(" ","T")+":00").getTime())/36e5:0;
+ const al=document.getElementById("alert");
+ al.classList.toggle("on",age>30);
+ document.getElementById("alertTxt").textContent=age>30?`Oddsen är ${Math.round(age)} timmar gamla. De kan ha ändrats, så kontrollera hos ditt bolag.`:"";
+}
+function updatedTxt(u){const t=new Date(String(u).replace(" ","T")+":00");return isNaN(t)?String(u):`${DAYS[t.getDay()].slice(0,3)} ${t.getDate()}/${t.getMonth()+1} ${pad(t.getHours())}:${pad(t.getMinutes())}`}
 
 function render(){
  const d=state.data,v=document.getElementById("view");
- document.getElementById("banner").hidden=!state.demo;
- document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===state.tab));
- if(!d){v.innerHTML=`<div class="empty">Hittar ingen data.<br><button class="btn" data-demo="1">Visa exempel</button></div>`;document.getElementById("updated").textContent="";return}
- document.getElementById("updated").textContent=state.demo?"Exempel":"Uppdaterad "+d.updated;
- const ms=allMatches(d);
- document.getElementById("next").textContent=ms.length?`Omgång: ${dayLong(ms[0].date)} – ${dayLong(ms[ms.length-1].date)}, ${ms.length} matcher`:"Nästa omgång läggs ut oftast torsdag–fredag";
+ document.getElementById("banner").classList.toggle("on",state.demo);
+ document.querySelectorAll("#tabs button").forEach(b=>{b.classList.toggle("on",b.dataset.tab===state.tab);b.setAttribute("aria-current",b.dataset.tab===state.tab?"page":"false")});
+ header(d);
+ if(!d){v.innerHTML=`<div class="empty"><p>Hittar ingen data.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;return}
  v.innerHTML=({signals:viewSignals,matches:viewMatches,track:viewTrack,help:viewHelp}[state.tab]||viewSignals)(d);
 }
 
 function demoData(){
- const days=n=>{const t=new Date();t.setDate(t.getDate()+n);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+ const days=n=>{const t=new Date();t.setDate(t.getDate()+n);return localDate(t)};
  const mk=(h,a,fair,best,avg,elo,date,time)=>{const v=best.map((o,i)=>o*fair[i]-1),k=v.indexOf(Math.max(...v));
-  const bk=["Unibet","Betsson","Svenska Spel","LeoVegas","NordicBet"];
-  return {id:h+a,date,time,home:h,away:a,fair,elo,avg,best,books:best.map((o,i)=>bk[(h.length+i)%5]),pick:v[k]>=0.01?KEYS[k]:null,value:v[k]}};
- return {updated:"exempel",value_threshold:0.01,strong_threshold:0.02,track:{n:84,clv:0.038,roi:0.051},
+  const bk=["Unibet","Betsson","Svenska Spel","LeoVegas","ATG"];
+  return {id:h+a,date,time,home:h,away:a,fair,elo,avg,best,books:best.map((o,i)=>bk[(h.length+i)%5]),pick:v[k]>=0.01?KEYS[k]:null,value:v[k],
+   margin:avg.reduce((s,o)=>s+1/o,0)-1,book_sum:best.reduce((s,o)=>s+1/o,0),arb:false,check:v[k]>=0.1}};
+ return {updated:"exempel",value_threshold:0.01,strong_threshold:0.02,check_threshold:0.1,kelly_fraction:0.25,kelly_cap:0.02,
+  track:{n:84,clv:0.038,roi:0.051},pending:6,accuracy:{n:410,market:0.981,elo:1.002},
+  calibration:[{bucket:"under 0 %",n:320,clv:-0.014},{bucket:"0–1 %",n:52,clv:0.006},{bucket:"1–2 %",n:21,clv:0.017},{bucket:"minst 2 %",n:17,clv:0.061}],
+  backtest:{seasons:"2025/26–2026/27",matches:3337,buckets:[{bucket:"under 0 %",n:2716,clv:-0.015},{bucket:"0–1 %",n:394,clv:0.007},{bucket:"1–2 %",n:128,clv:0.019},{bucket:"minst 2 %",n:99,clv:0.079}],
+   thresholds:[{threshold:0.01,n:227,clv:0.045,se:0.008,roi:0.127},{threshold:0.02,n:99,clv:0.079,se:0.014,roi:0.449}]},
   leagues:[
    {code:"E0",name:"Premier League",track:{n:31,clv:0.042,roi:0.12},matches:[
     mk("Arsenal","Everton",[0.62,0.22,0.16],[1.64,4.40,6.90],[1.58,4.10,6.10],[0.58,0.24,0.18],days(2),"16:00"),
@@ -246,8 +388,16 @@ function demoData(){
    {date:days(-5),home:"Köln",away:"Bochum",pick:"A",odds:4.10,result:"1–1",clv:-0.01,profit:-1}]};
 }
 
-function prep(d){if(d)d.leagues.forEach(l=>l.matches.forEach(m=>{if(m.pick&&!(m.value>=d.value_threshold))m.pick=null}));return d}
+function prep(d){if(d&&Array.isArray(d.leagues))d.leagues.forEach(l=>l.matches.forEach(m=>{if(m.pick&&!(m.value>=d.value_threshold))m.pick=null}));else d=null;return d}
 function setDemo(on){state.demo=on;state.data=on?prep(demoData()):state.real;try{history.replaceState(null,"",on?"#demo":location.pathname+location.search)}catch(e){}render()}
+let toastT;
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
+
+async function share(){
+ const url=location.href.split("#")[0];
+ try{if(navigator.share){await navigator.share({title:"Oddsmodellen",text:"Värdespel i fotboll, uppdateras automatiskt.",url});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);toast("Länken är kopierad")}catch(e){toast(url)}
+}
 
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
@@ -255,18 +405,23 @@ document.addEventListener("click",e=>{
  else if(b.dataset.league){state.league=b.dataset.league;store.set("om_league",state.league)}
  else if(b.dataset.demo){setDemo(b.dataset.demo==="1");return}
  else if(b.id==="exitDemo"){setDemo(false);return}
+ else if(b.id==="share"){share();return}
  else if(b.id==="refresh"){b.textContent="Hämtar …";location.reload();return}
  else return;
  render();
 });
+document.addEventListener("input",e=>{
+ if(e.target.id==="search"){state.q=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById("search");if(s){s.focus();try{s.setSelectionRange(pos,pos)}catch(x){}}}
+});
+document.addEventListener("change",e=>{
+ if(e.target.id==="bankIn"){const v=Math.max(0,Math.round(Number(String(e.target.value).replace(/\s/g,"").replace(",","."))||0));state.bank=v;store.set("om_bank",v||"");render()}
+});
 addEventListener("hashchange",()=>setDemo(location.hash==="#demo"));
 
 (async()=>{
- // På GitHub Pages: länk till körningen som hämtar ny data (tryck "Run workflow" där).
- if(location.hostname.endsWith("github.io")){const u=location.hostname.split(".")[0],r=location.pathname.split("/")[1]||"oddsmodellen",a=document.getElementById("fetchNew");a.href=`https://github.com/${u}/${r}/actions/workflows/drift.yml`;a.hidden=false}
  if(window.ODDS)state.real=window.ODDS;
  else{try{state.real=await(await fetch("data.json",{cache:"no-store"})).json()}catch(e){state.real=null}}
- prep(state.real);
+ state.real=prep(state.real);
  setDemo(location.hash==="#demo");
 })();
 }

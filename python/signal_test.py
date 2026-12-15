@@ -8,6 +8,7 @@ CLV = bästa odds × rättvis P vid stängning (Avg, power) − 1.
 Urval: säsong 2025/26 och 2026/27, alla tio ligor, rader där oddskällan är Avg och
 öppning, stängning, bästa odds och resultat finns.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -16,7 +17,7 @@ import pandas as pd
 
 from odds import power_fair
 from step3_model import outcome
-from step5_drift import LEAGUES, value_signals
+from step5_drift import BUCKETS, LEAGUES, value_signals
 
 HERE = Path(__file__).parent
 SEASONS = [2526, 2627]
@@ -54,6 +55,20 @@ def run():
         c, p = clv[k], profit[k]
         lines.append(f"{t:>8.0%}{k.sum():>7}{c.mean():>8.1%}{c.std(ddof=1) / np.sqrt(k.sum()):>6.1%}"
                      f"{(c > 0).mean():>7.0%}{p.mean():>8.1%}{p.std(ddof=1) / np.sqrt(k.sum()):>7.1%}")
+    lines += ["", "Kalibrering, alla matcher (utfallet med störst värde):", f"{'Värde':<11}{'Matcher':>8}{'CLV':>8}{'±':>6}"]
+    summary = {"seasons": "2025/26–2026/27", "matches": int(len(df)), "thresholds": [], "buckets": []}
+    for lo, hi, name in BUCKETS:
+        k = (val >= lo) & (val < hi)
+        se = clv[k].std(ddof=1) / np.sqrt(k.sum())
+        lines.append(f"{name:<11}{k.sum():>8}{clv[k].mean():>8.1%}{se:>6.1%}")
+        summary["buckets"].append({"bucket": name, "n": int(k.sum()), "clv": float(clv[k].mean()), "se": float(se)})
+    for t in THRESHOLDS[1:]:
+        k = val >= t
+        summary["thresholds"].append({"threshold": t, "n": int(k.sum()), "clv": float(clv[k].mean()),
+                                      "se": float(clv[k].std(ddof=1) / np.sqrt(k.sum())),
+                                      "roi": float(profit[k].mean())})
+    (HERE.parent / "reports" / "signaltest.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1),
+                                                            encoding="utf-8")
     lines += ["", "Per liga vid 1 %:", f"{'Liga':<6}{'Spel':>6}{'CLV':>8}{'ROI':>8}"]
     k1 = val >= 0.01
     for lg in LEAGUES:
