@@ -57,7 +57,7 @@ Appen gör tre saker åt dig:
 | Välj **Lägg till på hemskärmen** | Välj **Lägg till på startskärmen** |
 | Tryck **Lägg till** | Tryck **Lägg till** |
 
-Nu finns en grön ikon som heter *Oddsmodellen* bland dina appar.
+Nu finns *Oddsmodellen* som en ikon bland dina appar.
 
 ### På datorn
 
@@ -90,8 +90,8 @@ Dagens spelförslag, sorterade efter hur stort värdet är. Överst finns rutan 
 
 | Färg | Betyder |
 |---|---|
-| **Mörkgrön** – Starkt värde | Värde på minst 2 % |
-| **Ljusgrön** – Värde | Värde på 1–2 % |
+| **Mörkblå** – Starkt värde | Värde på minst 2 % |
+| **Ljusblå** – Värde | Värde på 1–2 % |
 | **Grå** – Nära | Under 1 %, visas bara som information. Spela inte. |
 
 Matcher som redan har börjat försvinner automatiskt.
