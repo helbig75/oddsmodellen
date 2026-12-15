@@ -135,7 +135,7 @@ def rows(events, match):
                     if bk["key"] in SWEDISH:
                         sep[i].append(p)
                         if p > book.get(i, ("", 0))[1]:
-                            book[i] = (bk.get("title", bk["key"]), p)
+                            book[i] = (bk.get("title", bk["key"]).replace(" (SE)", ""), p)
         if len(allp[0]) < 3 or not sep[0]:      # för få bolag för ett pålitligt snitt
             continue
         t = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")).astimezone(tz)

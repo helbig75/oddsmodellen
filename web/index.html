@@ -121,7 +121,7 @@ function detail(m,d){
   <tr><td>Rättvist odds</td>${m.fair.map(p=>`<td>${odd(p?1/p:null)}</td>`).join("")}</tr>
   <tr><td>Lägsta odds att ta</td>${m.fair.map(p=>`<td>${odd(minOdds(p,d))}</td>`).join("")}</tr>
   <tr><td>Bästa odds</td>${m.best.map(o=>`<td>${odd(o)}</td>`).join("")}</tr>
-  ${m.books&&m.books.some(Boolean)?`<tr><td>Hos</td>${m.books.map(b=>`<td>${esc(b||"–")}</td>`).join("")}</tr>`:""}
+  ${m.books&&m.books.some(Boolean)?`<tr><td>Hos</td>${m.books.map(b=>`<td>${esc((b||"–").replace(" (SE)",""))}</td>`).join("")}</tr>`:""}
   <tr><td>Värde</td>${v.map(x=>`<td class="${x>0?"pos":""}">${sgn(x)}</td>`).join("")}</tr>
   <tr><td>Snittodds</td>${m.avg.map(o=>`<td>${odd(o)}</td>`).join("")}</tr>
   <tr><td>Elo (jämförelse)</td>${m.elo.map(p=>`<td>${pct(p)}</td>`).join("")}</tr>
@@ -135,7 +135,7 @@ function betCard(m,d){
   <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>
   <div class="bet">
    <div><span>Spela</span><b>${OUT[k]}</b><span>${esc(pickName(m,k))}</span></div>
-   <div><span>Bästa odds</span><b>${odd(m.best[k])}</b><span>${esc((m.books||[])[k]||"")}</span></div>
+   <div><span>Bästa odds</span><b>${odd(m.best[k])}</b><span>${esc(((m.books||[])[k]||"").replace(" (SE)",""))}</span></div>
    <div><span>Ta om minst</span><b>${odd(minOdds(m.fair[k],d))}</b></div>
   </div>
   <details><summary>Detaljer</summary>${detail(m,d)}</details>
