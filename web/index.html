@@ -124,6 +124,11 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer a{color:inherit}
+.sig{flex-basis:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
+.sig .mono{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--em);color:#fff;font-weight:800;font-size:19px;letter-spacing:-.02em;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--em)}
+.sig .by{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.sig .name{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1}
+.sig .name i{font-style:normal;color:var(--deep);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:380px){.pickrow b{font-size:22px}.mrow>summary{grid-template-columns:minmax(0,1fr) repeat(3,48px)}}
 </style>
@@ -143,7 +148,8 @@ footer a{color:inherit}
  <button data-tab="help">Om</button>
 </div></nav>
 <main class="wrap" id="view"></main>
-<footer><div class="wrap"><span>18+. Spel kan vara beroendeframkallande.</span><span>Stödlinjen: 020-81 91 00, <a href="https://www.stodlinjen.se" rel="noopener">stodlinjen.se</a></span><span>Spelpaus: <a href="https://www.spelpaus.se" rel="noopener">spelpaus.se</a></span></div></footer>
+<footer><div class="wrap"><span>18+. Spel kan vara beroendeframkallande.</span><span>Stödlinjen: 020-81 91 00, <a href="https://www.stodlinjen.se" rel="noopener">stodlinjen.se</a></span><span>Spelpaus: <a href="https://www.spelpaus.se" rel="noopener">spelpaus.se</a></span>
+ <div class="sig"><span class="mono" aria-hidden="true">H</span><span class="by">Produced by</span><span class="name">Helbig <i>· 2026</i></span></div></div></footer>
 <div id="toast" role="status"></div>
 <script src="data.js" onerror="void 0"></script>
 <script>
@@ -324,6 +330,10 @@ function viewHelp(d){
   <h2>Ansvarsfullt spel</h2>
   <div class="card"><p>Spel ska vara underhållning. Bestäm en kassa du har råd att förlora och höj den aldrig för att jaga förluster. 18 år krävs.</p>
   <p>Stödlinjen: 020-81 91 00, <a href="https://www.stodlinjen.se" rel="noopener">stodlinjen.se</a>. Stäng av dig från allt licensierat spel på <a href="https://www.spelpaus.se" rel="noopener">spelpaus.se</a>.</p></div>
+  <h2>Spara och dela</h2>
+  <div class="card"><p><b>iPhone:</b> öppna appen i Safari, tryck på dela-ikonen och välj <b>Lägg till på hemskärmen</b>. <b>Android:</b> öppna i Chrome, tryck på menyn ⋮ och välj <b>Lägg till på startskärmen</b>.</p>
+  <p>Tryck <b>Dela</b> högst upp för att skicka länken. Den som får den ser samma odds, och kassan stannar på din egen enhet.</p>
+  <p class="note">Hela guiden: <a href="https://github.com/helbig75/oddsmodellen#readme" rel="noopener">läs instruktionen</a>.</p></div>
   <h2>Uppdatering</h2>
   <div class="card"><p>Nya odds hämtas automatiskt tisdag, fredag och lördag morgon. Tryck <b>Uppdatera</b> för att läsa in den senaste versionen.</p>
   ${gh?`<p class="note">För ägaren: <a href="https://github.com/${esc(u)}/${esc(r)}/actions/workflows/drift.yml" rel="noopener">hämta ny omgång nu</a> (Run workflow, cirka 3 minuter).</p>`:""}
