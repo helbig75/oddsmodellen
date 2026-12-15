@@ -1,5 +1,5 @@
-2026-12-15 18:30
-Kvot före: använt 36, kvar 464. Gräns i projektet: 400/mån.
+2026-12-15 19:33
+Kvot före: använt 54, kvar 446. Gräns i projektet: 400/mån.
 E0: 10 matcher
 E1: 12 matcher
 SP1: 10 matcher
@@ -10,4 +10,4 @@ P1: 9 matcher
 N1: 9 matcher
 B1: 9 matcher
 T1: 9 matcher
-Kvot efter: använt 54.
+Kvot efter: använt 72.

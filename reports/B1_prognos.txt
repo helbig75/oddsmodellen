@@ -2,7 +2,7 @@ B1 Pro League – prognos 2026-12-15
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-18 Antwerp – Oud-Heverlee Leuven   41%/25%/34%         2.40/3.65/3.00     45%/26%/29%      2 @ 3.00 (+1.9%)
+2026-12-18 Antwerp – Oud-Heverlee Leuven   41%/25%/34%         2.40/3.65/3.00     45%/26%/29%      2 @ 3.00 (+1.8%)
 2026-12-19 Beveren – Mechelen              50%/25%/26%         2.00/3.80/3.65     46%/26%/28%      
 2026-12-19 Cercle Brugge – Waregem         43%/26%/31%         2.25/3.65/3.20     41%/26%/32%      
 2026-12-19 Charleroi – Genk                41%/26%/33%         2.40/3.65/2.92     47%/26%/28%      

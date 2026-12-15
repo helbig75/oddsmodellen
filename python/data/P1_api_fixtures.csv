@@ -1,10 +1,10 @@
-date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,book_h,book_d,book_a,n_books,n_se
-2026-12-19,19:00,Alverca,Gil Vicente,2.525,3.077,2.702,2.62,3.15,2.9,Betinia (SE),ATG (SE),ATG (SE),28,13
-2026-12-19,21:30,Arouca,Casa Pia,1.75,3.479,4.344,1.83,3.65,4.8,888sport (SE),ATG (SE),ATG (SE),28,13
-2026-12-20,16:30,Nacional,Moreirense,2.35,3.065,2.924,2.45,3.2,3.0,Betsson,Svenska Spel,Svenska Spel,28,13
-2026-12-20,19:00,Estrela,Maritimo,1.95,3.297,3.629,2.0,3.4,3.8,Hajper (SE),ATG (SE),ATG (SE),27,13
-2026-12-20,21:30,Santa Clara,Guimaraes,2.356,3.137,2.845,2.55,3.2,2.95,ATG (SE),ATG (SE),Nordic Bet,27,13
-2026-12-21,19:45,Rio Ave,Benfica,14.998,7.945,1.112,18.0,8.5,1.14,ATG (SE),888sport (SE),CampoBet (SE),25,13
-2026-12-21,21:45,Famalicao,Porto,6.579,4.16,1.413,7.5,4.4,1.44,Svenska Spel,Hajper (SE),Mr Green (SE),25,13
-2026-12-22,19:45,Sp Braga,Academico Viseu,1.323,4.695,7.999,1.36,4.8,9.0,Mr Green (SE),Nordic Bet,CampoBet (SE),16,7
-2026-12-22,21:45,Sp Lisbon,Estoril,1.161,6.904,11.693,1.18,7.1,13.0,CampoBet (SE),Betsson,888sport (SE),16,7
+date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,book_h,book_d,book_a,pin_h,pin_d,pin_a,n_books,n_se
+2026-12-19,19:00,Alverca,Gil Vicente,2.521,3.073,2.7,2.62,3.15,2.9,Betinia,ATG,ATG,2.73,3.16,2.75,27,13
+2026-12-19,21:30,Arouca,Casa Pia,1.747,3.473,4.339,1.83,3.65,4.8,888sport,ATG,ATG,1.83,3.63,4.37,27,13
+2026-12-20,16:30,Nacional,Moreirense,2.344,3.066,2.921,2.45,3.2,3.0,Betsson,Svenska Spel,Svenska Spel,2.51,3.15,3.02,27,13
+2026-12-20,19:00,Estrela,Maritimo,1.949,3.293,3.62,2.0,3.4,3.8,Hajper,ATG,ATG,1.99,3.5,3.85,26,13
+2026-12-20,21:30,Santa Clara,Guimaraes,2.357,3.13,2.833,2.55,3.2,2.95,ATG,ATG,Nordic Bet,2.4,3.32,3.04,26,13
+2026-12-21,19:45,Rio Ave,Benfica,14.958,7.929,1.113,18.0,8.5,1.14,ATG,888sport,CampoBet,15.44,9.47,1.14,25,13
+2026-12-21,21:45,Famalicao,Porto,6.579,4.16,1.413,7.5,4.4,1.44,Svenska Spel,Hajper,Mr Green,6.92,4.5,1.45,25,13
+2026-12-22,19:45,Sp Braga,Academico Viseu,1.318,4.736,7.92,1.36,5.0,9.0,Mr Green,ATG,CampoBet,1.33,5.12,9.23,24,13
+2026-12-22,21:45,Sp Lisbon,Estoril,1.161,6.904,11.693,1.18,7.1,13.0,CampoBet,Betsson,888sport,1.18,7.91,12.33,16,7
