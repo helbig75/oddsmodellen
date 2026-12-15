@@ -1,4 +1,14 @@
 I1 Serie A – prognos 2026-12-15
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
-Inga matcher de närmaste 8 dagarna i fixtures-filen.
+Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
+2026-12-18 Frosinone – Lazio               33%/24%/43%         2.90/4.10/2.28     23%/26%/51%      
+2026-12-18 Lecce – Inter                   9%/15%/76%          9.60/6.20/1.33     7%/17%/75%       
+2026-12-19 Milan – Como                    37%/27%/36%         2.63/3.60/2.70     43%/28%/29%      
+2026-12-19 Roma – Juventus                 51%/26%/24%         1.97/3.85/4.00     57%/26%/18%      
+2026-12-19 Sassuolo – Parma                53%/25%/22%         1.89/3.80/4.40     42%/28%/30%      
+2026-12-20 Atalanta – Napoli               35%/24%/41%         2.75/4.00/2.38     38%/28%/33%      
+2026-12-20 Fiorentina – Bologna            42%/28%/30%         2.33/3.45/3.25     28%/28%/44%      
+2026-12-20 Genoa – Udinese                 43%/30%/27%         2.25/3.25/3.55     49%/28%/24%      
+2026-12-20 Torino – Cagliari               47%/29%/24%         2.06/3.50/4.00     48%/28%/24%      
+2026-12-20 Venezia – Monza                 43%/27%/30%         2.33/3.55/3.20     37%/28%/35%      

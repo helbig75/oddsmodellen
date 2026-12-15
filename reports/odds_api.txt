@@ -1,5 +1,5 @@
-2026-12-15 18:19
-Kvot före: använt 0, kvar 500. Gräns i projektet: 400/mån.
+2026-12-15 18:22
+Kvot före: använt 18, kvar 482. Gräns i projektet: 400/mån.
 E0: 10 matcher
 E1: 12 matcher
 SP1: 10 matcher
@@ -9,5 +9,5 @@ F1: 0 matcher
 P1: 9 matcher
 N1: 9 matcher
 B1: 9 matcher
-T1: 8 matcher | okända lag: ['Basaksehir', 'Erzurum BB']
-Kvot efter: använt 18.
+T1: 9 matcher
+Kvot efter: använt 36.

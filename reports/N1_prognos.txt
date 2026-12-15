@@ -1,4 +1,13 @@
 N1 Eredivisie – prognos 2026-12-15
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
-Inga matcher de närmaste 8 dagarna i fixtures-filen.
+Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
+2026-12-18 Telstar – Willem II             57%/22%/21%         1.73/4.10/4.70     59%/24%/17%      
+2026-12-19 Excelsior – AZ Alkmaar          23%/23%/54%         4.50/4.10/1.83     29%/27%/44%      1 @ 4.50 (+1.6%)
+2026-12-19 For Sittard – Sparta Rotterdam  38%/26%/37%         2.55/3.75/2.75     54%/25%/21%      
+2026-12-19 Utrecht – Heerenveen            31%/24%/45%         3.15/3.95/2.25     31%/27%/42%      
+2026-12-20 Cambuur – Groningen             35%/24%/41%         2.80/3.95/2.43     33%/27%/40%      
+2026-12-20 Feyenoord – Twente              44%/24%/32%         2.28/4.00/3.00     41%/27%/32%      
+2026-12-20 Go Ahead Eagles – Ajax          19%/20%/61%         5.00/4.70/1.61     17%/24%/59%      
+2026-12-20 Nijmegen – Den Haag             67%/18%/15%         1.51/5.00/6.40     72%/19%/9%       
+2026-12-20 PSV Eindhoven – Zwolle          89%/7%/4%           1.13/11.50/20.00   83%/13%/4%       
