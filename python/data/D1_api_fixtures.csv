@@ -1,10 +1,10 @@
-date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,n_books,n_se
-2026-12-18,20:30,Bayern Munich,Werder Bremen,1.318,5.969,7.375,1.33,6.33,8.0,31,13
-2026-12-19,15:30,Mainz,FC Koln,1.885,3.851,3.661,1.93,3.9,3.8,31,13
-2026-12-19,15:30,Augsburg,Paderborn,1.629,4.464,4.469,1.7,4.75,4.75,31,13
-2026-12-19,15:30,Leverkusen,Ein Frankfurt,1.462,5.196,5.403,1.53,5.3,6.0,31,13
-2026-12-19,15:30,Elversberg,Hamburg,1.812,3.949,3.895,1.88,4.1,4.0,31,13
-2026-12-19,18:30,RB Leipzig,Dortmund,2.225,3.992,2.765,2.3,4.1,2.9,31,13
-2026-12-20,15:30,Freiburg,Stuttgart,1.946,3.828,3.451,2.0,4.0,3.67,31,13
-2026-12-20,17:30,Union Berlin,Hoffenheim,3.809,4.188,1.782,4.0,4.5,1.85,31,13
-2026-12-20,19:30,Schalke 04,M'gladbach,2.136,3.746,3.054,2.25,3.85,3.1,31,13
+date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,book_h,book_d,book_a,n_books,n_se
+2026-12-18,20:30,Bayern Munich,Werder Bremen,1.318,5.969,7.375,1.33,6.33,8.0,Hajper (SE),Betinia (SE),ATG (SE),31,13
+2026-12-19,15:30,Mainz,FC Koln,1.885,3.851,3.661,1.93,3.9,3.8,Svenska Spel,Svenska Spel,Svenska Spel,31,13
+2026-12-19,15:30,Augsburg,Paderborn,1.629,4.464,4.469,1.7,4.75,4.75,Svenska Spel,CampoBet (SE),Nordic Bet,31,13
+2026-12-19,15:30,Leverkusen,Ein Frankfurt,1.462,5.196,5.403,1.53,5.3,6.0,ATG (SE),Hajper (SE),Nordic Bet,31,13
+2026-12-19,15:30,Elversberg,Hamburg,1.812,3.949,3.895,1.88,4.1,4.0,ATG (SE),ATG (SE),CampoBet (SE),31,13
+2026-12-19,18:30,RB Leipzig,Dortmund,2.225,3.992,2.765,2.3,4.1,2.9,Unibet (SE),Unibet (SE),Unibet (SE),31,13
+2026-12-20,15:30,Freiburg,Stuttgart,1.946,3.828,3.451,2.0,4.0,3.67,ATG (SE),ATG (SE),CampoBet (SE),31,13
+2026-12-20,17:30,Union Berlin,Hoffenheim,3.809,4.188,1.782,4.0,4.5,1.85,Betsson,CampoBet (SE),Unibet (SE),31,13
+2026-12-20,19:30,Schalke 04,M'gladbach,2.136,3.746,3.054,2.25,3.85,3.1,Unibet (SE),Unibet (SE),Betinia (SE),31,13

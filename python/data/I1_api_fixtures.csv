@@ -1,11 +1,11 @@
-date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,n_books,n_se
-2026-12-18,18:30,Frosinone,Lazio,2.854,3.837,2.217,2.9,4.1,2.28,34,13
-2026-12-18,20:45,Lecce,Inter,8.819,5.876,1.29,9.6,6.2,1.33,33,13
-2026-12-19,15:00,Sassuolo,Parma,1.814,3.689,4.172,1.89,3.8,4.4,34,13
-2026-12-19,18:00,Milan,Como,2.539,3.476,2.614,2.63,3.6,2.7,34,13
-2026-12-19,20:45,Roma,Juventus,1.895,3.618,3.874,1.97,3.85,4.0,34,13
-2026-12-20,12:30,Fiorentina,Bologna,2.254,3.31,3.163,2.33,3.45,3.25,34,13
-2026-12-20,15:00,Torino,Cagliari,2.022,3.238,3.895,2.06,3.5,4.0,34,13
-2026-12-20,15:00,Venezia,Monza,2.24,3.398,3.107,2.33,3.55,3.2,34,13
-2026-12-20,18:00,Genoa,Udinese,2.226,3.125,3.423,2.25,3.25,3.55,34,13
-2026-12-20,20:45,Atalanta,Napoli,2.696,3.826,2.314,2.75,4.0,2.38,34,13
+date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,book_h,book_d,book_a,n_books,n_se
+2026-12-18,18:30,Frosinone,Lazio,2.854,3.837,2.217,2.9,4.1,2.28,CampoBet (SE),Svenska Spel,Svenska Spel,34,13
+2026-12-18,20:45,Lecce,Inter,8.819,5.882,1.29,9.6,6.2,1.33,Betsson,Betsson,Svenska Spel,33,13
+2026-12-19,15:00,Sassuolo,Parma,1.813,3.685,4.184,1.89,3.8,4.4,Betinia (SE),ATG (SE),ATG (SE),34,13
+2026-12-19,18:00,Milan,Como,2.539,3.476,2.614,2.63,3.6,2.7,ATG (SE),CampoBet (SE),ATG (SE),34,13
+2026-12-19,20:45,Roma,Juventus,1.895,3.618,3.874,1.97,3.85,4.0,Svenska Spel,Svenska Spel,CampoBet (SE),34,13
+2026-12-20,12:30,Fiorentina,Bologna,2.254,3.31,3.163,2.33,3.45,3.25,CampoBet (SE),Nya Expekt (SE),Nordic Bet,34,13
+2026-12-20,15:00,Torino,Cagliari,2.022,3.238,3.895,2.06,3.5,4.0,Nya Expekt (SE),Nya Expekt (SE),CampoBet (SE),34,13
+2026-12-20,15:00,Venezia,Monza,2.24,3.398,3.107,2.33,3.55,3.2,Nya Expekt (SE),Nya Expekt (SE),Betsson,34,13
+2026-12-20,18:00,Genoa,Udinese,2.226,3.125,3.423,2.25,3.25,3.55,CampoBet (SE),Nya Expekt (SE),Nya Expekt (SE),34,13
+2026-12-20,20:45,Atalanta,Napoli,2.696,3.826,2.314,2.75,4.0,2.38,Svenska Spel,CampoBet (SE),Svenska Spel,34,13

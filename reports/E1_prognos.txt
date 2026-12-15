@@ -4,7 +4,7 @@ Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
 2026-12-18 West Brom – Sheffield United    51%/27%/23%         1.93/3.75/4.20     46%/27%/27%      
 2026-12-19 Birmingham – West Ham           34%/26%/40%         2.85/3.55/2.48     48%/27%/25%      
-2026-12-19 Bristol City – Cardiff          36%/25%/38%         2.65/3.80/2.55     39%/28%/33%      
+2026-12-19 Bristol City – Cardiff          36%/25%/38%         2.66/3.80/2.55     39%/28%/33%      
 2026-12-19 Burnley – Stoke                 39%/27%/34%         2.46/3.55/2.95     45%/27%/27%      
 2026-12-19 Derby – Lincoln                 42%/28%/30%         2.38/3.35/3.15     47%/27%/26%      
 2026-12-19 Middlesbrough – Portsmouth      69%/19%/12%         1.44/4.90/7.82     56%/25%/19%      
