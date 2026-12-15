@@ -121,7 +121,7 @@ def rows(events, match):
         if h is None or a is None or h == a:
             missing |= {n for n, m in ((ev["home_team"], h), (ev["away_team"], a)) if m is None}
             continue
-        allp, sep = {0: [], 1: [], 2: []}, {0: [], 1: [], 2: []}
+        allp, sep, book = {0: [], 1: [], 2: []}, {0: [], 1: [], 2: []}, {}
         for bk in ev.get("bookmakers", []):
             for mk in bk.get("markets", []):
                 if mk.get("key") != "h2h":
@@ -134,12 +134,15 @@ def rows(events, match):
                     allp[i].append(p)
                     if bk["key"] in SWEDISH:
                         sep[i].append(p)
+                        if p > book.get(i, ("", 0))[1]:
+                            book[i] = (bk.get("title", bk["key"]), p)
         if len(allp[0]) < 3 or not sep[0]:      # för få bolag för ett pålitligt snitt
             continue
         t = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")).astimezone(tz)
         out.append({"date": t.strftime("%Y-%m-%d"), "time": t.strftime("%H:%M"), "home": h, "away": a,
                     **{f"odds_{k}": round(sum(allp[i]) / len(allp[i]), 3) for i, k in enumerate("hda")},
                     **{f"best_{k}": max(sep[i]) for i, k in enumerate("hda")},
+                    **{f"book_{k}": book[i][0] for i, k in enumerate("hda")},
                     "n_books": len(allp[0]), "n_se": len(sep[0])})
     return out, sorted(missing)
 
@@ -164,6 +167,7 @@ def main(leagues):
         out, missing = rows(events, team_matcher(known))
         f = HERE / "data" / f"{lg}_api_fixtures.csv"
         cols = ["date", "time", "home", "away", "odds_h", "odds_d", "odds_a", "best_h", "best_d", "best_a",
+                "book_h", "book_d", "book_a",
                 "n_books", "n_se"]
         with open(f, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=cols)

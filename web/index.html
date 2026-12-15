@@ -121,6 +121,7 @@ function detail(m,d){
   <tr><td>Rättvist odds</td>${m.fair.map(p=>`<td>${odd(p?1/p:null)}</td>`).join("")}</tr>
   <tr><td>Lägsta odds att ta</td>${m.fair.map(p=>`<td>${odd(minOdds(p,d))}</td>`).join("")}</tr>
   <tr><td>Bästa odds</td>${m.best.map(o=>`<td>${odd(o)}</td>`).join("")}</tr>
+  ${m.books&&m.books.some(Boolean)?`<tr><td>Hos</td>${m.books.map(b=>`<td>${esc(b||"–")}</td>`).join("")}</tr>`:""}
   <tr><td>Värde</td>${v.map(x=>`<td class="${x>0?"pos":""}">${sgn(x)}</td>`).join("")}</tr>
   <tr><td>Snittodds</td>${m.avg.map(o=>`<td>${odd(o)}</td>`).join("")}</tr>
   <tr><td>Elo (jämförelse)</td>${m.elo.map(p=>`<td>${pct(p)}</td>`).join("")}</tr>
@@ -134,7 +135,7 @@ function betCard(m,d){
   <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>
   <div class="bet">
    <div><span>Spela</span><b>${OUT[k]}</b><span>${esc(pickName(m,k))}</span></div>
-   <div><span>Bästa odds</span><b>${odd(m.best[k])}</b></div>
+   <div><span>Bästa odds</span><b>${odd(m.best[k])}</b><span>${esc((m.books||[])[k]||"")}</span></div>
    <div><span>Ta om minst</span><b>${odd(minOdds(m.fair[k],d))}</b></div>
   </div>
   <details><summary>Detaljer</summary>${detail(m,d)}</details>
@@ -226,7 +227,8 @@ function render(){
 function demoData(){
  const days=n=>{const t=new Date();t.setDate(t.getDate()+n);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
  const mk=(h,a,fair,best,avg,elo,date,time)=>{const v=best.map((o,i)=>o*fair[i]-1),k=v.indexOf(Math.max(...v));
-  return {id:h+a,date,time,home:h,away:a,fair,elo,avg,best,pick:v[k]>=0.01?KEYS[k]:null,value:v[k]}};
+  const bk=["Unibet","Betsson","Svenska Spel","LeoVegas","NordicBet"];
+  return {id:h+a,date,time,home:h,away:a,fair,elo,avg,best,books:best.map((o,i)=>bk[(h.length+i)%5]),pick:v[k]>=0.01?KEYS[k]:null,value:v[k]}};
  return {updated:"exempel",value_threshold:0.01,strong_threshold:0.02,track:{n:84,clv:0.038,roi:0.051},
   leagues:[
    {code:"E0",name:"Premier League",track:{n:31,clv:0.042,roi:0.12},matches:[

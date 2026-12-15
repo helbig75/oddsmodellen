@@ -75,6 +75,7 @@ def add_file(df, lg, f, override=False):
     for k in "hda":
         new[f"open_{k}"] = man.get(f"odds_{k}")
         new[f"max_{k}"] = man.get(f"best_{k}", man.get(f"odds_{k}"))
+        new[f"book_{k}"] = man.get(f"book_{k}")
     new["time"] = man.get("time")
     if override:
         df = df[~(df["match_id"].isin(new["match_id"]) & df["hg"].isna())]
@@ -188,6 +189,7 @@ def export_json(results, log, now):
                 "elo": [num(getattr(r, f"elo_{l}")) for l in LABELS],
                 "avg": [num(x, 2) for x in (r.open_h, r.open_d, r.open_a)],
                 "best": [num(x, 2) for x in (r.best_h, r.best_d, r.best_a)],
+                "books": [None if pd.isna(b) else str(b) for b in (getattr(r, f"book_{k}", None) for k in "hda")],
                 "pick": r.pick if num(r.value) is not None and r.value >= VALUE else None,
                 "value": num(r.value)})
         out["leagues"].append({"code": lg, "name": LEAGUES.get(lg, lg), "matches": matches,
