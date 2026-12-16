@@ -259,9 +259,9 @@ def num(x, d=4):
     return None if x is None or pd.isna(x) else round(float(x), d)
 
 
-def backtest_summary():
-    """Det historiska signaltestet (signal_test.py), för jämförelse i Facit."""
-    f = REPORTS / "signaltest.json"
+def backtest_summary(name="signaltest.json"):
+    """Ett historiskt signaltest (signal_test.py eller signal_long_test.py), för Facit."""
+    f = REPORTS / name
     try:
         return json.loads(f.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -274,7 +274,8 @@ def export_json(results, log, now, ou=None, ou_log=None):
            "kelly_fraction": KELLY_FRACTION, "kelly_cap": KELLY_CAP,
            "track": track_record(log), "calibration": calibration(log), "accuracy": accuracy(log),
            "pending": int(log["value"].ge(VALUE).sum() - log["profit"].notna().sum()),
-           "backtest": backtest_summary(), "leagues": []}
+           "backtest": backtest_summary(),
+           "long_backtest": backtest_summary("signaltest_lang.json"), "leagues": []}
     for lg, up in results.items():
         matches = []
         for r in (up.itertuples() if len(up) else []):

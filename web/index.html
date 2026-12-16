@@ -360,6 +360,10 @@ function viewTrack(d){
  if(bt&&bt.thresholds)h+=`<h2>Historiskt test</h2><div class="scroll"><table><tr><th>Tröskel</th><th>Spel</th><th>CLV</th><th>ROI</th></tr>`+
   bt.thresholds.map(r=>`<tr><td>≥ ${pct(r.threshold)}</td><td>${r.n}</td><td class="${cls(r.clv)}">${sgn(r.clv)} ± ${num(r.se*100,1)}</td><td class="${cls(r.roi)}">${sgn(r.roi)}</td></tr>`).join("")+
   `</table></div><p class="note">${bt.matches} matcher ${esc(bt.seasons)}, tio ligor. Bästa odds där kom från alla bolag i football-data, även sådana som inte finns i Sverige.</p>`;
+ const lb=d.long_backtest;
+ if(lb)h+=`<h3>Tio äldre säsonger</h3><div class="scroll"><table><tr><th>Tröskel</th><th>Spel</th><th>CLV</th><th>ROI</th></tr>`+
+  lb.thresholds.map(r=>`<tr><td>≥ ${pct(r.threshold)}</td><td>${r.n}</td><td class="${cls(r.clv)}">${sgn(r.clv)} ± ${num(r.se*100,1)}</td><td class="${cls(r.roi)}">${sgn(r.roi)} ± ${num(r.roi_se*100,1)}</td></tr>`).join("")+
+  `</table></div><p class="note">${lb.matches.toLocaleString("sv-SE")} matcher ${esc(lb.seasons)}, tio ligor. Samma regel, på matcher som inte användes för att välja den. CLV mot Pinnacles stängningsodds.</p>`;
  return h+viewTotals(d);
 }
 
@@ -398,7 +402,7 @@ function viewHelp(d){
   <p><b>Arbitrage</b> visas när bästa odds hos olika svenska bolag tillsammans ger mindre än 100 %. Det är sällsynt och försvinner snabbt.</p>
   <p><b>Elo</b> visas bara som jämförelse och ger aldrig spelsignal.</p></div>
   <h2>Ärligt läge</h2>
-  <div class="card"><p>I historiska test gav signalerna CLV ${d.backtest&&d.backtest.thresholds?sgn(d.backtest.thresholds[0].clv):"+4,5 %"} (${d.backtest&&d.backtest.thresholds?d.backtest.thresholds[0].n:227} spel). Det är under 300 spel och gjordes med bolag som inte alla finns i Sverige. Det är alltså inte belagt än. Facit fylls i automatiskt.</p>${d.totals&&d.totals.backtest?`<p>Över/under: CLV ${sgn(d.totals.backtest.thresholds[1].clv)} på ${d.totals.backtest.thresholds[1].n} historiska spel. Sedan 2024 har signalerna blivit betydligt färre, och de kräver bästa oddset bland många bolag.</p>`:""}</div>
+  <div class="card">${d.long_backtest?`<p>I tio äldre säsonger gav signalerna CLV ${sgn(d.long_backtest.thresholds[0].clv)} på ${d.long_backtest.thresholds[0].n.toLocaleString("sv-SE")} spel, plus varje säsong och i alla tio ligor. Regeln har alltså historiskt slagit stängningsoddsen. Fördelen är liten: ROI blev ${sgn(d.long_backtest.thresholds[0].roi)} ± ${num(d.long_backtest.thresholds[0].roi_se*100,1)}, så vinst är inte säkrad.</p><p>Testet använde bästa oddset bland många bolag, även sådana som inte finns i Sverige. Med svenska bolag blir signalerna färre, och det är ännu inte belagt live. Signalerna har också blivit ovanligare med åren. Facit fylls i automatiskt.</p>`:`<p>Signalen är inte belagd än. Facit fylls i automatiskt.</p>`}${d.totals&&d.totals.backtest?`<p>Över/under: CLV ${sgn(d.totals.backtest.thresholds[1].clv)} på ${d.totals.backtest.thresholds[1].n} historiska spel. Sedan 2024 har signalerna blivit betydligt färre, och de kräver bästa oddset bland många bolag.</p>`:""}</div>
   <h2>Ansvarsfullt spel</h2>
   <div class="card"><p>Spel ska vara underhållning. Bestäm en kassa du har råd att förlora och höj den aldrig för att jaga förluster. 18 år krävs.</p>
   <p>Stödlinjen: 020-81 91 00, <a href="https://www.stodlinjen.se" rel="noopener">stodlinjen.se</a>. Stäng av dig från allt licensierat spel på <a href="https://www.spelpaus.se" rel="noopener">spelpaus.se</a>.</p></div>
