@@ -10,6 +10,9 @@ odds du faktiskt kan spela till.
 LAG: PROJEKTET FÅR ALDRIG KOSTA PENGAR (se CLAUDE.md, grundregel 6).
 - Bara gratisnivån (500 krediter/mån) används, och inget betalkort registreras.
 - Ett anrop kostar 1 kredit per region och marknad. Här: 2 regioner × 1 marknad = 2 per liga.
+- Över/under 2,5 mål hämtas bara på fredagar, efter 1X2, och bara om det då fortfarande finns
+  krediter kvar till månadens alla återstående 1X2-körningar (h2h_reserve). Högst 14 kördagar
+  i en månad: 14 × 20 + 5 fredagar × 20 = 380, under gränsen.
 - Före varje anrop kontrolleras att förbrukningen stannar under MAX_PER_MONTH (400).
   Annars stoppas körningen. Marginalen på 100 krediter skyddar mot felräkning.
 - Endpointen /sports är gratis och används för att läsa kvoten innan något kostar.
@@ -40,6 +43,9 @@ SWEDISH = {"atg_se", "betinia_se", "betmgm_se", "betsson", "campobet_se", "expek
 EXCHANGES = {"betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "matchbook", "smarkets"}
 SHARP = "pinnacle"           # sparas separat för framtida test (kostar inget extra)
 DAYS_AHEAD = 8
+RUN_DAYS = {1, 4, 5}         # tis, fre, lör (samma som cron i drift.yml)
+TOTALS_DAY = 4               # fredag
+MIN_BOOKS_TOTALS = 5         # färre bolag ger inget pålitligt snitt
 SPORT = {"E0": "soccer_epl", "E1": "soccer_efl_champ", "SP1": "soccer_spain_la_liga",
          "I1": "soccer_italy_serie_a", "D1": "soccer_germany_bundesliga", "F1": "soccer_france_ligue_one",
          "P1": "soccer_portugal_primeira_liga", "N1": "soccer_netherlands_eredivisie",
@@ -107,10 +113,10 @@ def quota(key):
     return int(r.headers.get("x-requests-used", 0)), int(r.headers.get("x-requests-remaining", 0))
 
 
-def fetch(key, lg):
+def fetch(key, lg, market="h2h"):
     now = datetime.now(timezone.utc).replace(microsecond=0)
     r = requests.get(f"{API}/sports/{SPORT[lg]}/odds", timeout=30, params={
-        "apiKey": key, "regions": REGIONS, "markets": "h2h", "oddsFormat": "decimal",
+        "apiKey": key, "regions": REGIONS, "markets": market, "oddsFormat": "decimal",
         "commenceTimeFrom": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "commenceTimeTo": (now + timedelta(days=DAYS_AHEAD)).strftime("%Y-%m-%dT%H:%M:%SZ")})
     r.raise_for_status()
@@ -155,7 +161,63 @@ def rows(events, match):
     return out, sorted(missing)
 
 
-def main(leagues):
+def h2h_reserve(day):
+    """Krediter som måste sparas till 1X2 för körningarna efter 'day' samma månad."""
+    d, n = day + timedelta(days=1), 0
+    while d.month == day.month:
+        n += d.weekday() in RUN_DAYS
+        d += timedelta(days=1)
+    return n * COST_PER_CALL * len(SPORT)
+
+
+def total_rows(events, match, fetched):
+    """Över/under 2,5: snitt av bolagen och bästa svenska odds. Andra mållinjer hoppas över."""
+    out, tz = [], ZoneInfo("Europe/Stockholm")
+    for ev in events:
+        h, a = match(ev["home_team"]), match(ev["away_team"])
+        if h is None or a is None or h == a:
+            continue
+        allp, sep, book = [[], []], [[], []], ["", ""]
+        for bk in ev.get("bookmakers", []):
+            for mk in bk.get("markets", []):
+                if mk.get("key") != "totals":
+                    continue
+                price = {o["name"]: o["price"] for o in mk["outcomes"] if o.get("point") == 2.5}
+                pair = [price.get("Over"), price.get("Under")]
+                if any(p is None or p <= 1 for p in pair):
+                    continue
+                for i, p in enumerate(pair):
+                    if bk["key"] not in EXCHANGES:
+                        allp[i].append(p)
+                    if bk["key"] in SWEDISH and (not sep[i] or p > max(sep[i])):
+                        book[i] = bk.get("title", bk["key"]).replace(" (SE)", "")
+                    if bk["key"] in SWEDISH:
+                        sep[i].append(p)
+        if len(allp[0]) < MIN_BOOKS_TOTALS or not sep[0]:
+            continue
+        t = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")).astimezone(tz)
+        out.append({"date": t.strftime("%Y-%m-%d"), "time": t.strftime("%H:%M"), "home": h, "away": a,
+                    "avg_o": round(sum(allp[0]) / len(allp[0]), 3), "avg_u": round(sum(allp[1]) / len(allp[1]), 3),
+                    "best_o": max(sep[0]), "best_u": max(sep[1]), "book_o": book[0], "book_u": book[1],
+                    "n_books": len(allp[0]), "fetched": fetched})
+    return out
+
+
+def write_csv(path, cols, rows_):
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader()
+        w.writerows(rows_)
+
+
+def known_teams(lg):
+    hist = pd.read_csv(HERE / "data" / f"{lg}_matches.csv", usecols=["season", "home", "away"])
+    hist = hist[hist["season"] >= sorted(hist["season"].unique())[-2]]   # lag från de två senaste säsongerna
+    return set(hist["home"]) | set(hist["away"])
+
+
+def main(leagues, today=None):
+    today = today or datetime.now(ZoneInfo("Europe/Stockholm"))
     key = os.environ.get("ODDS_API_KEY", "").strip()
     if not key:
         return "ODDS_API_KEY saknas. Inga odds hämtades (kostar inget)."
@@ -166,9 +228,7 @@ def main(leagues):
         if used + COST_PER_CALL > MAX_PER_MONTH or remaining - COST_PER_CALL < 100:
             lines.append(f"{lg}: STOPP – månadens gräns nådd ({used} använt). Inget hämtat.")
             continue
-        hist = pd.read_csv(HERE / "data" / f"{lg}_matches.csv", usecols=["season", "home", "away"])
-        hist = hist[hist["season"] >= sorted(hist["season"].unique())[-2]]   # lag från de två senaste säsongerna
-        known = set(hist["home"]) | set(hist["away"])
+        known = known_teams(lg)
         events, used_after = fetch(key, lg)
         spent = max(used_after - used, 0)
         used, remaining = used + spent, remaining - spent
@@ -176,11 +236,23 @@ def main(leagues):
         f = OUT_DIR / f"{lg}_api_fixtures.csv"
         cols = ["date", "time", "home", "away", "odds_h", "odds_d", "odds_a", "best_h", "best_d", "best_a",
                 "book_h", "book_d", "book_a", "pin_h", "pin_d", "pin_a", "n_books", "n_se"]
-        with open(f, "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=cols)
-            w.writeheader()
-            w.writerows(out)
+        write_csv(f, cols, out)
         lines.append(f"{lg}: {len(out)} matcher" + (f" | okända lag: {missing}" if missing else ""))
+    if today.weekday() == TOTALS_DAY:
+        reserve, fetched = h2h_reserve(today.date()), today.strftime("%Y-%m-%d %H:%M")
+        for lg in leagues:
+            need = used + COST_PER_CALL + reserve
+            if need > MAX_PER_MONTH or remaining - COST_PER_CALL - reserve < 100:
+                lines.append(f"{lg} över/under: hoppas över, krediterna sparas till 1X2 ({used} använt).")
+                continue
+            events, used_after = fetch(key, lg, "totals")
+            spent = max(used_after - used, 0)
+            used, remaining = used + spent, remaining - spent
+            out = total_rows(events, team_matcher(known_teams(lg)), fetched)
+            write_csv(OUT_DIR / f"{lg}_api_totals.csv",
+                      ["date", "time", "home", "away", "avg_o", "avg_u", "best_o", "best_u",
+                       "book_o", "book_u", "n_books", "fetched"], out)
+            lines.append(f"{lg} över/under: {len(out)} matcher")
     lines.append(f"Kvot efter: använt {used}.")
     return "\n".join(lines)
 

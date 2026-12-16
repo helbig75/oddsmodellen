@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="img/ikon-180.png">
 <meta name="apple-mobile-web-app-title" content="Oddsmodellen">
 <meta property="og:image" content="https://helbig75.github.io/oddsmodellen/img/ikon-512.png">
-<meta name="claude:search" content="Mobilapp för värdespel i fotboll (1X2) i tio europeiska ligor. Visar marknadens rättvisa odds, bästa odds hos svenska spelbolag, lägsta odds att ta och ett insatsförslag, färgkodat efter värdet. Flikar för spel, alla matcher, facit med CLV och kalibrering samt en hjälpsida om ansvarsfullt spel. Liknar en spelkupong eller en oddsjämförelsesajt.">
+<meta name="claude:search" content="Mobilapp för värdespel i fotboll (1X2 och över/under 2,5 mål) i tio europeiska ligor. Visar marknadens rättvisa odds, bästa odds hos svenska spelbolag, lägsta odds att ta och ett insatsförslag, färgkodat efter värdet. Flikar för spel, alla matcher, facit med CLV och kalibrering samt en hjälpsida om ansvarsfullt spel. Liknar en spelkupong eller en oddsjämförelsesajt.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ p{margin:0 0 10px}
 .sh{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 14px 0;font-size:13px;color:var(--mute)}
 .teams{font-weight:800;font-size:19px;line-height:1.25;padding:4px 14px 10px}
 .pickrow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));border-top:1.5px dashed var(--line)}
-.pickrow>div{padding:10px 14px}
+.pickrow>div{padding:10px 14px}.pickrow>div+div{padding:10px 8px}
 .pickrow>div+div{border-left:1.5px dashed var(--line)}
 .pickrow span{display:block;font-size:13px;color:var(--mute)}
 .pickrow b{display:block;font-size:26px;line-height:1.15;font-weight:800;white-space:nowrap}
@@ -227,7 +227,44 @@ function detail(m,d){
   <tr><td>Snittodds</td>${m.avg.map(o=>`<td>${odd(o)}</td>`).join("")}</tr>
   <tr><td>Elo (jämförelse)</td>${m.elo.map(p=>`<td>${pct(p)}</td>`).join("")}</tr>
  </table></div>
- <p class="note" style="margin-top:8px">Marginal i snittet ${pct(m.margin,1)}${m.book_sum!=null?` · summa 1/bästa odds ${pct(m.book_sum,1)}`:""}</p>${flags(m)}`;
+ <p class="note" style="margin-top:8px">Marginal i snittet ${pct(m.margin,1)}${m.book_sum!=null?` · summa 1/bästa odds ${pct(m.book_sum,1)}`:""}</p>${flags(m)}${ouDetail(m,d)}`;
+}
+
+const SIDE={over:["Ö 2,5","Minst 3 mål",0],under:["U 2,5","Högst 2 mål",1]};
+// Alla spel med värde, 1X2 och över/under, högst värde först.
+const bets=ms=>ms.flatMap(m=>[m.pick?{m,value:m.value,ou:false}:null,m.ou&&m.ou.pick?{m,value:m.ou.value,ou:true}:null].filter(Boolean)).sort((a,b)=>b.value-a.value);
+const hoursOld=u=>(Date.now()-new Date(String(u).replace(" ","T")+":00").getTime())/36e5;
+
+function ouDetail(m,d){
+ const o=m.ou;if(!o)return "";
+ const v=o.best.map((x,i)=>x*o.fair[i]-1),books=o.books.map(b=>esc(book(b)||"–"));
+ return `<div class="scroll"><table style="margin-top:12px">
+  <tr><th style="text-align:left">Mål</th><th>Över 2,5</th><th>Under 2,5</th></tr>
+  <tr><td>Rättvis chans</td>${o.fair.map(p=>`<td>${pct(p)}</td>`).join("")}</tr>
+  <tr><td>Rättvist odds</td>${o.fair.map(p=>`<td>${odd(1/p)}</td>`).join("")}</tr>
+  <tr><td>Ta om minst</td>${o.fair.map(p=>`<td>${odd(minOdds(p,d))}</td>`).join("")}</tr>
+  <tr><td>Bästa odds</td>${o.best.map(x=>`<td>${odd(x)}</td>`).join("")}</tr>
+  <tr><td>Hos</td>${books.map(b=>`<td>${b}</td>`).join("")}</tr>
+  <tr><td>Värde</td>${v.map(x=>`<td class="${x>0?"pos":""}">${sgn(x)}</td>`).join("")}</tr>
+  <tr><td>Snittodds</td>${o.avg.map(x=>`<td>${odd(x)}</td>`).join("")}</tr>
+ </table></div>
+ <p class="note" style="margin-top:8px">Över/under: snitt av ${o.n_books} bolag, hämtat ${esc(updatedTxt(o.fetched))}.</p>`;
+}
+
+function ouSlip(m,d){
+ const o=m.ou,[short,long,k]=SIDE[o.pick],t=tier(o.value,d);
+ return `<article class="slip ${t}">
+  <div class="sh"><span>${esc(m.leagueName)} · ${dayShort(m.date)}${m.time?" "+esc(m.time):""}</span><span class="t t${t}">${TIER_TXT[t]} ${sgn(o.value)}</span></div>
+  <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>
+  <div class="pickrow">
+   <div><span>Spela</span><b>${short}</b><span class="who">${long}</span></div>
+   <div><span>Bästa odds</span><b>${odd(o.best[k])}</b><span class="who">${esc(book(o.books[k])||"–")}</span></div>
+   <div><span>Ta om minst</span><b>${odd(minOdds(o.fair[k],d))}</b><span class="who">rättvist ${odd(1/o.fair[k])}</span></div>
+  </div>
+  <div class="sf"><span class="stake">Insats ${pct(o.stake,1)} av kassan${state.bank?` = ${kr(o.stake*state.bank)}`:""}</span><span class="note">kvarts-Kelly</span></div>
+  <div style="padding:0 14px">${o.check?`<div class="flags"><span class="t tW">Kontrollera oddset</span></div>`:""}${!state.demo&&hoursOld(o.fetched)>30?`<p class="note">Oddset hämtades ${esc(updatedTxt(o.fetched))}. Kontrollera att det finns kvar.</p>`:""}${m.pick?`<p class="note">Matchen har även ett 1X2-spel. De hänger ihop, så ta bara det med högst värde.</p>`:""}</div>
+  <details><summary>Detaljer</summary>${ouDetail(m,d)}</details>
+ </article>`;
 }
 
 function slip(m,d){
@@ -255,18 +292,18 @@ function emptyNoData(){
 function viewSignals(d){
  const ms=upcoming(d);
  if(!ms.length)return emptyNoData();
- const sig=ms.filter(m=>m.pick).sort((a,b)=>b.value-a.value);
+ const sig=bets(ms);
  const bank=`<div class="bank"><label for="bankIn">Din kassa</label><input id="bankIn" inputmode="numeric" placeholder="t.ex. 2000" value="${state.bank||""}"><span class="note">kr. Ger insatsen i kronor. Sparas bara på din enhet.</span></div>`;
- if(!sig.length)return `<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><h2>Inga värdespel just nu</h2><p>Apan väntar ut marknaden. Att låta bli är också ett bra beslut.</p><p class="note">Inget bästa odds ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Alla ${ms.length} matcher finns under Matcher.</p></div>`;
+ if(!sig.length)return `<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><h2>Inga värdespel just nu</h2><p>Apan väntar ut marknaden. Att låta bli är också ett bra beslut.</p><p class="note">Inget bästa odds för 1X2 eller över/under ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Alla ${ms.length} matcher finns under Matcher.</p></div>`;
  return `<h2>${sig.length} ${sig.length===1?"spel":"spel"} med värde</h2>
   <p class="note">Spela bara om ditt bolag ger minst <b>Ta om minst</b>. Oddsen ändras, så kontrollera innan du spelar.</p>${legend(d)}${bank}<div style="height:12px"></div>`
-  +sig.map(m=>slip(m,d)).join("");
+  +sig.map(x=>x.ou?ouSlip(x.m,d):slip(x.m,d)).join("");
 }
 
 function matchRow(m,d){
  const v=values(m);
  return `<details class="mrow"><summary>
-  <div>${esc(m.home)} – ${esc(m.away)}<small>${m.time?esc(m.time)+" · ":""}${esc(m.leagueName)}${m.check?" · kontrollera":""}${m.arb?" · arbitrage":""}</small></div>
+  <div>${esc(m.home)} – ${esc(m.away)}<small>${m.time?esc(m.time)+" · ":""}${esc(m.leagueName)}${m.check?" · kontrollera":""}${m.arb?" · arbitrage":""}${m.ou&&m.ou.pick?` · <b class="pos">${SIDE[m.ou.pick][0]} ${sgn(m.ou.value)}</b>`:""}</small></div>
   ${m.best.map((o,i)=>`<div class="o ${tier(v[i],d)}" aria-label="${OUT[i]} ${odd(o)}">${odd(o)}</div>`).join("")}
  </summary><div class="detail">${detail(m,d)}</div></details>`;
 }
@@ -323,7 +360,25 @@ function viewTrack(d){
  if(bt&&bt.thresholds)h+=`<h2>Historiskt test</h2><div class="scroll"><table><tr><th>Tröskel</th><th>Spel</th><th>CLV</th><th>ROI</th></tr>`+
   bt.thresholds.map(r=>`<tr><td>≥ ${pct(r.threshold)}</td><td>${r.n}</td><td class="${cls(r.clv)}">${sgn(r.clv)} ± ${num(r.se*100,1)}</td><td class="${cls(r.roi)}">${sgn(r.roi)}</td></tr>`).join("")+
   `</table></div><p class="note">${bt.matches} matcher ${esc(bt.seasons)}, tio ligor. Bästa odds där kom från alla bolag i football-data, även sådana som inte finns i Sverige.</p>`;
- return h;
+ return h+viewTotals(d);
+}
+
+function viewTotals(d){
+ const o=d.totals,head=`<h2>Över/under 2,5 mål</h2>`;
+ if(!o)return head+`<p class="note">Eget facit. Oddsen hämtas på fredagar och facit börjar efter första hämtningen.</p>`;
+ const t=o.track,bt=o.backtest;
+ let h=head+`<div class="kpis"><div><b>${t.n}</b><span>avgjorda spel${o.pending?` · ${o.pending} väntar`:""}</span></div>
+  <div><b class="${cls(t.clv)}">${sgn(t.clv)}</b><span>snitt-CLV</span></div><div><b class="${cls(t.roi)}">${sgn(t.roi)}</b><span>ROI</span></div></div>${calBars(o)}`;
+ if(o.history.length)h+=`<div class="scroll"><table><tr><th>Match</th><th>Spel</th><th>CLV</th><th>Vinst</th></tr>`+
+  o.history.map(r=>`<tr><td>${dayShort(r.date)} · ${esc(r.result)}<br>${esc(r.home)}–${esc(r.away)}</td><td>${SIDE[r.pick][0]} @ ${odd(r.odds)}</td><td class="${cls(r.clv)}">${sgn(r.clv)}</td><td class="${cls(r.profit)}">${r.profit==null?"–":(r.profit>0?"+":"")+num(r.profit,2)}</td></tr>`).join("")+`</table></div>`;
+ if(!bt)return h;
+ const table=(label,rows,name)=>`<div class="scroll"><table><tr><th>${label}</th><th>Spel</th><th>CLV</th><th>ROI</th></tr>`+
+  rows.map(r=>`<tr><td>${name(r)}</td><td>${r.n}</td><td class="${cls(r.clv)}">${sgn(r.clv)} ± ${num(r.se*100,1)}</td><td class="${cls(r.roi)}">${sgn(r.roi)} ± ${num(r.roi_se*100,1)}</td></tr>`).join("")+`</table></div>`;
+ const season=x=>`${x.slice(0,2)}/${x.slice(2)}`;
+ return h+`<h3>Historiskt test</h3><p class="note">${bt.matches.toLocaleString("sv-SE")} matcher ${esc(bt.seasons)}, tio ligor. ± är osäkerheten (standardfel).</p>`
+  +table("Tröskel",bt.thresholds,r=>"≥ "+pct(r.threshold))
+  +`<details><summary>Säsong för säsong (≥ 1 %)</summary>${table("Säsong",bt.by_season,r=>season(r.name))}<p class="note">De senaste säsongerna har få signaler och deras siffror är osäkra.</p></details>`
+  +`<details><summary>Stresstest</summary>${table("Test",bt.stress,r=>esc(r.name))}<p class="note">Fördelen kräver bästa oddset bland många bolag. Med 2 % sämre odds försvinner de flesta spelen, och med bara ett bolag nästan alla. Testet använde även bolag som inte finns i Sverige, så räkna med få signaler.</p></details>`;
 }
 
 function viewHelp(d){
@@ -334,6 +389,7 @@ function viewHelp(d){
   <h2>Vad betyder det?</h2>
   <div class="card">
   <p><b>Rättvis chans</b> är marknadens snittodds (bara spelbolag, inga börser) med bolagens marginal borttagen. Den har varit bättre än vår egen Elo-modell i alla tester.</p>
+  <p><b>Över/under 2,5</b> räknas på samma sätt. Över vinner vid minst 3 mål, under vid högst 2 mål, efter ordinarie tid. Ingen egen målmodell används: i testet tillförde den inget utöver marknaden. Andra mållinjer visas inte, eftersom de inte är testade.</p>
   <p><b>Värde</b> = bästa odds × rättvis chans − 1. Ett spel visas från ${pct(d.value_threshold)} och räknas som starkt från ${pct(d.strong_threshold)}.</p>
   <p><b>Bästa odds</b> är det högsta oddset hos svenska licensierade bolag (Svenska Spel, ATG, Unibet, Betsson, LeoVegas med flera).</p>
   <p><b>Insats</b> är kvarts-Kelly: en fjärdedel av den teoretiskt bästa andelen av kassan, aldrig mer än ${pct(d.kelly_cap??0.02)}. Den skyddar mot att modellen överskattar sitt värde.</p>
@@ -342,7 +398,7 @@ function viewHelp(d){
   <p><b>Arbitrage</b> visas när bästa odds hos olika svenska bolag tillsammans ger mindre än 100 %. Det är sällsynt och försvinner snabbt.</p>
   <p><b>Elo</b> visas bara som jämförelse och ger aldrig spelsignal.</p></div>
   <h2>Ärligt läge</h2>
-  <div class="card"><p>I historiska test gav signalerna CLV ${d.backtest&&d.backtest.thresholds?sgn(d.backtest.thresholds[0].clv):"+4,5 %"} (${d.backtest&&d.backtest.thresholds?d.backtest.thresholds[0].n:227} spel). Det är under 300 spel och gjordes med bolag som inte alla finns i Sverige. Det är alltså inte belagt än. Facit fylls i automatiskt.</p></div>
+  <div class="card"><p>I historiska test gav signalerna CLV ${d.backtest&&d.backtest.thresholds?sgn(d.backtest.thresholds[0].clv):"+4,5 %"} (${d.backtest&&d.backtest.thresholds?d.backtest.thresholds[0].n:227} spel). Det är under 300 spel och gjordes med bolag som inte alla finns i Sverige. Det är alltså inte belagt än. Facit fylls i automatiskt.</p>${d.totals&&d.totals.backtest?`<p>Över/under: CLV ${sgn(d.totals.backtest.thresholds[1].clv)} på ${d.totals.backtest.thresholds[1].n} historiska spel. Sedan 2024 har signalerna blivit betydligt färre, och de kräver bästa oddset bland många bolag.</p>`:""}</div>
   <h2>Ansvarsfullt spel</h2>
   <div class="card"><p>Spel ska vara underhållning. Bestäm en kassa du har råd att förlora och höj den aldrig för att jaga förluster. 18 år krävs.</p>
   <p>Stödlinjen: 020-81 91 00, <a href="https://www.stodlinjen.se" rel="noopener">stodlinjen.se</a>. Stäng av dig från allt licensierat spel på <a href="https://www.spelpaus.se" rel="noopener">spelpaus.se</a>.</p></div>
@@ -351,14 +407,14 @@ function viewHelp(d){
   <p>Tryck <b>Dela</b> högst upp för att skicka länken. Den som får den ser samma odds, och kassan stannar på din egen enhet.</p>
   <p class="note">Hela guiden: <a href="https://github.com/helbig75/oddsmodellen#readme" rel="noopener">läs instruktionen</a>.</p></div>
   <h2>Uppdatering</h2>
-  <div class="card"><p>Nya odds hämtas automatiskt tisdag, fredag och lördag morgon. Tryck <b>Uppdatera</b> för att läsa in den senaste versionen.</p>
+  <div class="card"><p>Nya odds hämtas automatiskt tisdag, fredag och lördag morgon, över/under bara på fredagar (för att hålla tjänsten gratis). Tryck <b>Uppdatera</b> för att läsa in den senaste versionen.</p>
   ${gh?`<p class="note">För ägaren: <a href="https://github.com/${esc(u)}/${esc(r)}/actions/workflows/drift.yml" rel="noopener">hämta ny omgång nu</a> (Run workflow, cirka 3 minuter).</p>`:""}
   <button class="btn alt" data-demo="${state.demo?"0":"1"}">${state.demo?"Avsluta exempel":"Visa exempel"}</button></div>`;
 }
 
 function header(d){
- const ms=d?upcoming(d):[],sig=ms.filter(m=>m.pick);
- const best=sig.reduce((a,m)=>Math.max(a,m.value),0);
+ const ms=d?upcoming(d):[],sig=bets(ms);
+ const best=sig.length?sig[0].value:0;
  document.getElementById("hero").innerHTML=d?[
   [sig.length,sig.length===1?"spel med värde":"spel med värde"],
   [sig.length?sgn(best):"–","högsta värde"],
@@ -393,7 +449,7 @@ function demoData(){
   const bk=["Unibet","Betsson","Svenska Spel","LeoVegas","ATG"];
   return {id:h+a,date,time,home:h,away:a,fair,elo,avg,best,books:best.map((o,i)=>bk[(h.length+i)%5]),pick:v[k]>=0.01?KEYS[k]:null,value:v[k],
    margin:avg.reduce((s,o)=>s+1/o,0)-1,book_sum:best.reduce((s,o)=>s+1/o,0),arb:false,check:v[k]>=0.1}};
- return {updated:"exempel",value_threshold:0.01,strong_threshold:0.02,check_threshold:0.1,kelly_fraction:0.25,kelly_cap:0.02,
+ const out={updated:"exempel",value_threshold:0.01,strong_threshold:0.02,check_threshold:0.1,kelly_fraction:0.25,kelly_cap:0.02,
   track:{n:84,clv:0.038,roi:0.051},pending:6,accuracy:{n:410,market:0.981,elo:1.002},
   calibration:[{bucket:"under 0 %",n:320,clv:-0.014},{bucket:"0–1 %",n:52,clv:0.006},{bucket:"1–2 %",n:21,clv:0.017},{bucket:"minst 2 %",n:17,clv:0.061}],
   backtest:{seasons:"2025/26–2026/27",matches:3337,buckets:[{bucket:"under 0 %",n:2716,clv:-0.015},{bucket:"0–1 %",n:394,clv:0.007},{bucket:"1–2 %",n:128,clv:0.019},{bucket:"minst 2 %",n:99,clv:0.079}],
@@ -412,9 +468,11 @@ function demoData(){
    {date:days(-4),home:"Brighton",away:"Wolves",pick:"H",odds:1.95,result:"2–0",clv:0.05,profit:0.95},
    {date:days(-4),home:"Valencia",away:"Osasuna",pick:"D",odds:3.40,result:"1–2",clv:0.02,profit:-1},
    {date:days(-5),home:"Köln",away:"Bochum",pick:"A",odds:4.10,result:"1–1",clv:-0.01,profit:-1}]};
+ out.leagues[0].matches[1].ou={fair:[0.55,0.45],avg:[1.74,2.10],best:[1.86,2.20],books:["Betsson","Unibet"],pick:"over",value:0.023,stake:0.0067,check:false,n_books:14,fetched:days(0)+" 07:00"};
+ return out;
 }
 
-function prep(d){if(d&&Array.isArray(d.leagues))d.leagues.forEach(l=>l.matches.forEach(m=>{if(m.pick&&!(m.value>=d.value_threshold))m.pick=null}));else d=null;return d}
+function prep(d){if(d&&Array.isArray(d.leagues))d.leagues.forEach(l=>l.matches.forEach(m=>{if(m.pick&&!(m.value>=d.value_threshold))m.pick=null;if(m.ou&&!(m.ou.value>=d.value_threshold))m.ou.pick=null}));else d=null;return d}
 function setDemo(on){state.demo=on;state.data=on?prep(demoData()):state.real;try{history.replaceState(null,"",on?"#demo":location.pathname+location.search)}catch(e){}render()}
 let toastT;
 function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}

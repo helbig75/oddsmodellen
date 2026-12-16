@@ -153,6 +153,14 @@ Ibland syns också två extra märken:
 
 ---
 
+### Över/under 2,5 mål
+
+Ett kort med **Ö 2,5** vinner om det blir minst 3 mål i matchen, **U 2,5** om det blir högst 2 (ordinarie tid). Värdet räknas precis som för 1X2.
+
+- I test på 26 546 matcher (2019/20–2026/27) gav signalen CLV +3,3 % på 1 491 spel.
+- Fördelen kräver att du får det bästa oddset bland många bolag, så räkna med få signaler.
+- Oddsen hämtas bara på fredagar. Kontrollera dem hos ditt bolag innan du spelar.
+
 ## 6. Ordlista
 
 | Ord | Betyder |

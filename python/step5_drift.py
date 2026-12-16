@@ -268,7 +268,7 @@ def backtest_summary():
         return None
 
 
-def export_json(results, log, now):
+def export_json(results, log, now, ou=None, ou_log=None):
     """Allt gränssnittet behöver, i en fil."""
     out = {"updated": now, "value_threshold": VALUE, "strong_threshold": STRONG, "check_threshold": CHECK,
            "kelly_fraction": KELLY_FRACTION, "kelly_cap": KELLY_CAP,
@@ -288,7 +288,8 @@ def export_json(results, log, now):
                 "books": [None if pd.isna(b) else str(b) for b in (getattr(r, f"book_{k}", None) for k in "hda")],
                 "pick": r.pick if num(r.value) is not None and r.value >= VALUE else None,
                 "value": num(r.value), "margin": num(r.margin), "book_sum": num(r.book_sum),
-                "arb": bool(r.arb), "check": bool(r.check), "stake": num(r.stake)})
+                "arb": bool(r.arb), "check": bool(r.check), "stake": num(r.stake),
+                "ou": (ou or {}).get(r.match_id)})
         out["leagues"].append({"code": lg, "name": LEAGUES.get(lg, lg), "matches": matches,
                                "track": track_record(log, lg)})
     settled = log[log["profit"].notna()].sort_values("date", ascending=False).head(60)
@@ -296,6 +297,9 @@ def export_json(results, log, now):
                        "away": r.away, "pick": r.pick, "odds": num(getattr(r, f"best_{r.pick.lower()}"), 2),
                        "result": f"{int(r.hg)}–{int(r.ag)}", "clv": num(r.clv), "profit": num(r.profit, 2)}
                       for r in settled.itertuples()]
+    if ou_log is not None:
+        from totals import summary
+        out["totals"] = summary(ou_log)
     WEB.mkdir(exist_ok=True)
     txt = json.dumps(out, ensure_ascii=False, indent=1)
     (WEB / "data.json").write_text(txt, encoding="utf-8")
@@ -319,18 +323,25 @@ if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "E0"
     leagues = list(LEAGUES) if arg.upper() == "ALLA" else arg.split(",")
     today, now = pd.Timestamp(date.today()), datetime.now().strftime("%Y-%m-%d %H:%M")
+    import totals
     status, results, log = [], {}, None
+    ou, ou_log = {}, None
     for lg in leagues:
         try:
             df, up = run(lg, today, online="--offline" not in sys.argv)
             log = update_log(lg, up, df, now)
             results[lg] = up
+            odds = totals.load_odds(lg)
+            if odds is not None:
+                over = totals.forecast(odds, lg, today)
+                ou_log = totals.update_log(over, df)
+                ou.update({r.match_id: totals.match_json(r) for r in over.itertuples()})
             print(report(lg, up, today), "\n")
             status.append(f"{lg}: {len(up)} matcher, {int((up['value'] >= VALUE).sum()) if len(up) else 0} signaler")
         except Exception as e:          # noqa: BLE001 – loggas och nästa liga körs
             status.append(f"{lg}: FEL {type(e).__name__}: {e}")
     if log is not None:
-        export_json(results, log, now)
+        export_json(results, log, now, ou, ou_log)
         t = track_record(log)
         status.append(f"Facit: {t['n']} avgjorda signaler"
                       + (f", CLV {t['clv']:+.1%}, ROI {t['roi']:+.1%}" if t["n"] and t["clv"] is not None else ""))

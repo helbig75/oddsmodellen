@@ -84,6 +84,10 @@ def tidy(df, s):
         out[f"b365_{k}"] = pick(df, [f"B365{c}"])
         named = pd.concat([pick(df, [f"{b}{c}"]) for b in ("B365", "BW", "WH", "VC")], axis=1)
         out[f"bk_{k}"] = named.max(axis=1)     # bästa av fyra namngivna bolag
+    for side, sign in (("over", ">"), ("under", "<")):     # över/under 2,5 mål, snitt och bästa
+        out[f"open_{side}"] = pick(df, [f"Avg{sign}2.5", f"BbAv{sign}2.5"])
+        out[f"close_{side}"] = pick(df, [f"AvgC{sign}2.5"])
+        out[f"max_{side}"] = pick(df, [f"Max{sign}2.5", f"BbMx{sign}2.5"])
     out["odds_src"] = "pinnacle"
     out.loc[~has_ps, "odds_src"] = "avg"
     out.loc[out["open_h"].isna() & out["close_h"].isna(), "odds_src"] = "none"
