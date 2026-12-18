@@ -172,16 +172,28 @@ function trends(m){
  }
  return out;
 }
-const trTxt=t=>`${t.dir==="o"?"över":"under"} ${unitLine(t.k,t.l)}`;
+// Vardagsspråk: "över 3,5" = minst 4, "under 1,5" = högst 1.
+const UNIT1={c:"hörna",y:"gult kort",r:"rött kort",f:"foul",s:"skott",t:"skott på mål",g:"mål"};
+const plain=(k,l,dir)=>{const n=dir==="o"?l+.5:l-.5;return `${dir==="o"?"minst":"högst"} ${n} ${n===1?UNIT1[k]:UNIT[k]}`};
+const trTxt=t=>plain(t.k,t.l,t.dir);
+const bookTxt=t=>`${t.dir==="o"?"över":"under"} ${num(t.l,1)} hos bolagen`;
+const pc=(a,b)=>Math.round(a/b*100)+" %";
 function trendList(ms){
- const all=ms.flatMap(trends).sort((a,b)=>b.r-a.r||b.n-a.n||Math.abs(b.r-b.p)-Math.abs(a.r-a.p));
+ const all=ms.flatMap(trends).sort((a,b)=>b.p-a.p||b.r-a.r);   // störst chans i nästa match först
  if(!all.length)return"";
- const row=(t,ix)=>`<li class="trw${ix>=12?" more":""}"><div class="trm"><b>${esc(t.team)}</b> ${trTxt(t)}<span>${esc(t.m.home)} – ${esc(t.m.away)} · ${dayShort(t.m.date)}${t.m.time?" "+esc(t.m.time):""}</span></div>
-  <div class="trn"><b>${t.hit}<small>/${t.n}</small></b><span>senaste</span></div>
-  <div class="trn"><b>${t.hn?`${t.hh}<small>/${t.hn}</small>`:"–"}</b><span>inbördes</span></div>
-  <div class="trn ${t.r-t.p>=.35?"gap":""}"><b>${pct(t.p)}</b><span>modellen</span></div></li>`;
- return `<section class="trs" aria-label="Trender från statistiken"><div class="trh"><h2><span class="xpill">Historik</span> Trender från statistiken</h2><span class="note">${all.length} st · minst 8 av 10</span></div>
-  <p class="note">Linjer som laget har gått över eller under i minst 8 av sina 10 senaste matcher. <b>Inbördes</b> = samma linje i de senaste mötena mellan lagen. <b>Modellen</b> = chansen enligt modellen i just den här matchen. Röd siffra betyder att modellen tror mycket mindre på trenden (minst 35 procentenheter lägre). Linjer som modellen ändå ger över 75 % räknas inte som trender. En trend är historik, inte en signal: bolagen ser samma siffror.</p>
+ const row=(t,ix)=>{const opp=t.side==="h"?t.m.away:t.m.home,skep=t.r-t.p>=.35;
+  return `<li class="trw${ix>=12?" more":""}">
+  <div class="trm"><b class="trq">${esc(t.team)}: ${trTxt(t)}</b><span class="trbk">${bookTxt(t)} · ${esc(t.m.home)} – ${esc(t.m.away)}, ${dayShort(t.m.date)}${t.m.time?" "+esc(t.m.time):""}</span>
+   <ul class="trf"><li><b>${t.hit} av ${t.n}</b> senaste matcherna (${pc(t.hit,t.n)})</li><li>${t.hn?`<b>${t.hh} av ${t.hn}</b> senaste mötena mot ${esc(opp)}`:`Inga tidigare möten mot ${esc(opp)} i datan`}</li></ul>
+   ${skep?`<p class="trsk">Modellen tror mycket mindre på det än historiken visar.</p>`:""}</div>
+  <div class="trp${skep?" skep":""}"><b>${pct(t.p)}</b><span>chans nu</span><i>rättvist odds ${odd(1/t.p)}</i></div></li>`};
+ return `<section class="trs" aria-label="Trender från statistiken"><div class="trh"><h2><span class="xpill">Historik</span> Trender från statistiken</h2><span class="note">${all.length} st</span></div>
+  <div class="trhow"><p><b>Så läser du en rad</b></p>
+   <p><b>Rubriken</b> säger vad som har hänt ofta, till exempel <i>”minst 4 skott på mål”</i>. Det betyder fyra eller fler.</p>
+   <p><b>Punkterna</b> säger hur ofta: i lagets 10 senaste matcher och i de senaste mötena mot just den här motståndaren.</p>
+   <p><b>Den stora procentsiffran</b> är modellens bedömning av chansen att det händer <i>i den här matchen</i>. Den är oftast lägre än historiken, eftersom motståndaren och hemmaplanen räknas in, och tio matcher kan ha varit tur.</p>
+   <p><b>Rättvist odds</b> är det odds som motsvarar chansen. Ger ditt bolag lägre odds än så, betalar spelet för dåligt enligt modellen.</p>
+   <p class="note">Med här är bara sådant som hänt i minst 8 av 10 matcher, och som modellen inte ser som självklart (högst 75 % chans). Historik är inte en signal: bolagen ser samma siffror. Modellen för detaljspel är inte testad mot bolagens odds än.</p></div>
   <ol class="trl">${all.map(row).join("")}</ol>
   ${all.length>12?`<button class="btn trmore" data-trall="${all.length}" aria-expanded="false">Visa alla ${all.length}</button>`:""}
   <p class="note trfoot">Hela sammanfattningen för en match, med alla slag och linjer för båda lagen, finns i fliken <b>Detalj</b> under knappen <b>Sammanfattning</b> i matchkortet.</p></section>`;
@@ -192,18 +204,18 @@ function sumBlock(m){
  const tr=trends(m),hn=Array.isArray(m.h2h)?m.h2h.length:0;
  const btn=`<button class="h2btn subtn" data-sum="${esc(m.id)}" aria-expanded="${open}" aria-controls="${pid}"><span class="h2ic su" aria-hidden="true">∑</span><span class="h2t"><b>Sammanfattning</b><span>all statistik · ${tr.length} tydliga trender</span></span>${CHEV}</button>`;
  if(!open)return btn+`<div class="h2p sup" id="${pid}" hidden></div>`;
- const bullets=tr.sort((a,b)=>b.r-a.r).slice(0,8).map(t=>`<li><b>${esc(t.team)}</b> har gått ${trTxt(t)} i <b>${t.hit} av ${t.n}</b> senaste matcherna${t.hn?`, och i ${t.hh} av ${t.hn} inbördes möten`:""}. Modellen ger ${pct(t.p)} i den här matchen.</li>`).join("");
+ const bullets=tr.sort((a,b)=>b.r-a.r).slice(0,8).map(t=>`<li><b>${esc(t.team)}: ${trTxt(t)}.</b> Hände i ${t.hit} av ${t.n} senaste matcherna${t.hn?` och i ${t.hh} av ${t.hn} möten mot ${esc(t.side==="h"?m.away:m.home)}`:""}. Chans i den här matchen enligt modellen: <b>${pct(t.p)}</b> (rättvist odds ${odd(1/t.p)}).</li>`).join("");
  const heat=r=>r==null?"":`style="--r:${r.toFixed(2)}"`;
  const tables=P.stats.map((s,j)=>{
   const vh=lastOf(m.h,j),va=lastOf(m.a,j),hh=h2hOf(m,"h",j),ha=h2hOf(m,"a",j);
   const cell=(v,hv,T,l)=>{const r=v.length?cnt(v,l,"o")/v.length:null,p=pOver(T.lam[j],s.r,l);
    return `<td class="hc" ${heat(r)}><b>${v.length?cnt(v,l,"o"):"–"}<small>/${v.length||"–"}</small></b><span>${hv.length?`${cnt(hv,l,"o")}/${hv.length} inb.`:"&nbsp;"}</span><i>${pct(p)}</i></td>`};
   return `<div class="sut"><div class="suth"><span><i aria-hidden="true"${s.k==="y"?' style="color:#e0b400"':s.k==="r"?' style="color:#d7141a"':""}>${ICON[s.k]||"•"}</i>${esc(s.name)}</span><span>väntat ${f1(m.h.lam[j])} – ${f1(m.a.lam[j])} · snitt ${f1(m.h.avg[j])} – ${f1(m.a.avg[j])}</span></div>
-   <table><thead><tr><th>Över</th><th>${esc(m.home)}</th><th>${esc(m.away)}</th></tr></thead><tbody>${s.lines.map(l=>`<tr><th>${num(l,1)}</th>${cell(vh,hh,m.h,l)}${cell(va,ha,m.a,l)}</tr>`).join("")}</tbody></table></div>`;
+   <table><thead><tr><th>Minst</th><th>${esc(m.home)}</th><th>${esc(m.away)}</th></tr></thead><tbody>${s.lines.map(l=>`<tr><th title="över ${num(l,1)} hos bolagen">${l+.5}</th>${cell(vh,hh,m.h,l)}${cell(va,ha,m.a,l)}</tr>`).join("")}</tbody></table></div>`;
  }).join("");
  return btn+`<div class="h2p sup" id="${pid}">
   <div class="h2sec sub0"><div class="h2hd"><b>Det viktigaste</b><span>${tr.length} trender</span></div>${bullets?`<ul class="sul">${bullets}</ul>`:`<p class="note">Inget slag har gått över eller under någon linje i minst 8 av 10 matcher för något av lagen.</p>`}</div>
-  <div class="sulg" aria-hidden="true"><span><b>7/10</b> senaste matcherna över linjen</span><span><b>3/6 inb.</b> inbördes möten</span><span><b>62 %</b> modellens chans</span><span class="sc"><i style="--r:0"></i><i style="--r:.5"></i><i style="--r:1"></i> sällan → ofta</span></div>
+  <div class="suhow"><p><b>Så läser du tabellerna.</b> Siffran till vänster är ett antal, till exempel <b>4</b> = minst 4 (över 3,5 hos bolagen). I varje ruta står hur ofta laget nått dit: <b>7/10</b> = i 7 av sina 10 senaste matcher, <b>3/6 inb.</b> = i 3 av 6 möten mot motståndaren, och längst ner <b>62 %</b> = modellens chans att det händer i den här matchen.</p></div><div class="sulg" aria-hidden="true"><span class="sc"><i style="--r:0"></i><i style="--r:.5"></i><i style="--r:1"></i> sällan → ofta</span></div>
   ${tables}
   <p class="dffoot">Allt räknas på lagets egna värden. Senaste = lagets ${m.h.n} och ${m.a.n} senaste matcher, både hemma och borta. Inbördes = de ${hn} senaste mötena mellan lagen. Ett gammalt resultat säger mindre än det ser ut: tio matcher är ett litet urval.</p>
  </div>`;
