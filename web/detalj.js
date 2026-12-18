@@ -18,7 +18,7 @@ const dObj=d=>new Date(d+"T12:00:00");
 const dayLong=d=>{const t=dObj(d);return `${DAYS[t.getDay()]} ${t.getDate()}/${t.getMonth()+1}`};
 const dayShort=d=>{const t=dObj(d);return `${DAYS[t.getDay()].slice(0,3)} ${t.getDate()}/${t.getMonth()+1}`};
 const kickoff=m=>new Date(`${m.date}T${/^\d\d:\d\d$/.test(m.time||"")?m.time:"23:59"}:00`);
-const st={open:new Set(),k:store.get("om_dk","c"),league:store.get("om_dl","ALL"),q:"",lv:P&&P.level?P.level.code:"1"};
+const st={open:new Set(),h2h:new Set(),k:store.get("om_dk","c"),league:store.get("om_dl","ALL"),q:"",lv:P&&P.level?P.level.code:"1"};
 const LV={"1":"Pinnacles hörnodds för Premier League, en hämtning per match. Hämtningen stannar vid 400 krediter i månaden.",X:"Hörnodds från Pinnacle i alla tio ligor, förnyade varje dag, och 1X2-odds utan ransonering. Kräver 20 000 krediter hos oddstjänsten.","2":"Som Medel, men oddsen hämtas en vecka i förväg och två gånger per dag. Kräver 100 000 krediter hos oddstjänsten."};
 
 // Chansen att utfallet blir över linjen. r=null ger Poisson, annars negativ binomial.
@@ -107,6 +107,43 @@ function formPanel(T,S,i,line,pid,open){
  </div>`;
 }
 
+const LGN={E0:"Premier League",E1:"Championship",SP1:"La Liga",I1:"Serie A",D1:"Bundesliga",F1:"Ligue 1",P1:"Primeira Liga",N1:"Eredivisie",B1:"Jupiler Pro League",T1:"Süper Lig"};
+const MON=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
+const dFull=d=>{const t=dObj(d);return `${t.getDate()} ${MON[t.getMonth()]} ${t.getFullYear()}`};
+// Inbördes möten: de senaste mötena mellan lagen, med all statistik.
+function h2hBlock(m,S){
+ const H=Array.isArray(m.h2h)?m.h2h:null;if(!H)return"";
+ const open=st.h2h.has(m.id),pid="h2-"+m.id.replace(/[^A-Za-z0-9_-]/g,"_"),gi=sIdx("g");
+ const btn=`<button class="h2btn" data-h2h="${esc(m.id)}" aria-expanded="${open}" aria-controls="${pid}"><span class="h2ic" aria-hidden="true">⇄</span><span class="h2t"><b>Inbördes möten</b><span>${H.length?`${H.length} senaste · ${esc(dFull(H[H.length-1].d).replace(/^\d+ /,""))}–${esc(String(dObj(H[0].d).getFullYear()))}`:"Inga möten i datan"}</span></span>${CHEV}</button>`;
+ if(!H.length)return btn+`<div class="h2p" id="${pid}"${open?"":" hidden"}><p class="note h2none">${esc(m.home)} och ${esc(m.away)} har inte mötts i någon av de tio ligorna i datan sedan säsongen 2015/16. Möten i lägre divisioner, cuper och Europaspel finns inte med.</p></div>`;
+ let w=0,dr=0,l=0;
+ H.forEach(x=>{const a=x.a[gi],b=x.b[gi];if(a==null||b==null)return;a>b?w++:a<b?l++:dr++});
+ const tot=Math.max(1,w+dr+l);
+ const rec=`<div class="h2rec"><div class="h2rn"><span><b>${w}</b>${esc(m.home)}</span><span><b>${dr}</b>oavgjort</span><span><b>${l}</b>${esc(m.away)}</span></div>
+  <div class="h2bar" aria-hidden="true"><i class="a" style="flex:${w}"></i><i class="d" style="flex:${dr}"></i><i class="b" style="flex:${l}"></i>${w+dr+l?"":`<i class="d" style="flex:1"></i>`}</div></div>`;
+ const mean=(side,j)=>{const v=H.map(x=>x[side][j]).filter(v=>v!=null);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null};
+ const duel=P.stats.map((s,j)=>{
+  const a=mean("a",j),b=mean("b",j),mx=Math.max(a||0,b||0,.0001);
+  return `<div class="h2d${s.k===S.k?" on":""}"><span class="v${a!=null&&b!=null&&a>b?" w":""}">${a==null?"–":num(a,1)}</span><span class="bar l"><i style="width:${((a||0)/mx*100).toFixed(1)}%"></i></span><span class="lab"><i aria-hidden="true"${s.k==="y"?' style="color:#e0b400"':s.k==="r"?' style="color:#d7141a"':""}>${ICON[s.k]||"•"}</i>${esc(s.name)}</span><span class="bar r"><i style="width:${((b||0)/mx*100).toFixed(1)}%"></i></span><span class="v${a!=null&&b!=null&&b>a?" w":""}">${b==null?"–":num(b,1)}</span></div>`;
+ }).join("");
+ const games=H.map(x=>{
+  const ga=x.a[gi],gb=x.b[gi],res=ga==null||gb==null?"":ga>gb?"a":ga<gb?"b":"d";
+  const venue=x.hv?m.home:m.away;
+  const cells=P.stats.map((s,j)=>{const a=x.a[j],b=x.b[j];if(s.k==="g")return"";
+   return `<span class="${s.k==="r"&&((a||0)+(b||0))>0?"red":""}${s.k===S.k?" on":""}" title="${esc(s.name)}"><i aria-hidden="true"${s.k==="y"?' style="color:#e0b400"':s.k==="r"?' style="color:#d7141a"':""}>${ICON[s.k]||"•"}</i><b class="${a!=null&&b!=null&&a>b?"w":""}">${a??"–"}</b><em>–</em><b class="${a!=null&&b!=null&&b>a?"w":""}">${b??"–"}</b><small>${esc(s.name)}</small></span>`}).join("");
+  return `<li class="h2g ${res}"><div class="h2gh"><span>${esc(dFull(x.d))}${x.lg!==m.league?` <i class="h2lg">${esc(LGN[x.lg]||x.lg)}</i>`:""}</span><span>${esc(venue)} hemma</span></div>
+   <div class="h2sc"><span class="${res==="a"?"w":""}">${esc(m.home)}</span><b>${ga??"–"}<em>–</em>${gb??"–"}</b><span class="${res==="b"?"w":""}">${esc(m.away)}</span></div>
+   <div class="h2cells">${cells}</div></li>`;
+ }).join("");
+ return btn+`<div class="h2p" id="${pid}"${open?"":" hidden"}>
+  ${rec}
+  <div class="h2sec"><div class="h2hd"><b>Snitt per möte</b><span>${H.length} matcher</span></div>
+   <div class="h2names" aria-hidden="true"><span>${esc(m.home)}</span><span>${esc(m.away)}</span></div>${duel}</div>
+  <div class="h2sec"><div class="h2hd"><b>Match för match</b><span>nyast först</span></div><ol class="h2list">${games}</ol></div>
+  <p class="dffoot">Möten i de tio ligorna i datan sedan 2015/16, oavsett vem som spelade hemma. Vänster sida är alltid ${esc(m.home)} och höger ${esc(m.away)}. Fet siffra = laget som hade flest. Cuper och lägre divisioner saknas.</p>
+ </div>`;
+}
+
 function teamBlock(m,side,S,i){
  const T=m[side];if(!T)return"";
  const mk=S.k==="c"&&T.mk&&T.mk.length?T.mk:null,mm=mkMain(mk);
@@ -152,7 +189,7 @@ function list(){
  for(const m of ms){
   if(m.date!==day){day=m.date;h+=`<div class="day">${esc(dayLong(day))}</div>`}
   h+=`<article class="dm"><div class="sh"><span>${esc(m.leagueName)} · ${dayShort(m.date)}${m.time?" "+esc(m.time):""}</span><span>${esc(S.name)}</span></div>
-   <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>${teamBlock(m,"h",S,i)}${teamBlock(m,"a",S,i)}</article>`;
+   <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>${h2hBlock(m,S)}${teamBlock(m,"h",S,i)}${teamBlock(m,"a",S,i)}</article>`;
  }
  return h;
 }
@@ -238,6 +275,12 @@ document.addEventListener("click",e=>{
  if(b.dataset.lv){st.lv=b.dataset.lv;draw();return}
  if(b.dataset.dl){st.league=b.dataset.dl;store.set("om_dl",st.league);draw();return}
  if(b.dataset.del){const bs=bets();bs.splice(+b.dataset.del,1);saveBets(bs);draw();return}
+ if(b.dataset.h2h){
+  const p=document.getElementById(b.getAttribute("aria-controls")),on=p.hidden;
+  p.hidden=!on;b.setAttribute("aria-expanded",on);
+  on?st.h2h.add(b.dataset.h2h):st.h2h.delete(b.dataset.h2h);
+  return;
+ }
  const sec=b.closest(".dt");if(!sec)return;
  if(b.dataset.form){
   const p=sec.querySelector(".dform"),on=p.hidden;

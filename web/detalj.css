@@ -155,3 +155,76 @@ nav button[data-tab=props]::after{content:"";display:inline-block;width:7px;heig
 .dfv i{font-style:normal;font-size:9px;width:10px;text-align:center}
 .dfv .hi,.dfv .lo{color:var(--sky)}.dfv .eq{color:var(--mute);font-size:12px}
 .dffoot{font-size:12px;color:var(--mute);margin:10px 2px 0;line-height:1.45}
+
+/* Inbördes möten */
+.h2btn{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:2px 14px 12px;min-height:52px;padding:8px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.h2btn:hover{border-color:var(--sky)}
+.h2btn:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.h2btn[aria-expanded=true]{border-color:var(--sky);background:var(--card)}
+.h2ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--sky) 50%,var(--gold) 50%);color:#04121f;font-size:16px;font-weight:900}
+.h2t{flex:1;min-width:0;display:grid;line-height:1.2}
+.h2t b{font-size:15px;font-weight:800}
+.h2t span{font-size:12px;color:var(--mute)}
+.h2btn .dfchev{width:16px;height:16px;color:var(--mute)}
+.h2btn[aria-expanded=true] .dfchev{transform:rotate(180deg)}
+.h2p{margin:-4px 14px 14px;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--soft);animation:dfIn .22s ease-out}
+.h2p[hidden]{display:none}
+.h2none{margin:0}
+
+/* Vinster, oavgjorda, förluster */
+.h2rn{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;font-size:12px;color:var(--mute);line-height:1.2}
+.h2rn span{display:grid;min-width:0}
+.h2rn span:nth-child(2){text-align:center}
+.h2rn span:last-child{text-align:right}
+.h2rn b{font-size:28px;font-weight:800;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.h2rn span:first-child b{color:var(--sky)}.h2rn span:last-child b{color:var(--gold)}
+.h2bar{display:flex;gap:3px;height:10px;margin-top:8px}
+.h2bar i{min-width:0;border-radius:5px}
+.h2bar .a{background:var(--sky)}.h2bar .d{background:color-mix(in srgb,var(--mute) 45%,transparent)}.h2bar .b{background:var(--gold)}
+
+.h2sec{margin-top:16px;background:var(--card);border-radius:14px;padding:12px}
+.h2hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.h2hd b{font-size:15px;font-weight:800}
+.h2hd span{font-size:12px;color:var(--mute)}
+.h2names{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;margin-bottom:4px}
+.h2names span:first-child{color:var(--sky)}.h2names span:last-child{color:var(--gold);text-align:right}
+
+/* Duellrader: hemmalaget till vänster, bortalaget till höger */
+.h2d{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(86px,auto) minmax(0,1fr) 34px;align-items:center;gap:6px;min-height:34px;border-top:1px solid var(--line)}
+.h2d .v{font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.h2d .v:last-child{text-align:right}
+.h2d .v.w{color:var(--ink);font-weight:800}
+.h2d .bar{display:flex;height:8px;border-radius:4px;background:color-mix(in srgb,var(--mute) 14%,transparent);overflow:hidden}
+.h2d .bar.l{justify-content:flex-end}
+.h2d .bar i{display:block;height:100%;border-radius:4px;transform-origin:inherit}
+.h2d .bar.l i{background:var(--sky);transform-origin:right}.h2d .bar.r i{background:var(--gold);transform-origin:left}
+.h2p:not([hidden]) .h2d .bar i{animation:h2Grow .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes h2Grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.h2d .lab{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;text-align:center;line-height:1.1}
+.h2d .lab i{font-style:normal}
+.h2d.on .lab{color:var(--ink);font-weight:800}
+.h2d.on{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 10%,transparent),transparent)}
+
+/* Match för match */
+.h2list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.h2g{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 14px;overflow:hidden}
+.h2g::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:color-mix(in srgb,var(--mute) 45%,transparent)}
+.h2g.a::before{background:var(--sky)}.h2g.b::before{background:var(--gold)}
+.h2gh{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.h2sc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:6px 0 8px}
+.h2sc span{font-size:14px;font-weight:600;color:var(--mute);line-height:1.2}
+.h2sc span:last-child{text-align:right}
+.h2sc span.w{color:var(--ink);font-weight:800}
+.h2sc b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+.h2sc em,.h2cells em{font-style:normal;color:var(--mute);margin:0 4px;font-weight:600}
+.h2cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.h2cells span{display:grid;grid-template-columns:auto 1fr auto 1fr;grid-template-rows:auto auto;align-items:center;column-gap:2px;background:var(--soft);border-radius:8px;padding:5px 6px;font-variant-numeric:tabular-nums}
+.h2cells span i{grid-row:1;font-style:normal;font-size:12px;width:16px}
+.h2cells span b{font-size:14px;font-weight:600;color:var(--mute);text-align:center}
+.h2cells span b.w{color:var(--ink);font-weight:800}
+.h2cells small{grid-column:1/-1;grid-row:2;font-size:10px;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h2cells span.on{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.h2cells span.red{background:color-mix(in srgb,#d7141a 16%,var(--soft))}
+@media (prefers-reduced-motion:reduce){.h2p,.h2p .h2d .bar i{animation:none!important}}
+.h2gh{flex-wrap:wrap;row-gap:3px}.h2gh span{white-space:nowrap}
+.h2lg{font-style:normal;margin-left:4px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--mute) 22%,transparent);color:var(--ink);letter-spacing:.03em}

@@ -77,6 +77,23 @@ def load(lg):
     return df.drop_duplicates(["date", "home", "away"]).sort_values(["date", "home"]).reset_index(drop=True)
 
 
+H2H_N = 6                             # antal inbördes möten som visas i appen
+
+
+def h2h(allp, home, away, n=H2H_N):
+    """Senaste inbördes möten (alla ligor i datan), nyast först, vända efter den kommande matchen.
+    a = det kommande hemmalagets värden, b = bortalagets, hv = 1 om hemmalaget då också spelade hemma."""
+    d = allp[((allp["home"] == home) & (allp["away"] == away)) | ((allp["home"] == away) & (allp["away"] == home))]
+    cv = lambda xs: [None if pd.isna(x) else int(x) for x in xs]
+    out = []
+    for r in d.sort_values("date", ascending=False).head(n).itertuples(index=False):
+        hv = r.home == home
+        own = [getattr(r, STATS[k][0 if hv else 1]) for k in KEYS]
+        opp = [getattr(r, STATS[k][1 if hv else 0]) for k in KEYS]
+        out.append({"d": f"{r.date:%Y-%m-%d}", "lg": r.lg, "hv": int(hv), "a": cv(own), "b": cv(opp)})
+    return out
+
+
 class Ratings:
     """Löpande styrkor för en liga. alpha har formen (antal statistikslag, antal varianter)."""
 
@@ -406,6 +423,11 @@ def run(today=None):
                                               **({"mk": mk[(r["match_id"], r["side"])]} if (r["match_id"], r["side"]) in mk else {})}
         if r["match_id"] in mk_at:
             m["mkAt"] = mk_at[r["match_id"]]
+    if played:                                        # inbördes möten, bara redan spelade matcher
+        allp = pd.concat([d.assign(lg=k) for k, d in played.items()], ignore_index=True)
+        allp = allp[allp["date"] < today].drop_duplicates(["date", "home", "away"])
+        for m in matches.values():
+            m["h2h"] = h2h(allp, m["home"], m["away"])
     done = log[log[f"act_{KEYS[0]}"].notna()]
     cut = f"{today - timedelta(days=75):%Y-%m-%d}"
     results = {}
