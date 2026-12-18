@@ -1,5 +1,5 @@
 window.ODDS = {
- "updated": "2026-12-18 13:20",
+ "updated": "2026-12-18 14:40",
  "value_threshold": 0.01,
  "strong_threshold": 0.02,
  "check_threshold": 0.1,
@@ -203,8 +203,8 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5959,
-       0.4041
+       0.595,
+       0.405
       ],
       "avg": [
        1.6,
@@ -219,11 +219,11 @@ window.ODDS = {
        "ATG"
       ],
       "pick": null,
-      "value": -0.0228,
+      "value": -0.0243,
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -286,7 +286,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 18,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -349,7 +349,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -512,8 +512,8 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.4589,
-       0.5411
+       0.46,
+       0.54
       ],
       "avg": [
        2.05,
@@ -521,18 +521,18 @@ window.ODDS = {
       ],
       "best": [
        2.1,
-       1.77
+       1.8
       ],
       "books": [
        "Svenska Spel",
        "Betsson"
       ],
       "pick": null,
-      "value": -0.0364,
+      "value": -0.028,
       "stake": 0.0,
       "check": false,
       "n_books": 17,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -595,7 +595,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 18,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -710,7 +710,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -773,7 +773,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -876,7 +876,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -939,7 +939,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1002,7 +1002,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1065,7 +1065,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1128,7 +1128,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1191,7 +1191,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1234,15 +1234,15 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5735,
-       0.4265
+       0.5718,
+       0.4282
       ],
       "avg": [
-       1.64,
-       2.14
+       1.65,
+       2.13
       ],
       "best": [
-       1.7,
+       1.74,
        2.18
       ],
       "books": [
@@ -1250,11 +1250,11 @@ window.ODDS = {
        "ATG"
       ],
       "pick": null,
-      "value": -0.0251,
+      "value": -0.0051,
       "stake": 0.0,
       "check": false,
-      "n_books": 14,
-      "fetched": "2026-12-18 13:20"
+      "n_books": 13,
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1317,7 +1317,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1360,8 +1360,8 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.4464,
-       0.5536
+       0.4461,
+       0.5539
       ],
       "avg": [
        2.06,
@@ -1376,11 +1376,11 @@ window.ODDS = {
        "Svenska Spel"
       ],
       "pick": null,
-      "value": -0.0202,
+      "value": -0.0196,
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     }
    ],
@@ -1475,27 +1475,27 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5527,
-       0.4473
+       0.5546,
+       0.4454
       ],
       "avg": [
        1.72,
-       2.09
+       2.1
       ],
       "best": [
        1.76,
-       2.12
+       2.14
       ],
       "books": [
        "Betsson",
        "Unibet"
       ],
       "pick": null,
-      "value": -0.0272,
+      "value": -0.0239,
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1598,7 +1598,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1661,7 +1661,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1704,8 +1704,8 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.481,
-       0.519
+       0.4817,
+       0.5183
       ],
       "avg": [
        1.96,
@@ -1720,11 +1720,11 @@ window.ODDS = {
        "Betsson"
       ],
       "pick": null,
-      "value": -0.0283,
+      "value": -0.0271,
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1767,12 +1767,12 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.4182,
-       0.5818
+       0.4187,
+       0.5813
       ],
       "avg": [
-       2.22,
-       1.64
+       2.23,
+       1.65
       ],
       "best": [
        2.28,
@@ -1783,11 +1783,11 @@ window.ODDS = {
        "Betsson"
       ],
       "pick": null,
-      "value": -0.0225,
+      "value": -0.0234,
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1890,7 +1890,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -1953,7 +1953,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     }
    ],
@@ -2088,8 +2088,8 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5416,
-       0.4584
+       0.5419,
+       0.4581
       ],
       "avg": [
        1.75,
@@ -2104,11 +2104,11 @@ window.ODDS = {
        "ATG"
       ],
       "pick": null,
-      "value": -0.0359,
+      "value": -0.0355,
       "stake": 0.0,
       "check": false,
       "n_books": 17,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -2151,8 +2151,8 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5642,
-       0.4358
+       0.5641,
+       0.4359
       ],
       "avg": [
        1.69,
@@ -2167,11 +2167,11 @@ window.ODDS = {
        "LeoVegas"
       ],
       "pick": null,
-      "value": -0.024,
+      "value": -0.0242,
       "stake": 0.0,
       "check": false,
       "n_books": 17,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -2214,8 +2214,8 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5252,
-       0.4748
+       0.5246,
+       0.4754
       ],
       "avg": [
        1.8,
@@ -2230,11 +2230,11 @@ window.ODDS = {
        "ATG"
       ],
       "pick": null,
-      "value": -0.0231,
+      "value": -0.0243,
       "stake": 0.0,
       "check": false,
       "n_books": 17,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -2317,8 +2317,8 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.4913,
-       0.5087
+       0.4912,
+       0.5088
       ],
       "avg": [
        1.92,
@@ -2333,11 +2333,11 @@ window.ODDS = {
        "LeoVegas"
       ],
       "pick": null,
-      "value": -0.037,
+      "value": -0.0373,
       "stake": 0.0,
       "check": false,
       "n_books": 18,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -2400,7 +2400,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -2443,12 +2443,12 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.4502,
-       0.5498
+       0.4505,
+       0.5495
       ],
       "avg": [
        2.07,
-       1.72
+       1.73
       ],
       "best": [
        2.09,
@@ -2459,11 +2459,11 @@ window.ODDS = {
        "Betsson"
       ],
       "pick": null,
-      "value": -0.0324,
+      "value": -0.0328,
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -2506,8 +2506,8 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5276,
-       0.4724
+       0.5275,
+       0.4725
       ],
       "avg": [
        1.8,
@@ -2522,11 +2522,11 @@ window.ODDS = {
        "Svenska Spel"
       ],
       "pick": null,
-      "value": -0.0187,
+      "value": -0.0188,
       "stake": 0.0,
       "check": false,
       "n_books": 17,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     }
    ],
@@ -2881,7 +2881,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -3007,7 +3007,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -3050,11 +3050,11 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.4617,
-       0.5383
+       0.4592,
+       0.5408
       ],
       "avg": [
-       1.99,
+       2.0,
        1.73
       ],
       "best": [
@@ -3066,11 +3066,11 @@ window.ODDS = {
        "ATG"
       ],
       "pick": null,
-      "value": -0.0212,
+      "value": -0.0265,
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -3133,7 +3133,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -3196,7 +3196,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -3259,7 +3259,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -3322,7 +3322,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -3425,7 +3425,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -3520,27 +3520,27 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5775,
-       0.4225
+       0.5753,
+       0.4247
       ],
       "avg": [
-       1.64,
+       1.65,
        2.17
       ],
       "best": [
-       1.66,
+       1.68,
        2.25
       ],
       "books": [
-       "ATG",
+       "Nordic Bet",
        "ATG"
       ],
       "pick": null,
-      "value": -0.0414,
+      "value": -0.0335,
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -3643,7 +3643,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -3958,7 +3958,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4021,7 +4021,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4084,7 +4084,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4147,7 +4147,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4210,7 +4210,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4313,7 +4313,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 8,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4376,7 +4376,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4439,7 +4439,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     }
    ],
@@ -4514,7 +4514,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4557,15 +4557,15 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.6324,
-       0.3676
+       0.6376,
+       0.3624
       ],
       "avg": [
-       1.49,
-       2.39
+       1.48,
+       2.42
       ],
       "best": [
-       1.54,
+       1.51,
        2.52
       ],
       "books": [
@@ -4573,11 +4573,11 @@ window.ODDS = {
        "Nordic Bet"
       ],
       "pick": null,
-      "value": -0.0261,
+      "value": -0.0372,
       "stake": 0.0,
       "check": false,
       "n_books": 8,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4640,7 +4640,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4723,15 +4723,15 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5431,
-       0.4569
+       0.5434,
+       0.4566
       ],
       "avg": [
        1.73,
        2.02
       ],
       "best": [
-       1.76,
+       1.73,
        2.07
       ],
       "books": [
@@ -4739,11 +4739,11 @@ window.ODDS = {
        "Svenska Spel"
       ],
       "pick": null,
-      "value": -0.0441,
+      "value": -0.0547,
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4846,7 +4846,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4889,8 +4889,8 @@ window.ODDS = {
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5533,
-       0.4467
+       0.5542,
+       0.4458
       ],
       "avg": [
        1.7,
@@ -4905,11 +4905,11 @@ window.ODDS = {
        "Nordic Bet"
       ],
       "pick": null,
-      "value": -0.0427,
+      "value": -0.0412,
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     },
     {
@@ -4972,7 +4972,7 @@ window.ODDS = {
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 13:20"
+      "fetched": "2026-12-18 14:40"
      }
     }
    ],
