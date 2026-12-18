@@ -18,7 +18,7 @@ const dObj=d=>new Date(d+"T12:00:00");
 const dayLong=d=>{const t=dObj(d);return `${DAYS[t.getDay()]} ${t.getDate()}/${t.getMonth()+1}`};
 const dayShort=d=>{const t=dObj(d);return `${DAYS[t.getDay()].slice(0,3)} ${t.getDate()}/${t.getMonth()+1}`};
 const kickoff=m=>new Date(`${m.date}T${/^\d\d:\d\d$/.test(m.time||"")?m.time:"23:59"}:00`);
-const st={k:store.get("om_dk","c"),league:store.get("om_dl","ALL"),q:"",lv:P&&P.level?P.level.code:"1"};
+const st={open:new Set(),k:store.get("om_dk","c"),league:store.get("om_dl","ALL"),q:"",lv:P&&P.level?P.level.code:"1"};
 const LV={"1":"Pinnacles hörnodds för Premier League, en hämtning per match. Hämtningen stannar vid 400 krediter i månaden.",X:"Hörnodds från Pinnacle i alla tio ligor, förnyade varje dag, och 1X2-odds utan ransonering. Kräver 20 000 krediter hos oddstjänsten.","2":"Som Medel, men oddsen hämtas en vecka i förväg och två gånger per dag. Kräver 100 000 krediter hos oddstjänsten."};
 
 // Chansen att utfallet blir över linjen. r=null ger Poisson, annars negativ binomial.
@@ -67,18 +67,60 @@ function levels(){
   ${act?`<p class="note">Just nu hämtas hörnodds för: ${esc((L.leagues||[]).join(", "))}.</p>`:`<p class="note">Så byter du: ändra sista raden i filen NIVA.txt till ${esc(sel)} i din egen kopia av projektet och uppgradera hos the-odds-api.com. Betalningen sker hos dem, inte här, och appen kan inte byta nivå åt dig.</p>`}</section>`;
 }
 
+const f1=x=>x==null||!isFinite(x)?"–":num(x,Math.abs(x)<1&&x!==0?2:1);
+const CHEV=`<svg class="dfchev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// Lagets form: de senaste matcherna i vald statistik som staplar, och alla slag i en tabell.
+function formPanel(T,S,i,line,pid,open){
+ const L=Array.isArray(T.last)?T.last:null,vals=L&&L[i]?L[i].filter(v=>v!=null):[];
+ const av=T.avg[i],la=T.lam[i],unit=UNIT[S.k]||"";
+ let chart;
+ if(vals.length){
+  const top=Math.max(1,...vals,la||0,av||0)*1.12,y=v=>Math.min(100,v/top*100);
+  const hit=vals.filter(v=>v>line).length;
+  const bars=vals.map((v,j)=>`<li class="${v>line?"up":""}${j===vals.length-1?" last":""}" style="--h:${y(v).toFixed(1)}%"><b>${v}</b></li>`).join("");
+  chart=`<div class="dfhead"><b>${esc(S.name)}</b><span>senaste ${vals.length} matcherna</span></div>
+   <figure class="dfchart" role="img" aria-label="${esc(S.name)} i de senaste ${vals.length} matcherna, äldst först: ${vals.join(", ")}. Snitt ${f1(av)}, väntat i matchen ${f1(la)}.">
+    <ol>${bars}</ol>
+    ${av!=null?`<span class="dfl avg" style="--y:${y(av).toFixed(1)}%${Math.abs(y(av)-y(la))<14?`;--dy:${av<la?16:-16}px`:""}"><em>snitt ${f1(av)}</em></span>`:""}
+    <span class="dfl exp" style="--y:${y(la).toFixed(1)}%"><em>väntat ${f1(la)}</em></span>
+   </figure>
+   <div class="dfaxis" aria-hidden="true"><span>äldst</span><span>senast</span></div>
+   <div class="dfkpi">
+    <div><b>${hit}<small> av ${vals.length}</small></b><span>över ${num(line,1)}</span></div>
+    <div><b>${Math.min(...vals)}–${Math.max(...vals)}</b><span>lägst–högst</span></div>
+    <div><b>${f1(av)}</b><span>snitt</span></div>
+   </div>`;
+ }else chart=`<p class="note dfwait">Matchvärdena match för match visas efter nästa automatiska uppdatering. Snitten nedan gäller redan.</p>`;
+ const rows=P.stats.map((s,j)=>{
+  const a=T.avg[j],l=T.lam[j],v=L&&L[j]?L[j].filter(x=>x!=null):[],mx=Math.max(1,...v);
+  const d=a!=null&&l!=null?l-a:0,rel=a?Math.abs(d)/Math.max(a,.5):0;
+  const tr=a==null||rel<.08?`<i class="eq" title="som snittet">=</i>`:d>0?`<i class="hi" title="fler än snittet">▲</i>`:`<i class="lo" title="färre än snittet">▼</i>`;
+  const sp=v.length?`<span class="dfspark" aria-hidden="true">${v.map(x=>`<i style="height:${Math.max(6,x/mx*100).toFixed(0)}%"></i>`).join("")}</span>`:`<span class="dfspark"></span>`;
+  return `<button data-dk="${s.k}" class="${s.k===S.k?"on":""}" aria-pressed="${s.k===S.k}" aria-label="${esc(s.name)}: snitt ${f1(a)}, väntat ${f1(l)}"><span class="dfn"><i aria-hidden="true"${s.k==="y"?' style="color:#e0b400"':s.k==="r"?' style="color:#d7141a"':""}>${ICON[s.k]||"•"}</i>${esc(s.name)}</span>${sp}<span class="dfv">${f1(a)}</span><span class="dfv x">${f1(l)}${tr}</span></button>`;
+ }).join("");
+ return `<div class="dform" id="${pid}"${open?"":" hidden"}>
+  ${chart}
+  <div class="dftab" role="group" aria-label="Alla slag för laget">
+   <div class="dfth" aria-hidden="true"><span></span><span>Form</span><span>Snitt</span><span>Väntat</span></div>${rows}
+  </div>
+  <p class="dffoot">Snittet bygger på lagets ${T.n} senaste matcher, både hemma och borta. Väntat gäller just den här matchen: modellen väger in motståndaren och om laget spelar hemma eller borta. Tryck på ett slag för att byta statistik.</p>
+ </div>`;
+}
+
 function teamBlock(m,side,S,i){
  const T=m[side];if(!T)return"";
  const mk=S.k==="c"&&T.mk&&T.mk.length?T.mk:null,mm=mkMain(mk);
  const lam=T.lam[i],avg=T.avg[i],main=mm?mm[0]:mainLine(lam),id=m.id+"|"+side;
+ const pid="df-"+id.replace(/[^A-Za-z0-9_-]/g,"_"),open=st.open.has(id);
  const lamU=mm?lamFit(S.r,mm[0],mm[3]):lam;
  const lines=[main-1,main,main+1].filter(l=>l>0);
  while(lines.length<3)lines.push(lines[lines.length-1]+1);
  const chips=lines.map(l=>{const q=mk&&mk.find(x=>x[0]===l),p=q?q[3]:pOver(lamU,S.r,l);return `<button data-line="${l}" class="${q?"mk":""}" aria-label="Över ${num(l,1)}: chans ${pct(p)}, rättvist odds ${odd(1/p)}${q?", enligt Pinnacle":""}"><span>Över ${num(l,1)}</span><b>${odd(1/p)}</b><i>${pct(p)}</i></button>`}).join("");
  const pmod=mm?pOver(lam,S.r,mm[0]):0;
  return `<section class="dt" data-id="${esc(id)}" data-lam="${lam}" data-line="${main}" data-dir="o"${mk?` data-mk="${esc(JSON.stringify(mk))}" data-lamu="${lamU}"`:""}>
-  <div class="dth"><div><b class="dname">${esc(side==="h"?m.home:m.away)}</b><span class="note">${side==="h"?"Hemma":"Borta"}${avg!=null?` · snitt senaste ${T.n}: ${num(avg,1)}`:""}</span></div>
+  <div class="dth"><div><b class="dname">${esc(side==="h"?m.home:m.away)}</b><button class="dfbtn" data-form="1" aria-expanded="${open}" aria-controls="${pid}"><span>${side==="h"?"Hemma":"Borta"}${avg!=null?` · snitt senaste ${T.n}: <b>${num(avg,1)}</b>`:" · lagets form"}</span>${CHEV}</button></div>
    <div class="dexp"><b>${num(lam,lam<1?2:1)}</b><span>väntat</span></div></div>
+  ${formPanel(T,S,i,main,pid,open)}
   ${mm?`<p class="dmk"><span class="xsrc">Pinnacle</span> över ${num(mm[0],1)}: <b>${odd(mm[1])}</b> · under: <b>${odd(mm[2])}</b><span class="${Math.abs(pmod-mm[3])>=0.08?"dgap":""}">Marknaden ${pct(mm[3])}, modellen ${pct(pmod)}</span></p>`:""}
   <div class="dch">${chips}</div>
   <div class="dcalc" hidden>
@@ -197,6 +239,12 @@ document.addEventListener("click",e=>{
  if(b.dataset.dl){st.league=b.dataset.dl;store.set("om_dl",st.league);draw();return}
  if(b.dataset.del){const bs=bets();bs.splice(+b.dataset.del,1);saveBets(bs);draw();return}
  const sec=b.closest(".dt");if(!sec)return;
+ if(b.dataset.form){
+  const p=sec.querySelector(".dform"),on=p.hidden;
+  p.hidden=!on;b.setAttribute("aria-expanded",on);
+  on?st.open.add(sec.dataset.id):st.open.delete(sec.dataset.id);
+  return;
+ }
  const calc=sec.querySelector(".dcalc");
  if(b.dataset.line){
   const same=!calc.hidden&&sec.dataset.dir==="o"&&+sec.dataset.line===+b.dataset.line;

@@ -96,3 +96,62 @@ nav button[data-tab=props]::after{content:"";display:inline-block;width:7px;heig
 .dch button.mk{border-color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
 .dch button.mk i{color:inherit;font-weight:700}
 .dsrc{margin-top:6px;font-size:13px;opacity:.9}
+
+/* Lagets form: utfällbar panel under lagnamnet */
+.dfbtn{display:inline-flex;align-items:center;gap:6px;margin:3px 0 0 -8px;min-height:36px;padding:4px 10px 4px 8px;border:0;border-radius:999px;background:none;color:var(--mute);font-size:13px;font-weight:600;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.dfbtn b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.dfbtn:hover,.dfbtn[aria-expanded=true]{background:var(--soft);color:var(--ink)}
+.dfbtn:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
+.dfchev{flex:none;width:14px;height:14px;transition:transform .2s ease}
+.dfbtn[aria-expanded=true] .dfchev{transform:rotate(180deg)}
+.dform{margin-top:10px;border:1.5px solid var(--line);border-radius:16px;background:var(--soft);padding:14px 14px 12px;animation:dfIn .22s ease-out}
+.dform[hidden]{display:none}
+@keyframes dfIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dform,.dfchart li::before{animation:none!important}.dfchev{transition:none}}
+.dfhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.dfhead b{font-size:15px;font-weight:800}
+.dfhead span{font-size:12px;color:var(--mute)}
+
+/* Stapeldiagram: senaste matcherna, äldst till vänster */
+.dfchart{position:relative;height:132px;margin:0 80px 0 0;padding:0}
+.dfchart ol{list-style:none;margin:0;padding:0;height:100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(3px,1.4vw,7px);align-items:end;border-bottom:1.5px solid var(--line)}
+.dfchart li{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.dfchart li::before{content:"";display:block;width:100%;height:var(--h);min-height:3px;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--mute) 32%,transparent);transform-origin:bottom;animation:dfGrow .45s cubic-bezier(.2,.8,.2,1) both}
+.dfchart li.up::before{background:var(--deep)}
+.dfchart li.last::before{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--gold)}
+.dfchart li b{position:absolute;bottom:calc(var(--h) + 3px);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1;text-shadow:0 0 3px var(--soft),0 0 3px var(--soft),0 0 2px var(--soft)}
+@keyframes dfGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.dfl{position:absolute;left:0;right:-80px;bottom:var(--y);border-top:1.5px dashed var(--mute);pointer-events:none}
+.dfl.exp{border-top:2px solid var(--gold)}
+.dfl em{position:absolute;right:0;transform:translateY(-50%);font-style:normal;font-size:11px;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--card);color:var(--mute);box-shadow:0 0 0 1.5px var(--line)}
+.dfl.exp em{background:var(--gold);color:#1d1600;box-shadow:none}
+.dfl.avg em{transform:translateY(-50%) translateY(var(--dy,0))}
+.dfaxis{display:flex;justify-content:space-between;margin:5px 80px 0 0;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.dfkpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 4px}
+.dfkpi div{background:var(--card);border-radius:12px;padding:8px 6px;text-align:center;line-height:1.15}
+.dfkpi b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.dfkpi small{font-size:12px;font-weight:700;color:var(--mute)}
+.dfkpi span{font-size:12px;color:var(--mute)}
+.dfwait{margin:0 0 6px}
+
+/* Alla slag i en tabell */
+.dftab{margin-top:12px;background:var(--card);border-radius:12px;padding:4px 10px}
+.dfth,.dftab button{display:grid;grid-template-columns:minmax(0,1fr) 46px 38px 54px;align-items:center;gap:6px}
+.dfth{padding:6px 0 4px;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.dfth span:nth-child(n+3){text-align:right}
+.dftab button{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;padding:6px 0;font-size:14px;text-align:left;color:var(--ink);cursor:pointer;border-radius:0}
+.dftab button:hover{background:color-mix(in srgb,var(--soft) 70%,transparent)}
+.dftab button:focus-visible{outline:2px solid var(--sky);outline-offset:-2px;border-radius:6px}
+.dftab button.on{box-shadow:inset 3px 0 0 var(--gold);padding-left:9px}
+.dftab button.on .dfn{font-weight:800}
+.dfn{display:flex;align-items:center;gap:6px;min-width:0;font-weight:600;line-height:1.15}
+.dfn i{font-style:normal;width:18px;text-align:center;flex:none}
+.dfspark{display:flex;align-items:flex-end;gap:2px;height:20px}
+.dfspark i{flex:1;min-width:2px;border-radius:1.5px;background:color-mix(in srgb,var(--mute) 45%,transparent)}
+.dfspark i:last-child{background:var(--gold)}
+.dftab button.on .dfspark i{background:var(--deep)}.dftab button.on .dfspark i:last-child{background:var(--gold)}
+.dfv{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600}
+.dfv.x{color:var(--ink);font-weight:800;display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.dfv i{font-style:normal;font-size:9px;width:10px;text-align:center}
+.dfv .hi,.dfv .lo{color:var(--sky)}.dfv .eq{color:var(--mute);font-size:12px}
+.dffoot{font-size:12px;color:var(--mute);margin:10px 2px 0;line-height:1.45}

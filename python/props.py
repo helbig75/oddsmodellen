@@ -294,7 +294,9 @@ def forecast(lg, today, params):
                         "side": "H" if side == 0 else "A", "team": team, "n": len(R.hist[team]),
                         **{f"lam_{k}": round(float(p[side][i, 0]), 3) for i, k in enumerate(KEYS)},
                         **{f"avg_{k}": round(float(rec[i]), 2) if not np.isnan(rec[i]) else None
-                           for i, k in enumerate(KEYS)}})
+                           for i, k in enumerate(KEYS)},
+                        "last": [[None if np.isnan(v[i]) else int(v[i]) for v in R.hist[team]]
+                                 for i in range(len(KEYS))]})
     return out, df
 
 
@@ -400,6 +402,7 @@ def run(today=None):
                                                "time": r["time"], "home": r["home"], "away": r["away"]})
         m["h" if r["side"] == "H" else "a"] = {"n": r["n"], "lam": [r[f"lam_{k}"] for k in KEYS],
                                               "avg": [r[f"avg_{k}"] for k in KEYS],
+                                              "last": r["last"],
                                               **({"mk": mk[(r["match_id"], r["side"])]} if (r["match_id"], r["side"]) in mk else {})}
         if r["match_id"] in mk_at:
             m["mkAt"] = mk_at[r["match_id"]]
