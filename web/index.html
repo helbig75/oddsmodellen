@@ -209,7 +209,8 @@ const book=b=>String(b||"").replace(" (SE)","");
 const tier=(v,d)=>v==null||isNaN(v)?"":v>=d.strong_threshold?"S":v>=d.value_threshold?"V":v>0?"N":"";
 const TIER_TXT={S:"Starkt värde",V:"Värde",N:"Nära"};
 const values=m=>m.best.map((o,i)=>o&&m.fair[i]?o*m.fair[i]-1:null);
-const minOdds=(p,d)=>p?(1+d.value_threshold)/p:null;
+// Avrundas uppåt till två decimaler, så att oddset som visas alltid ger minst tröskelvärdet.
+const minOdds=(p,d)=>p?Math.ceil((1+d.value_threshold)/p*100-1e-9)/100:null;
 const pickName=(m,k)=>k===0?m.home:k===2?m.away:"Oavgjort";
 // Kvarts-Kelly med tak, om data saknar insats (äldre data.json).
 const stakeOf=(m,d)=>{if(m.stake!=null)return m.stake;const k=KEYS.indexOf(m.pick);if(k<0)return 0;const o=m.best[k];return Math.min(d.kelly_cap??0.02,Math.max(0,(d.kelly_fraction??0.25)*m.value/(o-1)))};
@@ -355,7 +356,7 @@ function viewSignals(d){
   <p class="note">Spela bara om ditt bolag ger minst <b>Ta om minst</b>. Oddsen ändras, så kontrollera innan du spelar.</p>${legend(d)}${bank}<div style="height:12px"></div>`
   +sig.map(x=>x.ou?ouSlip(x.m,d):slip(x.m,d)).join("")+trendsHtml();
 }
-const trendsHtml=()=>window.Detalj&&window.Detalj.trends?window.Detalj.trends():"";
+const trendsHtml=()=>!state.demo&&window.Detalj&&window.Detalj.trends?window.Detalj.trends():"";   // trenderna gäller riktiga matcher, inte exemplet
 
 function matchRow(m,d){
  const v=values(m);
@@ -508,7 +509,7 @@ function render(){
  document.getElementById("banner").classList.toggle("on",state.demo);
  document.querySelectorAll("#tabs button").forEach(b=>{b.classList.toggle("on",b.dataset.tab===state.tab);b.setAttribute("aria-current",b.dataset.tab===state.tab?"page":"false")});
  header(d);
- if(state.tab==="props"&&window.Detalj){v.innerHTML=window.Detalj.view();return}
+ if(state.tab==="props"&&window.Detalj){v.innerHTML=(state.demo?`<div class="card"><p><b>Exempelläget gäller inte Detalj.</b> Här visas riktig data.</p></div>`:"")+window.Detalj.view();return}
  if(!d){v.innerHTML=`<div class="empty"><p>Hittar ingen data.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;return}
  v.innerHTML=({signals:viewSignals,matches:viewMatches,track:viewTrack,help:viewHelp}[state.tab]||viewSignals)(d);
 }

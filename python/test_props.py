@@ -42,6 +42,10 @@ def test_p_over():
     p = props.pmf([5.0], 15, 60)
     assert abs(p.sum() - 1) < 1e-6 and abs((p * np.arange(61)).sum() - 5.0) < 1e-4   # väntevärdet stämmer
     assert props.p_over([5.0], 15, 8.5)[0] > props.p_over([5.0], None, 8.5)[0]       # större spridning ger tjockare svans
+    # Hel linje: exakt 5 ger insatsen tillbaka. Chansen räknas bland övriga utfall: P(>5) / (P(>5) + P(<5)).
+    over, under = props.p_over([5.0], None, 5.5)[0], 1 - props.p_over([5.0], None, 4.5)[0]
+    assert abs(props.p_over([5.0], None, 5.0)[0] - over / (over + under)) < 1e-9
+    assert abs(props.p_over([5.0], None, 5.0)[0] - 0.4658) < 1e-3
 
 
 def test_alpha_zero_is_league_average():

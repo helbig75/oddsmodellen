@@ -21,6 +21,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Versionsmärk filerna så att mobilen inte blandar gammal och ny kod (ändrar bara den publicerade kopian)
+        run: sed -i -E "s/(src|href)=\"(detalj\.css|detalj\.js|data\.js|props\.js)\"/\1=\"\2?v=${GITHUB_RUN_ID}\"/g" web/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

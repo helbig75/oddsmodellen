@@ -193,9 +193,14 @@ def pmf(lam, r, kmax):
 
 
 def p_over(lam, r, line):
-    """Chansen att utfallet blir över linjen (t.ex. 4,5 = minst 5)."""
+    """Chansen att utfallet blir över linjen (t.ex. 4,5 = minst 5).
+    Hel linje (t.ex. 5,0): exakt 5 ger insatsen tillbaka, så chansen räknas bland de utfall som avgör spelet."""
     k = int(math.floor(line))
-    return 1 - pmf(lam, r, k).sum(axis=1)
+    over = 1 - pmf(lam, r, k).sum(axis=1)
+    if float(line) != k:
+        return over
+    under = pmf(lam, r, k - 1).sum(axis=1) if k >= 1 else np.zeros_like(over)
+    return over / (over + under)
 
 
 def loglik(lam, o, r):
@@ -380,7 +385,7 @@ def live(log, params):
         ok = ~np.isnan(avg)
         if k == "c" and "mk_p" in d and d["mk_p"].notna().any():
             # Hörnor där Pinnacle fanns: vem låg närmast, modellen eller marknaden? (Brier, lägre är bättre)
-            m = d[d["mk_p"].notna()]
+            m = d[d["mk_p"].notna() & (d["act_c"] != d["mk_line"])]      # exakt på hel linje = insatsen tillbaka, räknas inte
             ym = (m["act_c"].to_numpy(float) > m["mk_line"].to_numpy(float)).astype(float)
             pm = np.array([p_over([l], params[k]["r"], ln)[0] for l, ln in zip(m["lam_c"], m["mk_line"])])
             out["market"] = {"n": int(len(m)), "model": round(float(((pm - ym) ** 2).mean()), 4),
