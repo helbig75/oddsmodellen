@@ -18,7 +18,7 @@ const dObj=d=>new Date(d+"T12:00:00");
 const dayLong=d=>{const t=dObj(d);return `${DAYS[t.getDay()]} ${t.getDate()}/${t.getMonth()+1}`};
 const dayShort=d=>{const t=dObj(d);return `${DAYS[t.getDay()].slice(0,3)} ${t.getDate()}/${t.getMonth()+1}`};
 const kickoff=m=>new Date(`${m.date}T${/^\d\d:\d\d$/.test(m.time||"")?m.time:"23:59"}:00`);
-const st={open:new Set(),h2h:new Set(),k:store.get("om_dk","c"),league:store.get("om_dl","ALL"),q:"",lv:P&&P.level?P.level.code:"1"};
+const st={open:new Set(),h2h:new Set(),sum:new Set(),k:store.get("om_dk","c"),league:store.get("om_dl","ALL"),q:"",lv:P&&P.level?P.level.code:"1"};
 const LV={"1":"Pinnacles hörnodds för Premier League, en hämtning per match. Hämtningen stannar vid 400 krediter i månaden.",X:"Hörnodds från Pinnacle i alla tio ligor, förnyade varje dag, och 1X2-odds utan ransonering. Kräver 20 000 krediter hos oddstjänsten.","2":"Som Medel, men oddsen hämtas en vecka i förväg och två gånger per dag. Kräver 100 000 krediter hos oddstjänsten."};
 
 // Chansen att utfallet blir över linjen. r=null ger Poisson, annars negativ binomial.
@@ -144,6 +144,71 @@ function h2hBlock(m,S){
  </div>`;
 }
 
+// ---- Sammanfattning: alla slag, alla linjer, båda lagen ----
+const cnt=(v,line,dir)=>v.filter(x=>dir==="o"?x>line:x<line).length;
+const lastOf=(T,j)=>T&&Array.isArray(T.last)&&T.last[j]?T.last[j].filter(x=>x!=null):[];
+const h2hOf=(m,side,j)=>(Array.isArray(m.h2h)?m.h2h:[]).map(x=>x[side==="h"?"a":"b"][j]).filter(x=>x!=null);
+const unitLine=(k,l)=>`${num(l,1)} ${UNIT[k]}`;
+// Den tydligaste linjen per lag och slag, åt båda hållen (minst 8 av 10 och minst 8 matcher).
+function trends(m){
+ const out=[];
+ for(const side of ["h","a"]){
+  const T=m[side];if(!T)continue;
+  P.stats.forEach((s,j)=>{
+   const v=lastOf(T,j);if(v.length<8)return;
+   let bo=null,bu=null;
+   for(const l of s.lines){
+    const o=cnt(v,l,"o")/v.length,u=cnt(v,l,"u")/v.length;
+    if(o>=.8&&(!bo||l>bo.l||(l===bo.l&&o>bo.r)))bo={l,r:o,dir:"o"};
+    if(u>=.8&&(!bu||l<bu.l))bu={l,r:u,dir:"u"};
+   }
+   for(const b of [bo,bu]){if(!b)continue;
+    if(s.k==="r"&&b.dir==="u")continue;                // nästan alla lag har 0 röda kort: ingen nyhet
+    const pm=pOver(T.lam[j],s.r,b.l),p=b.dir==="o"?pm:1-pm,hh=h2hOf(m,side,j);
+    if(p>.75)continue;                                  // självklar linje (händer nästan alltid): ingen trend
+    out.push({m,side,team:side==="h"?m.home:m.away,k:s.k,name:s.name,l:b.l,dir:b.dir,hit:Math.round(b.r*v.length),n:v.length,r:b.r,p,hh:hh.length?cnt(hh,b.l,b.dir):null,hn:hh.length});
+   }
+  });
+ }
+ return out;
+}
+const trTxt=t=>`${t.dir==="o"?"över":"under"} ${unitLine(t.k,t.l)}`;
+function trendList(ms){
+ const all=ms.flatMap(trends).sort((a,b)=>b.r-a.r||b.n-a.n||Math.abs(b.r-b.p)-Math.abs(a.r-a.p));
+ if(!all.length)return"";
+ const row=(t,ix)=>`<li class="trw${ix>=12?" more":""}"><div class="trm"><b>${esc(t.team)}</b> ${trTxt(t)}<span>${esc(t.m.home)} – ${esc(t.m.away)} · ${dayShort(t.m.date)}${t.m.time?" "+esc(t.m.time):""}</span></div>
+  <div class="trn"><b>${t.hit}<small>/${t.n}</small></b><span>senaste</span></div>
+  <div class="trn"><b>${t.hn?`${t.hh}<small>/${t.hn}</small>`:"–"}</b><span>inbördes</span></div>
+  <div class="trn ${t.r-t.p>=.35?"gap":""}"><b>${pct(t.p)}</b><span>modellen</span></div></li>`;
+ return `<section class="trs" aria-label="Trender från statistiken"><div class="trh"><h2><span class="xpill">Historik</span> Trender från statistiken</h2><span class="note">${all.length} st · minst 8 av 10</span></div>
+  <p class="note">Linjer som laget har gått över eller under i minst 8 av sina 10 senaste matcher. <b>Inbördes</b> = samma linje i de senaste mötena mellan lagen. <b>Modellen</b> = chansen enligt modellen i just den här matchen. Röd siffra betyder att modellen tror mycket mindre på trenden (minst 35 procentenheter lägre). Linjer som modellen ändå ger över 75 % räknas inte som trender. En trend är historik, inte en signal: bolagen ser samma siffror.</p>
+  <ol class="trl">${all.map(row).join("")}</ol>
+  ${all.length>12?`<button class="btn trmore" data-trall="${all.length}" aria-expanded="false">Visa alla ${all.length}</button>`:""}
+  <p class="note trfoot">Hela sammanfattningen för en match, med alla slag och linjer för båda lagen, finns i fliken <b>Detalj</b> under knappen <b>Sammanfattning</b> i matchkortet.</p></section>`;
+}
+function sumBlock(m){
+ if(!m.h||!m.a)return"";
+ const open=st.sum.has(m.id),pid="su-"+m.id.replace(/[^A-Za-z0-9_-]/g,"_");
+ const tr=trends(m),hn=Array.isArray(m.h2h)?m.h2h.length:0;
+ const btn=`<button class="h2btn subtn" data-sum="${esc(m.id)}" aria-expanded="${open}" aria-controls="${pid}"><span class="h2ic su" aria-hidden="true">∑</span><span class="h2t"><b>Sammanfattning</b><span>all statistik · ${tr.length} tydliga trender</span></span>${CHEV}</button>`;
+ if(!open)return btn+`<div class="h2p sup" id="${pid}" hidden></div>`;
+ const bullets=tr.sort((a,b)=>b.r-a.r).slice(0,8).map(t=>`<li><b>${esc(t.team)}</b> har gått ${trTxt(t)} i <b>${t.hit} av ${t.n}</b> senaste matcherna${t.hn?`, och i ${t.hh} av ${t.hn} inbördes möten`:""}. Modellen ger ${pct(t.p)} i den här matchen.</li>`).join("");
+ const heat=r=>r==null?"":`style="--r:${r.toFixed(2)}"`;
+ const tables=P.stats.map((s,j)=>{
+  const vh=lastOf(m.h,j),va=lastOf(m.a,j),hh=h2hOf(m,"h",j),ha=h2hOf(m,"a",j);
+  const cell=(v,hv,T,l)=>{const r=v.length?cnt(v,l,"o")/v.length:null,p=pOver(T.lam[j],s.r,l);
+   return `<td class="hc" ${heat(r)}><b>${v.length?cnt(v,l,"o"):"–"}<small>/${v.length||"–"}</small></b><span>${hv.length?`${cnt(hv,l,"o")}/${hv.length} inb.`:"&nbsp;"}</span><i>${pct(p)}</i></td>`};
+  return `<div class="sut"><div class="suth"><span><i aria-hidden="true"${s.k==="y"?' style="color:#e0b400"':s.k==="r"?' style="color:#d7141a"':""}>${ICON[s.k]||"•"}</i>${esc(s.name)}</span><span>väntat ${f1(m.h.lam[j])} – ${f1(m.a.lam[j])} · snitt ${f1(m.h.avg[j])} – ${f1(m.a.avg[j])}</span></div>
+   <table><thead><tr><th>Över</th><th>${esc(m.home)}</th><th>${esc(m.away)}</th></tr></thead><tbody>${s.lines.map(l=>`<tr><th>${num(l,1)}</th>${cell(vh,hh,m.h,l)}${cell(va,ha,m.a,l)}</tr>`).join("")}</tbody></table></div>`;
+ }).join("");
+ return btn+`<div class="h2p sup" id="${pid}">
+  <div class="h2sec sub0"><div class="h2hd"><b>Det viktigaste</b><span>${tr.length} trender</span></div>${bullets?`<ul class="sul">${bullets}</ul>`:`<p class="note">Inget slag har gått över eller under någon linje i minst 8 av 10 matcher för något av lagen.</p>`}</div>
+  <div class="sulg" aria-hidden="true"><span><b>7/10</b> senaste matcherna över linjen</span><span><b>3/6 inb.</b> inbördes möten</span><span><b>62 %</b> modellens chans</span><span class="sc"><i style="--r:0"></i><i style="--r:.5"></i><i style="--r:1"></i> sällan → ofta</span></div>
+  ${tables}
+  <p class="dffoot">Allt räknas på lagets egna värden. Senaste = lagets ${m.h.n} och ${m.a.n} senaste matcher, både hemma och borta. Inbördes = de ${hn} senaste mötena mellan lagen. Ett gammalt resultat säger mindre än det ser ut: tio matcher är ett litet urval.</p>
+ </div>`;
+}
+
 function teamBlock(m,side,S,i){
  const T=m[side];if(!T)return"";
  const mk=S.k==="c"&&T.mk&&T.mk.length?T.mk:null,mm=mkMain(mk);
@@ -189,7 +254,7 @@ function list(){
  for(const m of ms){
   if(m.date!==day){day=m.date;h+=`<div class="day">${esc(dayLong(day))}</div>`}
   h+=`<article class="dm"><div class="sh"><span>${esc(m.leagueName)} · ${dayShort(m.date)}${m.time?" "+esc(m.time):""}</span><span>${esc(S.name)}</span></div>
-   <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>${h2hBlock(m,S)}${teamBlock(m,"h",S,i)}${teamBlock(m,"a",S,i)}</article>`;
+   <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>${h2hBlock(m,S)}${sumBlock(m)}${teamBlock(m,"h",S,i)}${teamBlock(m,"a",S,i)}</article>`;
  }
  return h;
 }
@@ -275,6 +340,9 @@ document.addEventListener("click",e=>{
  if(b.dataset.lv){st.lv=b.dataset.lv;draw();return}
  if(b.dataset.dl){st.league=b.dataset.dl;store.set("om_dl",st.league);draw();return}
  if(b.dataset.del){const bs=bets();bs.splice(+b.dataset.del,1);saveBets(bs);draw();return}
+ if(b.dataset.trall){const sec=b.closest(".trs"),on=!sec.classList.contains("all");sec.classList.toggle("all",on);b.setAttribute("aria-expanded",on);b.textContent=on?"Visa färre":`Visa alla ${b.dataset.trall}`;if(!on)sec.scrollIntoView({block:"start"});return}
+ if(b.dataset.sum){const y=b.getBoundingClientRect().top;st.sum.has(b.dataset.sum)?st.sum.delete(b.dataset.sum):st.sum.add(b.dataset.sum);draw();
+  const nb=document.querySelector(`[data-sum="${CSS.escape(b.dataset.sum)}"]`);if(nb)scrollBy(0,nb.getBoundingClientRect().top-y);return}
  if(b.dataset.h2h){
   const p=document.getElementById(b.getAttribute("aria-controls")),on=p.hidden;
   p.hidden=!on;b.setAttribute("aria-expanded",on);
@@ -309,5 +377,11 @@ document.addEventListener("input",e=>{
  if(t.id==="dq"){st.q=t.value;const pos=t.selectionStart;draw();const s=document.getElementById("dq");if(s){s.focus();try{s.setSelectionRange(pos,pos)}catch(x){}}}
  else if(t.classList&&t.classList.contains("dodds")){const sec=t.closest(".dt");if(sec)refresh(sec)}
 });
-window.Detalj={view};
+// Trenderna visas i fliken Spel, under värdespelen.
+function spelTrends(){
+ if(!P||!P.matches)return"";
+ const now=Date.now(),ms=P.matches.filter(m=>kickoff(m).getTime()>now),t=trendList(ms);
+ return t?`<div class="dx dxsp">${t}</div>`:"";
+}
+window.Detalj={view,trends:spelTrends};
 })();

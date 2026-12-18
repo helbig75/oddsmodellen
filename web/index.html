@@ -343,11 +343,12 @@ function viewSignals(d){
  const sig=bets(ms);
  const bank=`<div class="bank"><label for="bankIn">Din kassa</label><input id="bankIn" inputmode="numeric" placeholder="t.ex. 2000" value="${state.bank||""}"><span class="note">kr. Ger insatsen i kronor. Sparas bara på din enhet.</span></div>`;
  const arb=arbSection(ms);
- if(!sig.length)return arb+`<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><h2>Inga värdespel just nu</h2><p>Apan väntar ut marknaden. Att låta bli är också ett bra beslut.</p><p class="note">Inget bästa odds för 1X2 eller över/under ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Alla ${ms.length} matcher finns under Matcher.</p></div>`;
+ if(!sig.length)return arb+`<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><h2>Inga värdespel just nu</h2><p>Apan väntar ut marknaden. Att låta bli är också ett bra beslut.</p><p class="note">Inget bästa odds för 1X2 eller över/under ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Alla ${ms.length} matcher finns under Matcher.</p></div>`+trendsHtml();
  return arb+`<h2>${sig.length} ${sig.length===1?"spel":"spel"} med värde</h2>
   <p class="note">Spela bara om ditt bolag ger minst <b>Ta om minst</b>. Oddsen ändras, så kontrollera innan du spelar.</p>${legend(d)}${bank}<div style="height:12px"></div>`
-  +sig.map(x=>x.ou?ouSlip(x.m,d):slip(x.m,d)).join("");
+  +sig.map(x=>x.ou?ouSlip(x.m,d):slip(x.m,d)).join("")+trendsHtml();
 }
+const trendsHtml=()=>window.Detalj&&window.Detalj.trends?window.Detalj.trends():"";
 
 function matchRow(m,d){
  const v=values(m);
