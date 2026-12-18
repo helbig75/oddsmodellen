@@ -399,6 +399,9 @@ function viewHelp(d){
   <p><b>Bästa odds</b> är det högsta oddset hos svenska licensierade bolag (Svenska Spel, ATG, Unibet, Betsson, LeoVegas med flera).</p>
   <p><b>Insats</b> är kvarts-Kelly: en fjärdedel av den teoretiskt bästa andelen av kassan, aldrig mer än ${pct(d.kelly_cap??0.02)}. Den skyddar mot att modellen överskattar sitt värde.</p>
   <p><b>CLV</b> visar om oddset var bättre än marknadens stängningsodds. Det är det snabbaste ärliga måttet på om man har en fördel. Positivt CLV över minst 300 spel krävs innan något kallas belagt.</p>
+  <p><b>Så fungerar CLV.</b> Stängningsoddset är marknadens sista pris före avspark, när all information finns med.</p>
+  <p><span class="pos"><b>Positivt CLV:</b></span> du fick ett bättre pris än stängningen. Exempel: du tar 2,10 och oddset stänger på 1,90. Marknaden gick åt ditt håll.</p>
+  <p><b>Negativt CLV:</b> du fick ett sämre pris än stängningen. Exempel: du tar 1,90 och oddset stänger på 2,10. Du hade fått mer betalt om du väntat.</p>
   <p><b>Kontrollera oddset</b> visas när värdet är ${pct(d.check_threshold??0.1)} eller mer. Så stora värden beror nästan alltid på ett felaktigt odds som bolaget kan annullera, eller på att matchen inte finns hos bolaget.</p>
   <p><b>Arbitrage</b> visas när bästa odds hos olika svenska bolag tillsammans ger mindre än 100 %. Det är sällsynt och försvinner snabbt.</p>
   <p><b>Elo</b> visas bara som jämförelse och ger aldrig spelsignal.</p></div>
