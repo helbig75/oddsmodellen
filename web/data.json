@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 08:13",
+ "updated": "2026-12-18 08:28",
  "value_threshold": 0.01,
  "strong_threshold": 0.02,
  "check_threshold": 0.1,
@@ -223,7 +223,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -286,7 +286,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 18,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -349,7 +349,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -532,7 +532,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -595,7 +595,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 18,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -710,7 +710,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -773,7 +773,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -876,7 +876,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -939,7 +939,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1002,7 +1002,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1065,7 +1065,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1128,7 +1128,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1191,7 +1191,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1254,7 +1254,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1317,7 +1317,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1380,7 +1380,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     }
    ],
@@ -1495,7 +1495,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1598,7 +1598,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1661,7 +1661,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1724,7 +1724,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1787,7 +1787,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1890,7 +1890,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -1953,7 +1953,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     }
    ],
@@ -2108,7 +2108,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 17,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -2171,7 +2171,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 17,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -2234,7 +2234,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 17,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -2337,7 +2337,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 18,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -2400,7 +2400,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -2463,7 +2463,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -2526,7 +2526,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 17,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     }
    ],
@@ -2881,7 +2881,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -3007,7 +3007,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -3070,7 +3070,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -3133,7 +3133,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -3196,7 +3196,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -3259,7 +3259,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -3322,7 +3322,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 14,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -3425,7 +3425,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -3520,27 +3520,27 @@
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5711,
-       0.4289
+       0.5705,
+       0.4295
       ],
       "avg": [
        1.66,
        2.15
       ],
       "best": [
-       1.67,
+       1.68,
        2.23
       ],
       "books": [
-       "ATG",
+       "Nordic Bet",
        "ATG"
       ],
       "pick": null,
-      "value": -0.0436,
+      "value": -0.0416,
       "stake": 0.0,
       "check": false,
-      "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "n_books": 14,
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -3643,7 +3643,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -3958,7 +3958,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4021,7 +4021,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4084,7 +4084,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4147,7 +4147,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4210,7 +4210,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4313,7 +4313,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 8,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4376,7 +4376,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4439,7 +4439,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 11,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     }
    ],
@@ -4494,8 +4494,8 @@
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5351,
-       0.4649
+       0.5338,
+       0.4662
       ],
       "avg": [
        1.76,
@@ -4510,11 +4510,11 @@
        "Svenska Spel"
       ],
       "pick": null,
-      "value": -0.0237,
+      "value": -0.0209,
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4577,7 +4577,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 8,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4640,7 +4640,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4743,7 +4743,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4846,7 +4846,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 16,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4909,7 +4909,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 15,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     },
     {
@@ -4972,7 +4972,7 @@
       "stake": 0.0,
       "check": false,
       "n_books": 13,
-      "fetched": "2026-12-18 08:13"
+      "fetched": "2026-12-18 08:28"
      }
     }
    ],
@@ -4984,6 +4984,7 @@
    }
   }
  ],
+ "problems": [],
  "history": [],
  "totals": {
   "track": {
