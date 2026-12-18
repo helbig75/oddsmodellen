@@ -1,13 +1,13 @@
-D1 Bundesliga – prognos 2026-12-15
+D1 Bundesliga – prognos 2026-12-18
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-18 Bayern Munich – Werder Bremen   74%/14%/11%         1.33/6.33/8.00     75%/18%/7%       
-2026-12-19 Augsburg – Paderborn            59%/20%/20%         1.70/4.75/4.75     60%/24%/16%      1 @ 1.70 (+1.1%)
-2026-12-19 Elversberg – Hamburg            53%/23%/24%         1.88/4.10/4.00     50%/26%/24%      
-2026-12-19 Leverkusen – Ein Frankfurt      67%/17%/16%         1.53/5.33/6.00     59%/24%/17%      1 @ 1.53 (+1.9%)
-2026-12-19 Mainz – FC Koln                 51%/24%/25%         1.93/4.00/3.80     48%/26%/25%      
-2026-12-19 RB Leipzig – Dortmund           43%/23%/34%         2.30/4.10/2.90     30%/26%/44%      
-2026-12-20 Freiburg – Stuttgart            49%/24%/27%         2.00/4.00/3.50     47%/26%/27%      
-2026-12-20 Schalke 04 – M'gladbach         45%/25%/31%         2.25/4.00/3.10     43%/27%/30%      
-2026-12-20 Union Berlin – Hoffenheim       24%/22%/54%         4.00/4.50/1.85     29%/26%/46%      
+2026-12-18 Bayern Munich – Werder Bremen   74%/15%/12%         1.36/6.15/8.00     75%/18%/7%       
+2026-12-19 Augsburg – Paderborn            60%/20%/20%         1.68/4.60/4.75     60%/24%/16%      
+2026-12-19 Elversberg – Hamburg            55%/23%/22%         1.82/4.20/4.40     50%/26%/24%      
+2026-12-19 Leverkusen – Ein Frankfurt      67%/17%/16%         1.50/5.40/5.80     59%/24%/17%      
+2026-12-19 Mainz – FC Koln                 49%/24%/27%         2.02/3.90/3.65     48%/26%/25%      
+2026-12-19 RB Leipzig – Dortmund           48%/22%/30%         2.10/4.33/3.25     30%/26%/44%      
+2026-12-20 Freiburg – Stuttgart            50%/24%/25%         1.93/4.10/3.80     47%/26%/27%      
+2026-12-20 Schalke 04 – M'gladbach         45%/25%/31%         2.25/4.00/3.15     43%/27%/30%      
+2026-12-20 Union Berlin – Hoffenheim       24%/22%/54%         4.10/4.33/1.83     29%/26%/46%      

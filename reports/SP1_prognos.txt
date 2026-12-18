@@ -1,14 +1,14 @@
-SP1 La Liga – prognos 2026-12-15
+SP1 La Liga – prognos 2026-12-18
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-19 Barcelona – Sociedad            89%/7%/4%           1.13/11.00/20.00   83%/13%/4%       
-2026-12-19 Osasuna – Villarreal            32%/26%/42%         3.05/3.70/2.35     26%/29%/45%      
-2026-12-19 Sevilla – Santander             64%/19%/16%         1.55/5.00/6.10     53%/26%/20%      
-2026-12-19 Valencia – Espanol              45%/28%/27%         2.23/3.40/3.60     52%/27%/22%      
-2026-12-20 Alaves – Elche                  54%/25%/20%         1.83/3.75/4.70     54%/26%/20%      
-2026-12-20 Celta – Ath Madrid              23%/26%/51%         4.20/3.60/1.97     24%/29%/47%      
+2026-12-19 Barcelona – Sociedad            89%/7%/4%           1.13/12.00/21.00   83%/13%/4%       
+2026-12-19 Osasuna – Villarreal            30%/26%/44%         3.25/3.65/2.25     26%/29%/45%      
+2026-12-19 Sevilla – Santander             64%/20%/17%         1.56/4.70/5.80     53%/26%/20%      
+2026-12-19 Valencia – Espanol              45%/28%/27%         2.21/3.50/3.75     52%/27%/22%      
+2026-12-20 Alaves – Elche                  54%/25%/20%         1.83/3.75/4.75     54%/26%/20%      
+2026-12-20 Celta – Ath Madrid              23%/26%/51%         4.25/3.60/1.95     24%/29%/47%      
 2026-12-20 Getafe – Levante                40%/30%/30%         2.43/3.30/3.25     43%/29%/28%      
-2026-12-20 La Coruna – Real Madrid         9%/14%/76%          9.80/6.33/1.32     10%/24%/66%      
+2026-12-20 La Coruna – Real Madrid         7%/12%/80%          12.00/7.00/1.25    10%/24%/66%      
 2026-12-20 Vallecano – Malaga              61%/22%/17%         1.63/4.25/5.60     68%/21%/11%      
-2026-12-21 Ath Bilbao – Betis              47%/25%/27%         2.10/3.75/3.60     36%/29%/35%      
+2026-12-21 Ath Bilbao – Betis              50%/25%/26%         2.02/3.80/3.75     36%/29%/35%      
