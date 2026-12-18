@@ -438,9 +438,11 @@ function header(d){
  }
  document.getElementById("status").textContent=st;
  const age=d&&!state.demo?hoursOld(d.updated):0;
+ const probs=d&&!state.demo?[...(d.problems||[])]:[];
+ if(age>20)probs.unshift(`Datan är från ${updatedTxt(d.updated)} och har inte uppdaterats sedan dess. Oddsen kan ha ändrats, så kontrollera hos ditt bolag.`);
  const al=document.getElementById("alert");
- al.classList.toggle("on",age>30);
- document.getElementById("alertTxt").textContent=age>30?`Oddsen är ${Math.round(age)} timmar gamla. De kan ha ändrats, så kontrollera hos ditt bolag.`:"";
+ al.classList.toggle("on",probs.length>0);
+ document.getElementById("alertTxt").textContent=probs.join(" ");
 }
 function updatedTxt(u){const t=new Date(String(u).replace(" ","T")+":00");return isNaN(t)?String(u):`${DAYS[t.getDay()].slice(0,3)} ${t.getDate()}/${t.getMonth()+1} ${pad(t.getHours())}:${pad(t.getMinutes())}`}
 

@@ -82,7 +82,33 @@ def test_bara_ligor_som_behover_hamtas(monkeypatch):
 
 def test_inga_anrop_utan_nyckel(monkeypatch):
     monkeypatch.delenv("ODDS_API_KEY", raising=False)
+    monkeypatch.setattr(odds_api, "OUT_DIR", Path(tempfile.mkdtemp()))
     assert "saknas" in odds_api.main(["E0"])
+    assert "saknas" in status()["problems"][0]          # hindret skrivs ut i appen
+
+
+def status():
+    return odds_api.json.loads((odds_api.OUT_DIR / odds_api.STATUS).read_text(encoding="utf-8"))
+
+
+def test_hinder_skrivs_ut(monkeypatch):
+    lgs = list(odds_api.SPORT)
+    fake(monkeypatch, 0, 500)
+    odds_api.main(lgs, NOW)
+    assert status()["problems"] == []                   # allt hämtat: inget att visa
+    fake(monkeypatch, used=odds_api.MAX_PER_MONTH - 3, remaining=103, allow=10 ** 6)
+    odds_api.main(lgs, NOW)
+    assert "slut" in status()["problems"][0]
+    fake(monkeypatch, 0, 500, allow=4)
+    odds_api.main(lgs, NOW)
+    assert "räckte inte" in status()["problems"][0]
+
+    def broken(key, lg, market="h2h"):
+        raise odds_api.requests.ConnectionError("nere")
+    fake(monkeypatch, 0, 500)
+    monkeypatch.setattr(odds_api, "fetch", broken)
+    odds_api.main(lgs, NOW)
+    assert any("svarade inte" in x for x in status()["problems"])
 
 
 def test_gransen_ligger_under_gratisnivan():

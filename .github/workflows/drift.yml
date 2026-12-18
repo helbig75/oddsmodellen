@@ -33,6 +33,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Hämta odds från The Odds API
         if: github.event.schedule != '17 16 * * *'
+        continue-on-error: true   # ett fel här ska inte stoppa resultat och facit; hindret skrivs ut i appen
         working-directory: python
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}

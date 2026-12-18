@@ -55,6 +55,7 @@ FRESH_H = 20                 # hämta aldrig samma liga oftare än så
 STALE_H = 72                 # utan matchdag: förnya oddsen när de är så här gamla
 FLOAT = 40                   # krediter som får användas direkt den 1:a (annars räcker de inte till en helg)
 EARLY_BUFFER = 40            # tidiga hämtningar (prio 2) får inte äta av matchdagarnas krediter
+STATUS = "api_status.json"   # hinder vid senaste hämtningen, visas i appen (via step5_drift.py)
 STATE = "api_state.json"     # när varje ligas odds senast hämtades (läses av step5_drift.py)
 MIN_BOOKS_TOTALS = 5         # färre bolag ger inget pålitligt snitt
 SPORT = {"E0": "soccer_epl", "E1": "soccer_efl_champ", "SP1": "soccer_spain_la_liga",
@@ -212,6 +213,13 @@ def due(kick_h, age_h):
     return 2 if age_h is None or age_h >= STALE_H else None
 
 
+def write_status(stamp, problems, used=None):
+    """Sparar det som hindrade hämtningen, i klartext. Appen visar raderna för användaren."""
+    OUT_DIR.mkdir(exist_ok=True)
+    (OUT_DIR / STATUS).write_text(json.dumps({"at": stamp, "used": used, "problems": problems},
+                                             ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def load_state():
     f = OUT_DIR / STATE
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
@@ -274,18 +282,22 @@ def known_teams(lg):
 def main(leagues, today=None):
     today = today or datetime.now(ZoneInfo("Europe/Stockholm"))
     key = os.environ.get("ODDS_API_KEY", "").strip()
+    stamp = today.strftime("%Y-%m-%d %H:%M")
     if not key:
+        write_status(stamp, ["Nyckeln till oddstjänsten saknas, så inga nya odds kan hämtas."])
         return "ODDS_API_KEY saknas. Inga odds hämtades (kostar inget)."
     used, remaining = quota(key)
+    stop, wait, net, unknown = [], [], [], []
     lines = [f"Kvot före: använt {used}, kvar {remaining}. Gräns i projektet: {MAX_PER_MONTH}/mån. "
              f"Får vara använt i dag: {allowance(today.date()):.0f}."]
-    state, stamp = load_state(), today.strftime("%Y-%m-%d %H:%M")
+    state = load_state()
     plan, has_match = [], set()
     for lg in leagues:                           # gratis: spelschemat avgör vilka ligor som är värda krediter
         try:
             times, seen = events(key, lg)
         except requests.RequestException as e:
             lines.append(f"{lg}: spelschemat kunde inte läsas ({type(e).__name__}). Inget hämtat.")
+            net.append(lg)
             continue
         remaining, used = remaining - max(seen - used, 0), max(used, seen)
         kick = min(((t - today).total_seconds() / 3600 for t in times), default=None)
@@ -302,12 +314,20 @@ def main(leagues, today=None):
         # LAG: aldrig överskrida gränsen. Räkna med full kostnad innan anropet görs.
         if used + COST_PER_CALL > MAX_PER_MONTH or remaining - COST_PER_CALL < 100:
             lines.append(f"{lg}: STOPP – månadens gräns nådd ({used} använt). Inget hämtat.")
+            stop.append(lg)
             continue
         if used + COST_PER_CALL > allowance(today.date()) - (EARLY_BUFFER if prio == 2 else 0):
             lines.append(f"{lg}: väntar – dagens krediter är slut ({used} använt, prio {prio}).")
+            if prio == 1:
+                wait.append(lg)
             continue
         known = known_teams(lg)
-        events_, used_after = fetch(key, lg)
+        try:
+            events_, used_after = fetch(key, lg)
+        except requests.RequestException as e:
+            lines.append(f"{lg}: oddsen kunde inte hämtas ({type(e).__name__}).")
+            net.append(lg)
+            continue
         spent = max(used_after - used, 0)
         used, remaining = used + spent, remaining - spent
         out, missing = rows(events_, team_matcher(known))
@@ -316,6 +336,8 @@ def main(leagues, today=None):
                 "book_h", "book_d", "book_a", "pin_h", "pin_d", "pin_a", "n_books", "n_se"]
         write_csv(f, cols, out)
         state[lg] = stamp
+        if missing:
+            unknown.append(f"{lg}: {', '.join(missing)}")
         lines.append(f"{lg}: {len(out)} matcher (prio {prio})" + (f" | okända lag: {missing}" if missing else ""))
     if today.weekday() == TOTALS_DAY:
         for lg in leagues:
@@ -325,7 +347,11 @@ def main(leagues, today=None):
                     or used + COST_PER_CALL > allowance(today.date(), totals=True)):
                 lines.append(f"{lg} över/under: hoppas över, krediterna sparas till 1X2 ({used} använt).")
                 continue
-            events_, used_after = fetch(key, lg, "totals")
+            try:
+                events_, used_after = fetch(key, lg, "totals")
+            except requests.RequestException as e:
+                lines.append(f"{lg} över/under: kunde inte hämtas ({type(e).__name__}).")
+                continue
             spent = max(used_after - used, 0)
             used, remaining = used + spent, remaining - spent
             out = total_rows(events_, team_matcher(known_teams(lg)), stamp)
@@ -334,6 +360,18 @@ def main(leagues, today=None):
                        "book_o", "book_u", "n_books", "fetched"], out)
             lines.append(f"{lg} över/under: {len(out)} matcher")
     (OUT_DIR / STATE).write_text(json.dumps(state, indent=1), encoding="utf-8")
+    problems = []
+    if stop:
+        problems.append(f"Månadens gratiskrediter hos oddstjänsten är slut. Nya odds hämtas igen den 1:a. "
+                        f"Berörda ligor: {', '.join(stop)}.")
+    if wait:
+        problems.append(f"Dagens krediter räckte inte till alla ligor med match i dag. Äldre odds visas för: "
+                        f"{', '.join(wait)}.")
+    if net:
+        problems.append(f"Oddstjänsten svarade inte för: {', '.join(net)}. Äldre odds visas tills nästa hämtning.")
+    if unknown:
+        problems.append(f"Matcher saknas eftersom lagnamn inte kändes igen ({'; '.join(unknown)}).")
+    write_status(stamp, problems, used)
     lines.append(f"Kvot efter: använt {used}.")
     return "\n".join(lines)
 
@@ -342,7 +380,12 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     arg = sys.argv[1] if len(sys.argv) > 1 else "ALLA"
     lg = list(SPORT) if arg.upper() == "ALLA" else arg.split(",")
-    txt = f"{datetime.now():%Y-%m-%d %H:%M}\n" + main(lg)
+    try:
+        txt = f"{datetime.now():%Y-%m-%d %H:%M}\n" + main(lg)
+    except Exception as e:      # noqa: BLE001 – hindret ska synas i appen, och resten av körningen ska gå
+        txt = f"{datetime.now():%Y-%m-%d %H:%M}\nFEL {type(e).__name__}: {e}"
+        write_status(datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d %H:%M"),
+                     [f"Hämtningen av odds misslyckades ({type(e).__name__}). Äldre odds visas tills nästa hämtning."])
     REPORTS.mkdir(exist_ok=True)
     (REPORTS / "odds_api.txt").write_text(txt, encoding="utf-8")
     print(txt)

@@ -268,7 +268,7 @@ def backtest_summary(name="signaltest.json"):
         return None
 
 
-def export_json(results, log, now, ou=None, ou_log=None):
+def export_json(results, log, now, ou=None, ou_log=None, failed=()):
     """Allt gränssnittet behöver, i en fil."""
     out = {"updated": now, "value_threshold": VALUE, "strong_threshold": STRONG, "check_threshold": CHECK,
            "kelly_fraction": KELLY_FRACTION, "kelly_cap": KELLY_CAP,
@@ -278,6 +278,11 @@ def export_json(results, log, now, ou=None, ou_log=None):
            "long_backtest": backtest_summary("signaltest_lang.json"), "leagues": []}
     f = HERE / "data" / "api_state.json"          # skrivs av odds_api.py: när ligans odds hämtades
     odds_at = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    f = HERE / "data" / "api_status.json"         # hinder vid senaste oddshämtningen, i klartext
+    out["problems"] = list(json.loads(f.read_text(encoding="utf-8")).get("problems", [])) if f.exists() else []
+    if failed:
+        out["problems"].append(f"Beräkningen misslyckades för: {', '.join(LEAGUES.get(x, x) for x in failed)}. "
+                               "De ligorna visas inte eller visar äldre data.")
     for lg, up in results.items():
         matches = []
         for r in (up.itertuples() if len(up) else []):
@@ -345,7 +350,7 @@ if __name__ == "__main__":
         except Exception as e:          # noqa: BLE001 – loggas och nästa liga körs
             status.append(f"{lg}: FEL {type(e).__name__}: {e}")
     if log is not None:
-        export_json(results, log, now, ou, ou_log)
+        export_json(results, log, now, ou, ou_log, failed=[x for x in leagues if x not in results])
         t = track_record(log)
         status.append(f"Facit: {t['n']} avgjorda signaler"
                       + (f", CLV {t['clv']:+.1%}, ROI {t['roi']:+.1%}" if t["n"] and t["clv"] is not None else ""))
