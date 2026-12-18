@@ -65,21 +65,3 @@ def test_only_line_2_5_and_swedish_best():
     assert row["best_o"] == 1.9 and row["book_o"] == "betsson" and row["n_books"] == 6
     ev[0]["bookmakers"] = books[4:]                                    # för få bolag -> ingen rad
     assert api.total_rows(ev, lambda n: n, "fre") == []
-
-
-def test_month_budget_never_exceeded():
-    """Alla schemalagda körningar varje månad 2027–2028 ryms under gränsen, även med över/under."""
-    per_run = api.COST_PER_CALL * len(api.SPORT)
-    for year in (2027, 2028):
-        for month in range(1, 13):
-            used = 0
-            for d in range(1, calendar.monthrange(year, month)[1] + 1):
-                day = date(year, month, d)
-                if day.weekday() not in api.RUN_DAYS:
-                    continue
-                used += per_run
-                if day.weekday() == api.TOTALS_DAY:
-                    for _ in api.SPORT:
-                        if used + api.COST_PER_CALL + api.h2h_reserve(day) <= api.MAX_PER_MONTH:
-                            used += api.COST_PER_CALL
-            assert used <= api.MAX_PER_MONTH < 500

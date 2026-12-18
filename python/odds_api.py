@@ -10,15 +10,21 @@ odds du faktiskt kan spela till.
 LAG: PROJEKTET FÅR ALDRIG KOSTA PENGAR (se CLAUDE.md, grundregel 6).
 - Bara gratisnivån (500 krediter/mån) används, och inget betalkort registreras.
 - Ett anrop kostar 1 kredit per region och marknad. Här: 2 regioner × 1 marknad = 2 per liga.
-- Över/under 2,5 mål hämtas bara på fredagar, efter 1X2, och bara om det då fortfarande finns
-  krediter kvar till månadens alla återstående 1X2-körningar (h2h_reserve). Högst 14 kördagar
-  i en månad: 14 × 20 + 5 fredagar × 20 = 380, under gränsen.
-- Före varje anrop kontrolleras att förbrukningen stannar under MAX_PER_MONTH (400).
+- Skriptet körs varje morgon men hämtar bara odds för ligor där det lönar sig (se due()):
+  ligan har match inom 20 timmar (matchdag), eller oddsen är minst tre dygn gamla och det finns
+  match inom åtta dagar. Spelschemat läses från /events, som är gratis.
+- Krediterna portioneras ut över månaden (allowance()): så här mycket får vara använt en viss dag.
+  Det som sparas en lugn dag finns kvar till helgen. Över/under 2,5 mål hämtas bara på fredagar
+  och har en egen pott (20 per fredag).
+- Före varje anrop kontrolleras dessutom att förbrukningen stannar under MAX_PER_MONTH (400).
   Annars stoppas körningen. Marginalen på 100 krediter skyddar mot felräkning.
-- Endpointen /sports är gratis och används för att läsa kvoten innan något kostar.
+- Endpointerna /sports och /events är gratis. Förbrukningen läses ändå från svaret varje gång,
+  så en ändrad prislista hos tjänsten kan aldrig lura spärren.
 """
+import calendar
 import csv
 import difflib
+import json
 import os
 import re
 import sys
@@ -43,8 +49,13 @@ SWEDISH = {"atg_se", "betinia_se", "betmgm_se", "betsson", "campobet_se", "expek
 EXCHANGES = {"betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "matchbook", "smarkets"}
 SHARP = "pinnacle"           # sparas separat för framtida test (kostar inget extra)
 DAYS_AHEAD = 8
-RUN_DAYS = {1, 4, 5}         # tis, fre, lör (samma som cron i drift.yml)
 TOTALS_DAY = 4               # fredag
+SOON_H = 20                  # match inom så många timmar = matchdag (körningen går 06 UTC)
+FRESH_H = 20                 # hämta aldrig samma liga oftare än så
+STALE_H = 72                 # utan matchdag: förnya oddsen när de är så här gamla
+FLOAT = 40                   # krediter som får användas direkt den 1:a (annars räcker de inte till en helg)
+EARLY_BUFFER = 40            # tidiga hämtningar (prio 2) får inte äta av matchdagarnas krediter
+STATE = "api_state.json"     # när varje ligas odds senast hämtades (läses av step5_drift.py)
 MIN_BOOKS_TOTALS = 5         # färre bolag ger inget pålitligt snitt
 SPORT = {"E0": "soccer_epl", "E1": "soccer_efl_champ", "SP1": "soccer_spain_la_liga",
          "I1": "soccer_italy_serie_a", "D1": "soccer_germany_bundesliga", "F1": "soccer_france_ligue_one",
@@ -161,13 +172,57 @@ def rows(events, match):
     return out, sorted(missing)
 
 
-def h2h_reserve(day):
-    """Krediter som måste sparas till 1X2 för körningarna efter 'day' samma månad."""
-    d, n = day + timedelta(days=1), 0
-    while d.month == day.month:
-        n += d.weekday() in RUN_DAYS
-        d += timedelta(days=1)
-    return n * COST_PER_CALL * len(SPORT)
+def events(key, lg):
+    """Avsparkstider de närmaste dagarna, från gratis-endpointen /events. Ger (tider, använda krediter)."""
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    r = requests.get(f"{API}/sports/{SPORT[lg]}/events", timeout=30, params={
+        "apiKey": key, "commenceTimeFrom": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "commenceTimeTo": (now + timedelta(days=DAYS_AHEAD)).strftime("%Y-%m-%dT%H:%M:%SZ")})
+    r.raise_for_status()
+    times = [datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) for e in r.json()]
+    return times, int(r.headers.get("x-requests-used", 0))
+
+
+def totals_pot(day):
+    """(månadens pott för över/under, potten för fredagarna före 'day')."""
+    per = COST_PER_CALL * len(SPORT)
+    fridays = [d for d in range(1, calendar.monthrange(day.year, day.month)[1] + 1)
+               if day.replace(day=d).weekday() == TOTALS_DAY]
+    return per * len(fridays), per * sum(d < day.day for d in fridays)
+
+
+def allowance(day, totals=False):
+    """Så många krediter får vara använda efter dagens 1X2-hämtning (totals=True: efter över/under).
+    Växer jämnt över månaden och når aldrig över MAX_PER_MONTH."""
+    pot, before = totals_pot(day)
+    dim = calendar.monthrange(day.year, day.month)[1]
+    a = FLOAT + (MAX_PER_MONTH - pot - FLOAT) * day.day / dim + before
+    if totals and day.weekday() == TOTALS_DAY:
+        a += COST_PER_CALL * len(SPORT)
+    return min(a, MAX_PER_MONTH)
+
+
+def due(kick_h, age_h):
+    """Prio 1 = matchdag, 2 = gamla odds, None = hämta inte. kick_h: timmar till ligans nästa avspark
+    (None = ingen match i fönstret). age_h: timmar sedan oddsen hämtades (None = aldrig)."""
+    if kick_h is None or (age_h is not None and age_h < FRESH_H):
+        return None
+    if kick_h <= SOON_H:
+        return 1
+    return 2 if age_h is None or age_h >= STALE_H else None
+
+
+def load_state():
+    f = OUT_DIR / STATE
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def hours_since(stamp, today):
+    try:
+        t = datetime.strptime(stamp, "%Y-%m-%d %H:%M").replace(tzinfo=today.tzinfo)
+    except (TypeError, ValueError):
+        return None
+    return (today - t).total_seconds() / 3600
 
 
 def total_rows(events, match, fetched):
@@ -222,37 +277,63 @@ def main(leagues, today=None):
     if not key:
         return "ODDS_API_KEY saknas. Inga odds hämtades (kostar inget)."
     used, remaining = quota(key)
-    lines = [f"Kvot före: använt {used}, kvar {remaining}. Gräns i projektet: {MAX_PER_MONTH}/mån."]
-    for lg in leagues:
+    lines = [f"Kvot före: använt {used}, kvar {remaining}. Gräns i projektet: {MAX_PER_MONTH}/mån. "
+             f"Får vara använt i dag: {allowance(today.date()):.0f}."]
+    state, stamp = load_state(), today.strftime("%Y-%m-%d %H:%M")
+    plan, has_match = [], set()
+    for lg in leagues:                           # gratis: spelschemat avgör vilka ligor som är värda krediter
+        try:
+            times, seen = events(key, lg)
+        except requests.RequestException as e:
+            lines.append(f"{lg}: spelschemat kunde inte läsas ({type(e).__name__}). Inget hämtat.")
+            continue
+        remaining, used = remaining - max(seen - used, 0), max(used, seen)
+        kick = min(((t - today).total_seconds() / 3600 for t in times), default=None)
+        age = hours_since(state.get(lg), today)
+        prio = due(kick, age)
+        if kick is not None:
+            has_match.add(lg)
+        if prio:
+            plan.append((prio, kick, lg))
+        else:
+            lines.append(f"{lg}: hoppas över (" + ("ingen match inom 8 dagar" if kick is None else
+                         f"nästa match om {kick:.0f} h, oddsen {age:.0f} h gamla") + ").")
+    for prio, kick, lg in sorted(plan):          # matchdag först, närmast avspark först
         # LAG: aldrig överskrida gränsen. Räkna med full kostnad innan anropet görs.
         if used + COST_PER_CALL > MAX_PER_MONTH or remaining - COST_PER_CALL < 100:
             lines.append(f"{lg}: STOPP – månadens gräns nådd ({used} använt). Inget hämtat.")
             continue
+        if used + COST_PER_CALL > allowance(today.date()) - (EARLY_BUFFER if prio == 2 else 0):
+            lines.append(f"{lg}: väntar – dagens krediter är slut ({used} använt, prio {prio}).")
+            continue
         known = known_teams(lg)
-        events, used_after = fetch(key, lg)
+        events_, used_after = fetch(key, lg)
         spent = max(used_after - used, 0)
         used, remaining = used + spent, remaining - spent
-        out, missing = rows(events, team_matcher(known))
+        out, missing = rows(events_, team_matcher(known))
         f = OUT_DIR / f"{lg}_api_fixtures.csv"
         cols = ["date", "time", "home", "away", "odds_h", "odds_d", "odds_a", "best_h", "best_d", "best_a",
                 "book_h", "book_d", "book_a", "pin_h", "pin_d", "pin_a", "n_books", "n_se"]
         write_csv(f, cols, out)
-        lines.append(f"{lg}: {len(out)} matcher" + (f" | okända lag: {missing}" if missing else ""))
+        state[lg] = stamp
+        lines.append(f"{lg}: {len(out)} matcher (prio {prio})" + (f" | okända lag: {missing}" if missing else ""))
     if today.weekday() == TOTALS_DAY:
-        reserve, fetched = h2h_reserve(today.date()), today.strftime("%Y-%m-%d %H:%M")
         for lg in leagues:
-            need = used + COST_PER_CALL + reserve
-            if need > MAX_PER_MONTH or remaining - COST_PER_CALL - reserve < 100:
+            if lg not in has_match:
+                continue
+            if (used + COST_PER_CALL > MAX_PER_MONTH or remaining - COST_PER_CALL < 100
+                    or used + COST_PER_CALL > allowance(today.date(), totals=True)):
                 lines.append(f"{lg} över/under: hoppas över, krediterna sparas till 1X2 ({used} använt).")
                 continue
-            events, used_after = fetch(key, lg, "totals")
+            events_, used_after = fetch(key, lg, "totals")
             spent = max(used_after - used, 0)
             used, remaining = used + spent, remaining - spent
-            out = total_rows(events, team_matcher(known_teams(lg)), fetched)
+            out = total_rows(events_, team_matcher(known_teams(lg)), stamp)
             write_csv(OUT_DIR / f"{lg}_api_totals.csv",
                       ["date", "time", "home", "away", "avg_o", "avg_u", "best_o", "best_u",
                        "book_o", "book_u", "n_books", "fetched"], out)
             lines.append(f"{lg} över/under: {len(out)} matcher")
+    (OUT_DIR / STATE).write_text(json.dumps(state, indent=1), encoding="utf-8")
     lines.append(f"Kvot efter: använt {used}.")
     return "\n".join(lines)
 

@@ -2,27 +2,82 @@
 import tempfile
 from pathlib import Path
 import odds_api
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+
+NOW = datetime(2027, 3, 13, 7, 0, tzinfo=ZoneInfo("Europe/Stockholm"))     # en lördag
 
 
-def fake(monkeypatch, used, remaining):
+def fake(monkeypatch, used, remaining, kick_h=5, state=None, allow=None):
+    """Attrapper: alla ligor har match om kick_h timmar. Returnerar listan över betalda anrop."""
     calls = []
+    out = Path(tempfile.mkdtemp())                                       # skriv aldrig över riktig data
+    if state:
+        (out / odds_api.STATE).write_text(odds_api.json.dumps(state), encoding="utf-8")
     monkeypatch.setenv("ODDS_API_KEY", "test")
     monkeypatch.setattr(odds_api, "quota", lambda key: (used, remaining))
-    monkeypatch.setattr(odds_api, "OUT_DIR", Path(tempfile.mkdtemp()))   # skriv aldrig över riktig data
+    monkeypatch.setattr(odds_api, "OUT_DIR", out)
+    monkeypatch.setattr(odds_api, "known_teams", lambda lg: set())
+    monkeypatch.setattr(odds_api, "events", lambda key, lg: (
+        [] if kick_h is None else [NOW + timedelta(hours=kick_h)], used + odds_api.COST_PER_CALL * len(calls)))
+    if allow is not None:
+        monkeypatch.setattr(odds_api, "allowance", lambda day, totals=False: allow)
 
-    def fetch(key, lg):
-        calls.append(lg)
+    def fetch(key, lg, market="h2h"):
+        calls.append((lg, market))
         return [], used + odds_api.COST_PER_CALL * len(calls)
     monkeypatch.setattr(odds_api, "fetch", fetch)
     return calls
 
 
 def test_lagen_stoppar_vid_gransen(monkeypatch):
-    """Grundregel 6: inget anrop får göra att förbrukningen passerar MAX_PER_MONTH."""
-    calls = fake(monkeypatch, used=odds_api.MAX_PER_MONTH - 3, remaining=500 - odds_api.MAX_PER_MONTH + 3)
-    txt = odds_api.main(list(odds_api.SPORT))
+    """Grundregel 6: inget anrop får göra att förbrukningen passerar MAX_PER_MONTH, även om
+    portioneringen skulle räkna fel."""
+    calls = fake(monkeypatch, used=odds_api.MAX_PER_MONTH - 3, remaining=500 - odds_api.MAX_PER_MONTH + 3,
+                 allow=10 ** 6)
+    txt = odds_api.main(list(odds_api.SPORT), NOW)
     assert len(calls) == 1                     # 397 + 2 = 399 ok, nästa skulle bli 401
     assert "STOPP" in txt
+
+
+def test_portioneringen_haller_alla_manader():
+    """Dagens tillåtna förbrukning växer över månaden och når aldrig över gränsen."""
+    for year in (2027, 2028):
+        for month in range(1, 13):
+            prev = 0
+            for d in range(1, odds_api.calendar.monthrange(year, month)[1] + 1):
+                for totals in (False, True):
+                    a = odds_api.allowance(date(year, month, d), totals)
+                    assert prev <= a <= odds_api.MAX_PER_MONTH < 500
+                    prev = a
+            assert odds_api.allowance(date(year, month, 1)) >= 2 * len(odds_api.SPORT) * odds_api.COST_PER_CALL
+
+
+def test_varsta_manaden_haller_gransen(monkeypatch):
+    """Match i alla ligor varje dag en hel månad: förbrukningen följer portioneringen."""
+    used = 0
+    for d in range(1, 32):
+        day = NOW.replace(day=d)
+        calls = fake(monkeypatch, used=used, remaining=500 - used)
+        odds_api.main(list(odds_api.SPORT), day)
+        used += odds_api.COST_PER_CALL * len(calls)
+        assert used <= odds_api.allowance(day.date(), totals=True) <= odds_api.MAX_PER_MONTH
+    assert used > 300                          # krediterna används, de ligger inte oanvända
+
+
+def test_bara_ligor_som_behover_hamtas(monkeypatch):
+    lgs = list(odds_api.SPORT)
+    assert fake(monkeypatch, 0, 500, kick_h=None) == [] and odds_api.main(lgs, NOW)      # inga matcher
+    assert odds_api.due(5, None) == 1 and odds_api.due(5, 30) == 1 and odds_api.due(5, 3) is None
+    assert odds_api.due(100, 30) is None and odds_api.due(100, 80) == 2 and odds_api.due(None, None) is None
+    fresh = {lg: (NOW - timedelta(hours=2)).strftime("%Y-%m-%d %H:%M") for lg in lgs}
+    calls = fake(monkeypatch, 0, 500, state=fresh)
+    odds_api.main(lgs, NOW)
+    assert calls == []                         # nyss hämtat: en extra körning kostar ingenting
+    calls = fake(monkeypatch, 0, 500, kick_h=100, allow=odds_api.EARLY_BUFFER + 4)
+    odds_api.main(lgs, NOW)
+    assert len(calls) == 2                     # tidiga hämtningar rör inte matchdagarnas buffert
+    assert set(odds_api.load_state()) == {lg for lg, _ in calls}
 
 
 def test_inga_anrop_utan_nyckel(monkeypatch):

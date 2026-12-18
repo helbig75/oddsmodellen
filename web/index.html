@@ -202,7 +202,7 @@ const stakeOf=(m,d)=>{if(m.stake!=null)return m.stake;const k=KEYS.indexOf(m.pic
 
 function upcoming(d){
  const now=Date.now();
- return d.leagues.flatMap(l=>l.matches.map(m=>({...m,league:l.code,leagueName:l.name})))
+ return d.leagues.flatMap(l=>l.matches.map(m=>({...m,league:l.code,leagueName:l.name,oddsAt:l.odds_at||d.updated})))
   .filter(m=>state.demo||kickoff(m).getTime()>now)
   .sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
 }
@@ -227,7 +227,7 @@ function detail(m,d){
   <tr><td>Snittodds</td>${m.avg.map(o=>`<td>${odd(o)}</td>`).join("")}</tr>
   <tr><td>Elo (jämförelse)</td>${m.elo.map(p=>`<td>${pct(p)}</td>`).join("")}</tr>
  </table></div>
- <p class="note" style="margin-top:8px">Marginal i snittet ${pct(m.margin,1)}${m.book_sum!=null?` · summa 1/bästa odds ${pct(m.book_sum,1)}`:""}</p>${flags(m)}${ouDetail(m,d)}`;
+ <p class="note" style="margin-top:8px">Marginal i snittet ${pct(m.margin,1)}${m.book_sum!=null?` · summa 1/bästa odds ${pct(m.book_sum,1)}`:""}${state.demo?"":` · odds hämtade ${esc(updatedTxt(m.oddsAt))}`}</p>${flags(m)}${ouDetail(m,d)}`;
 }
 
 const SIDE={over:["Ö 2,5","Minst 3 mål",0],under:["U 2,5","Högst 2 mål",1]};
@@ -279,6 +279,7 @@ function slip(m,d){
   </div>
   <div class="sf"><span class="stake">Insats ${pct(st,1)} av kassan${state.bank?` = ${kr(st*state.bank)}`:""}</span><span class="note">kvarts-Kelly</span></div>
   ${m.check||m.arb?`<div style="padding:0 14px">${flags(m)}</div>`:""}
+  ${!state.demo&&hoursOld(m.oddsAt)>30?`<div style="padding:0 14px"><p class="note">Oddset hämtades ${esc(updatedTxt(m.oddsAt))}. Kontrollera att det finns kvar.</p></div>`:""}
   <details><summary>Detaljer</summary>${detail(m,d)}</details>
  </article>`;
 }
@@ -286,7 +287,7 @@ function slip(m,d){
 const legend=d=>`<div class="legend"><span class="t tS">Starkt ≥ ${pct(d.strong_threshold)}</span><span class="t tV">Värde ≥ ${pct(d.value_threshold)}</span><span class="t tN">Nära, under ${pct(d.value_threshold)}</span></div>`;
 
 function emptyNoData(){
- return `<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><p>Inga kommande matcher just nu.</p><p class="note">Nya odds hämtas tisdag, fredag och lördag morgon.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;
+ return `<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><p>Inga kommande matcher just nu.</p><p class="note">Nya odds hämtas varje morgon när det finns matcher.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;
 }
 
 function viewSignals(d){
@@ -411,7 +412,7 @@ function viewHelp(d){
   <p>Tryck <b>Dela</b> högst upp för att skicka länken. Den som får den ser samma odds, och kassan stannar på din egen enhet.</p>
   <p class="note">Hela guiden: <a href="https://github.com/helbig75/oddsmodellen#readme" rel="noopener">läs instruktionen</a>.</p></div>
   <h2>Uppdatering</h2>
-  <div class="card"><p>Nya odds hämtas automatiskt tisdag, fredag och lördag morgon, över/under bara på fredagar (för att hålla tjänsten gratis). Tryck <b>Uppdatera</b> för att läsa in den senaste versionen.</p>
+  <div class="card"><p>Appen uppdateras automatiskt två gånger om dagen. Nya odds hämtas på morgonen för de ligor som har match samma dag, och annars ungefär var tredje dag. Över/under hämtas bara på fredagar. Oftare går inte utan att tjänsten börjar kosta pengar. Resultat och facit uppdateras morgon och eftermiddag. Tryck <b>Uppdatera</b> för att läsa in den senaste versionen.</p>
   ${gh?`<p class="note">För ägaren: <a href="https://github.com/${esc(u)}/${esc(r)}/actions/workflows/drift.yml" rel="noopener">hämta ny omgång nu</a> (Run workflow, cirka 3 minuter).</p>`:""}
   <button class="btn alt" data-demo="${state.demo?"0":"1"}">${state.demo?"Avsluta exempel":"Visa exempel"}</button></div>`;
 }
@@ -423,15 +424,17 @@ function header(d){
   [sig.length,sig.length===1?"spel med värde":"spel med värde"],
   [sig.length?sgn(best):"–","högsta värde"],
   [ms.length,"kommande matcher"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join(""):"";
+ const newest=d&&!state.demo?d.leagues.map(l=>l.odds_at).filter(Boolean).sort().pop()||d.updated:null;
  let st="";
  if(!d)st="Ingen data hittades.";
  else if(state.demo)st="Exempelläge";
  else{
   st="Uppdaterad "+updatedTxt(d.updated);
+  if(newest&&newest!==d.updated)st+=" · odds "+updatedTxt(newest);
   if(ms.length)st+=` · ${dayShort(ms[0].date)}–${dayShort(ms[ms.length-1].date)}`;
  }
  document.getElementById("status").textContent=st;
- const age=d&&!state.demo?(Date.now()-new Date(String(d.updated).replace(" ","T")+":00").getTime())/36e5:0;
+ const age=d&&!state.demo?hoursOld(d.updated):0;
  const al=document.getElementById("alert");
  al.classList.toggle("on",age>30);
  document.getElementById("alertTxt").textContent=age>30?`Oddsen är ${Math.round(age)} timmar gamla. De kan ha ändrats, så kontrollera hos ditt bolag.`:"";

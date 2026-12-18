@@ -198,7 +198,7 @@ Det finns tre enkla sätt:
 
 ## 8. När uppdateras oddsen?
 
-Nya odds hämtas automatiskt **tisdag, fredag och lördag kl. 07** svensk tid. Det täcker veckans omgångar, även de som spelas mitt i veckan.
+Appen uppdateras automatiskt **varje dag, morgon och eftermiddag**. Nya odds hämtas på morgonen (cirka kl. 07 svensk tid) för de ligor som har match samma dag, och annars ungefär var tredje dag. Resultat och facit uppdateras vid båda tillfällena. Oftare går inte utan att tjänsten för odds börjar kosta pengar.
 
 - Tryck **Uppdatera** i appen för att läsa in den senaste versionen.
 - Högst upp står när oddsen senast hämtades.

@@ -276,6 +276,8 @@ def export_json(results, log, now, ou=None, ou_log=None):
            "pending": int(log["value"].ge(VALUE).sum() - log["profit"].notna().sum()),
            "backtest": backtest_summary(),
            "long_backtest": backtest_summary("signaltest_lang.json"), "leagues": []}
+    f = HERE / "data" / "api_state.json"          # skrivs av odds_api.py: när ligans odds hämtades
+    odds_at = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     for lg, up in results.items():
         matches = []
         for r in (up.itertuples() if len(up) else []):
@@ -292,6 +294,7 @@ def export_json(results, log, now, ou=None, ou_log=None):
                 "arb": bool(r.arb), "check": bool(r.check), "stake": num(r.stake),
                 "ou": (ou or {}).get(r.match_id)})
         out["leagues"].append({"code": lg, "name": LEAGUES.get(lg, lg), "matches": matches,
+                               "odds_at": odds_at.get(lg),
                                "track": track_record(log, lg)})
     settled = log[log["profit"].notna()].sort_values("date", ascending=False).head(60)
     out["history"] = [{"date": str(pd.Timestamp(r.date).date()), "league": r.league, "home": r.home,
