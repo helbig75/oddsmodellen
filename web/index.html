@@ -150,6 +150,7 @@ footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:380px){.pickrow b{font-size:22px}.mrow>summary{grid-template-columns:minmax(0,1fr) repeat(3,48px)}}
 </style>
+<link rel="stylesheet" href="detalj.css">
 </head>
 <body>
 <div id="banner"><div class="wrap"><span>Exempeldata, inte riktiga matcher.</span><button id="exitDemo">Avsluta exempel</button></div></div>
@@ -162,6 +163,7 @@ footer a{color:inherit}
 <nav aria-label="Flikar"><div class="wrap" id="tabs">
  <button data-tab="signals" class="on">Spel</button>
  <button data-tab="matches">Matcher</button>
+ <button data-tab="props" aria-label="Detaljspel, experiment">Detalj</button>
  <button data-tab="track">Facit</button>
  <button data-tab="help">Om</button>
 </div></nav>
@@ -170,6 +172,8 @@ footer a{color:inherit}
  <div class="sig"><img class="mascot" src="img/apa.png" alt="Oddsmodellens maskot: en apa i blårandig tröja och solglasögon" width="159" height="257" loading="lazy"><span class="rule" aria-hidden="true"></span><span class="by">Produced by</span><span class="name">Helbig <i>· 2026</i></span></div></div></footer>
 <div id="toast" role="status"></div>
 <script src="data.js" onerror="void 0"></script>
+<script src="props.js" onerror="void 0"></script>
+<script src="detalj.js" onerror="void 0"></script>
 <script>
 {
 "use strict";
@@ -495,6 +499,7 @@ function render(){
  document.getElementById("banner").classList.toggle("on",state.demo);
  document.querySelectorAll("#tabs button").forEach(b=>{b.classList.toggle("on",b.dataset.tab===state.tab);b.setAttribute("aria-current",b.dataset.tab===state.tab?"page":"false")});
  header(d);
+ if(state.tab==="props"&&window.Detalj){v.innerHTML=window.Detalj.view();return}
  if(!d){v.innerHTML=`<div class="empty"><p>Hittar ingen data.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;return}
  v.innerHTML=({signals:viewSignals,matches:viewMatches,track:viewTrack,help:viewHelp}[state.tab]||viewSignals)(d);
 }

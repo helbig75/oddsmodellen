@@ -43,6 +43,12 @@ jobs:
         env:
           TZ: Europe/Stockholm
         run: python step5_drift.py ALLA || echo "Någon liga gav fel, se reports/korlogg.txt"
+      - name: Detaljspel (experiment, bara statistik, inga krediter)
+        working-directory: python
+        continue-on-error: true
+        env:
+          TZ: Europe/Stockholm
+        run: python props.py
       - name: Spara data i repot
         run: |
           git config user.name "oddsmodellen-bot"

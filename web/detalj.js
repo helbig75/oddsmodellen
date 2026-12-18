@@ -1,0 +1,198 @@
+// Fliken Detalj (EXPERIMENT): lagets egna hörnor, kort, fouls, skott och mål.
+// Läser window.PROPS (props.js, skrivs av python/props.py). Odds matas in för hand.
+(()=>{
+"use strict";
+const P=window.PROPS||null;
+const VALUE=0.05,STRONG=0.10,CHECK=0.25,TOL=0.07;   // högre trösklar än 1X2: modellen är obeprövad
+const ICON={c:"⚑",y:"▮",r:"▮",f:"✋",s:"◎",t:"◉",g:"⚽"};
+const UNIT={c:"hörnor",y:"gula kort",r:"röda kort",f:"fouls",s:"skott",t:"skott på mål",g:"mål"};
+const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=(x,d)=>x.toFixed(d).replace(".",",").replace("-","−");
+const pct=(x,d=0)=>x==null||!isFinite(x)?"–":num(x*100,d)+" %";
+const sgn=(x,d=1)=>(x>0?"+":"")+num(x*100,d)+" %";
+const odd=x=>x==null||!isFinite(x)?"–":x>=100?"100+":num(x,2);
+const DAYS=["söndag","måndag","tisdag","onsdag","torsdag","fredag","lördag"];
+const dObj=d=>new Date(d+"T12:00:00");
+const dayLong=d=>{const t=dObj(d);return `${DAYS[t.getDay()]} ${t.getDate()}/${t.getMonth()+1}`};
+const dayShort=d=>{const t=dObj(d);return `${DAYS[t.getDay()].slice(0,3)} ${t.getDate()}/${t.getMonth()+1}`};
+const kickoff=m=>new Date(`${m.date}T${/^\d\d:\d\d$/.test(m.time||"")?m.time:"23:59"}:00`);
+const st={k:store.get("om_dk","c"),league:store.get("om_dl","ALL"),q:""};
+
+// Chansen att utfallet blir över linjen. r=null ger Poisson, annars negativ binomial.
+function pOver(lam,r,line){
+ let p=r==null?Math.exp(-lam):Math.pow(r/(r+lam),r),s=p;
+ for(let k=0;k<Math.floor(line);k++){p*=r==null?lam/(k+1):(k+r)/(k+1)*lam/(r+lam);s+=p}
+ return Math.min(1,Math.max(0,1-s));
+}
+const stat=()=>P.stats.find(s=>s.k===st.k)||P.stats[0];
+const sIdx=k=>P.stats.findIndex(s=>s.k===k);
+const mainLine=lam=>Math.floor(lam)+0.5;
+const tier=v=>v>=STRONG?"S":v>=VALUE?"V":v>0?"N":"";
+const TIER={S:"Starkt värde",V:"Värde",N:"Nära","":"Inget värde"};
+
+// ---- Sparade testspel (bara i den här webbläsaren) ----
+const bets=()=>{try{return JSON.parse(store.get("om_dbets","[]"))||[]}catch(e){return[]}};
+const saveBets=b=>store.set("om_dbets",JSON.stringify(b));
+function settle(b){
+ const r=P.results&&P.results[b.id],v=r&&r[b.side==="h"?"H":"A"],act=v?v[sIdx(b.k)]:null;
+ if(act==null)return{state:"wait"};
+ const win=b.dir==="o"?act>b.line:act<b.line;
+ return{state:win?"win":"loss",act,profit:win?b.odds-1:-1};
+}
+
+function xcard(){
+ const L=P.live||{matches:0,target:100},n=L.matches,t=L.target||100,done=n>=t;
+ return `<section class="xcard" aria-label="Experiment">
+  <span class="xpill">Experiment</span>
+  <h2>Detaljspel</h2>
+  <p>Lagets egna hörnor, kort, fouls, skott och mål. Chansen räknas bara på statistik, och det är inte belagt att den slår bolagens odds. Spela smått eller inte alls tills testet är utvärderat.</p>
+  <div class="xmeter"><span>${done?"Dags att utvärdera":"Utvärderas efter "+t+" matcher"}</span><span><b>${Math.min(n,t)}</b> av ${t}</span></div>
+  <div class="xbar" role="progressbar" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${Math.min(n,t)}"><i style="width:${Math.min(100,n/t*100)}%"></i></div>
+  <p class="xfoot">Startade ${esc(L.start||P.start||"")}. Räknaren går upp när matcherna är spelade och statistiken har kommit in.</p>
+ </section>`;
+}
+
+function teamBlock(m,side,S,i){
+ const T=m[side];if(!T)return"";
+ const lam=T.lam[i],avg=T.avg[i],main=mainLine(lam),id=m.id+"|"+side;
+ const lines=[main-1,main,main+1].filter(l=>l>0);
+ while(lines.length<3)lines.push(lines[lines.length-1]+1);
+ const chips=lines.map(l=>{const p=pOver(lam,S.r,l);return `<button data-line="${l}" aria-label="Över ${num(l,1)}: chans ${pct(p)}, rättvist odds ${odd(1/p)}"><span>Över ${num(l,1)}</span><b>${odd(1/p)}</b><i>${pct(p)}</i></button>`}).join("");
+ return `<section class="dt" data-id="${esc(id)}" data-lam="${lam}" data-line="${main}" data-dir="o">
+  <div class="dth"><div><b class="dname">${esc(side==="h"?m.home:m.away)}</b><span class="note">${side==="h"?"Hemma":"Borta"}${avg!=null?` · snitt senaste ${T.n}: ${num(avg,1)}`:""}</span></div>
+   <div class="dexp"><b>${num(lam,lam<1?2:1)}</b><span>väntat</span></div></div>
+  <div class="dch">${chips}</div>
+  <div class="dcalc" hidden>
+   <div class="drow"><span class="dlab">Linje</span><div class="dstep"><button data-step="-1" aria-label="Lägre linje">−</button><output class="dline"></output><button data-step="1" aria-label="Högre linje">+</button></div>
+    <div class="dseg"><button data-dir="o">Över</button><button data-dir="u">Under</button></div></div>
+   <label class="drow"><span class="dlab">Bolagets odds</span><input class="dodds" inputmode="decimal" autocomplete="off" placeholder="t.ex. 2,00" aria-label="Bolagets odds"></label>
+   <div class="dres" aria-live="polite"></div>
+   <button class="btn dsave" data-save="1" disabled>Spara som testspel</button>
+  </div>
+ </section>`;
+}
+
+function list(){
+ const S=stat(),i=sIdx(S.k),now=Date.now();
+ let ms=(P.matches||[]).filter(m=>kickoff(m).getTime()>now);
+ const ls=[{code:"ALL",name:"Alla"}];
+ ms.forEach(m=>{if(!ls.some(l=>l.code===m.league))ls.push({code:m.league,name:m.leagueName})});
+ if(!ls.some(l=>l.code===st.league))st.league="ALL";
+ if(st.league!=="ALL")ms=ms.filter(m=>m.league===st.league);
+ const q=st.q.trim().toLowerCase();
+ if(q)ms=ms.filter(m=>(m.home+" "+m.away).toLowerCase().includes(q));
+ let h=`<div class="dstats" role="group" aria-label="Välj statistik">${P.stats.map(s=>`<button data-dk="${s.k}" class="${s.k===S.k?"on":""}" aria-pressed="${s.k===S.k}"><i aria-hidden="true"${s.k==="y"?' style="color:#e0b400"':s.k==="r"?' style="color:#d7141a"':""}>${ICON[s.k]||"•"}</i>${esc(s.name)}</button>`).join("")}</div>
+  <div class="tools"><input id="dq" type="search" placeholder="Sök lag" value="${esc(st.q)}" aria-label="Sök lag"></div>
+  <div class="chips">${ls.map(l=>`<button data-dl="${esc(l.code)}" class="${st.league===l.code?"on":""}">${esc(l.name)}</button>`).join("")}</div>
+  <p class="note"><b>Så läser du:</b> det stora talet är hur många ${esc(UNIT[S.k])} laget väntas få. Rutorna visar rättvist odds och chans för tre linjer. Ger bolaget högre odds än rutan kan det finnas värde. Tryck på en ruta för att räkna på bolagets odds.</p>
+  ${S.k==="r"?`<div class="card"><p><b>Röda kort går inte att förutse per lag.</b> I testet var ligans snitt lika bra som allt annat, så alla lag i samma liga får nästan samma chans. Se det som en referens, inte som ett spelförslag.</p></div>`:""}`;
+ if(!ms.length)return h+`<div class="empty">${(P.matches||[]).length?"Ingen match matchar sökningen.":"Inga kommande matcher just nu."}</div>`;
+ let day="";
+ for(const m of ms){
+  if(m.date!==day){day=m.date;h+=`<div class="day">${esc(dayLong(day))}</div>`}
+  h+=`<article class="dm"><div class="sh"><span>${esc(m.leagueName)} · ${dayShort(m.date)}${m.time?" "+esc(m.time):""}</span><span>${esc(S.name)}</span></div>
+   <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>${teamBlock(m,"h",S,i)}${teamBlock(m,"a",S,i)}</article>`;
+ }
+ return h;
+}
+
+function myBets(){
+ const bs=bets();
+ let h=`<h2>Mina testspel</h2>`;
+ if(!bs.length)return h+`<p class="note">Inga sparade spel. Räkna på ett odds ovan och tryck på Spara som testspel, så rättas spelet automatiskt när matchen är spelad. Spelen sparas bara i den här webbläsaren.</p>`;
+ let n=0,w=0,exp=0,profit=0;
+ const rows=bs.map((b,ix)=>{
+  const r=settle(b);
+  if(r.state!=="wait"){n++;exp+=b.p;profit+=r.profit;if(r.state==="win")w++}
+  const tag=r.state==="win"?`<span class="t tWin">Vann · ${r.act}</span>`:r.state==="loss"?`<span class="t tLoss">Förlust · ${r.act}</span>`:`<span class="t tWait">Väntar</span>`;
+  return `<div class="dbet"><div><b>${esc(b.team)}: ${b.dir==="o"?"över":"under"} ${num(b.line,1)} ${esc(UNIT[b.k]||"")}</b><span class="note">${esc(b.home)} – ${esc(b.away)} · ${dayShort(b.date)} · odds ${odd(b.odds)} · chans ${pct(b.p)}</span></div>${tag}<button data-del="${ix}" aria-label="Ta bort spelet">✕</button></div>`;
+ }).reverse().join("");
+ h+=`<div class="kpis"><div><b>${n} / ${bs.length}</b><span>rättade spel</span></div><div><b>${n?w:"–"}</b><span>träffar${n?`, väntat ${num(exp,1)}`:""}</span></div><div><b class="${profit>0?"pos":profit<0?"neg":""}">${n?(profit>0?"+":"")+num(profit,2):"–"}</b><span>enheter, 1 per spel</span></div></div>${rows}
+  <p class="note" style="margin-top:8px">Resultatet räknas med en enhet per spel. Få spel säger lite: även ett bra spel förlorar ofta.</p>`;
+ return h;
+}
+
+function track(){
+ const L=P.live||{stats:[]},name=k=>(P.stats.find(s=>s.k===k)||{}).name||k;
+ const lv=(L.stats||[]).filter(s=>s.n>0);
+ let h=`<h2>Träffbild</h2>`;
+ if(lv.length){
+  h+=`<p class="note">Skarpt läge sedan ${esc(L.start||"")}: ${L.matches} matcher. Huvudlinjen per lag är linjen närmast det väntade antalet.</p>
+  <div class="scroll"><table><thead><tr><th></th><th>Lagmatcher</th><th>Modellen sa</th><th>Blev</th><th>Väntat</th><th>Utfall</th></tr></thead><tbody>${lv.map(s=>`<tr><td>${esc(name(s.k))}</td><td>${s.n}</td><td>${pct(s.said)}</td><td class="${Math.abs(s.said-s.was)>TOL?"neg":""}">${pct(s.was)}</td><td>${num(s.exp,2)}</td><td>${num(s.act,2)}</td></tr>`).join("")}</tbody></table></div>`;
+ }else h+=`<p class="note">Skarpt läge: inga spelade matcher ännu. Tabellen fylls på när statistiken kommer in, oftast dagen efter matchen.</p>`;
+ if((P.test||[]).length){
+  h+=`<details><summary>Historiskt test ${P.split?"från "+esc(P.split):""}</summary>
+  <p class="note">Modellen trimmades på äldre matcher och testades på nyare, i alla tio ligor. Avvikelse = största skillnaden mellan vad modellen sa och vad som hände, i grupper om tio procentenheter.</p>
+  <div class="scroll"><table><thead><tr><th></th><th>Lagmatcher</th><th>Största avvikelse</th><th>Bättre än lagets snitt</th><th>Skiljer lag åt</th></tr></thead><tbody>${P.test.map(s=>`<tr><td>${esc(s.name)}</td><td>${s.n.toLocaleString("sv-SE")}</td><td>${pct(s.gap,1)}</td><td>${s.model<s.avg10?"Ja":"Nej"}</td><td>${s.model<s.league-0.0005?"Ja":"Nej"}</td></tr>`).join("")}</tbody></table></div>
+  <p class="note">Testet saknar odds. Det visar att chanserna stämmer med verkligheten, inte att modellen är bättre än bolagen.</p></details>`;
+ }
+ h+=`<div class="card"><p><b>Så utvärderas experimentet efter ${L.target||P.target||100} matcher</b></p><ul>
+  <li>Träffbilden ska hålla: för varje statistikslag får Modellen sa och Blev skilja högst ${num(TOL*100,0)} procentenheter.</li>
+  <li>Dina sparade testspel ska gå plus. Med färre än 100 spel är det en fingervisning, inte ett bevis.</li>
+  <li>Klarar det inte båda läggs detaljspelen ner eller görs om.</li></ul></div>`;
+ return h;
+}
+
+function about(){
+ return `<details><summary>Så räknas det och vad du ska se upp med</summary>
+  <p><b>Väntat antal</b> = ligans snitt hemma eller borta × lagets egen styrka × hur mycket motståndaren brukar släppa till. Styrkorna uppdateras efter varje match och bygger bara på matcher som redan är spelade.</p>
+  <p><b>Värde</b> = bolagets odds × chansen − 1. Här krävs ${pct(VALUE)} för Värde och ${pct(STRONG)} för Starkt värde, mer än för 1X2, eftersom bolagens marginal är större och modellen är obeprövad. Över ${pct(CHECK)} är det troligare att linjen eller reglerna inte stämmer än att du har hittat ett fynd.</p>
+  <ul><li>Kontrollera att spelet gäller <b>lagets egna</b> antal, inte matchens totala.</li>
+  <li>Bolagen räknar olika. Kort: ett andra gult kort kan räknas som rött. Statistiken här kommer från football-data.co.uk och kan skilja något från bolagets källa.</li>
+  <li>Skador, avstängningar, domare och vad matchen betyder finns inte med.</li>
+  <li>Offside finns inte i vår datakälla och saknas därför.</li>
+  <li>Oddsen hämtas inte automatiskt, så appen kan inte flagga spel själv. Det finns heller ingen CLV-uppföljning.</li></ul></details>`;
+}
+
+function view(){
+ if(!P||!P.stats||!P.stats.length)return `<div class="dx"><div class="empty"><h2>Detaljspel</h2><p>Ingen data ännu. Den kommer med nästa automatiska uppdatering.</p></div></div>`;
+ return `<div class="dx">${xcard()}${list()}${myBets()}${track()}${about()}</div>`;
+}
+function draw(){const v=document.getElementById("view");if(v&&v.querySelector(".dx"))v.innerHTML=view()}
+
+// ---- Räknaren ----
+function refresh(sec){
+ const S=stat(),lam=+sec.dataset.lam,line=+sec.dataset.line,dir=sec.dataset.dir;
+ const po=pOver(lam,S.r,line),p=dir==="o"?po:1-po;
+ sec.querySelector(".dline").textContent=num(line,1);
+ sec.querySelectorAll(".dseg button").forEach(b=>b.classList.toggle("on",b.dataset.dir===dir));
+ sec.querySelectorAll(".dch button").forEach(b=>b.classList.toggle("on",dir==="o"&&+b.dataset.line===line));
+ const o=Number(String(sec.querySelector(".dodds").value).replace(/\s/g,"").replace(",",".")),ok=isFinite(o)&&o>1;
+ const v=ok?o*p-1:null,t=ok?tier(v):"",res=sec.querySelector(".dres");
+ res.className="dres"+(t?" "+t:"");
+ res.innerHTML=`<div class="g"><div><span>Chans</span><b>${pct(p)}</b></div><div><span>Rättvist odds</span><b>${odd(1/p)}</b></div><div><span>Värde</span><b>${ok?sgn(v):"–"}</b></div></div>
+  <div class="v">${ok?`<b>${TIER[t]}</b>${v>=CHECK?`<span class="t tW">Kontrollera linje och regler</span>`:""}`:`Skriv in bolagets odds på ${dir==="o"?"över":"under"} ${num(line,1)} för att se värdet.`}</div>`;
+ const btn=sec.querySelector(".dsave");btn.disabled=!ok;btn.textContent="Spara som testspel";
+ sec._calc=ok?{line,dir,odds:o,p}:null;
+}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||!b.closest(".dx"))return;
+ if(b.dataset.dk){st.k=b.dataset.dk;store.set("om_dk",st.k);draw();return}
+ if(b.dataset.dl){st.league=b.dataset.dl;store.set("om_dl",st.league);draw();return}
+ if(b.dataset.del){const bs=bets();bs.splice(+b.dataset.del,1);saveBets(bs);draw();return}
+ const sec=b.closest(".dt");if(!sec)return;
+ const calc=sec.querySelector(".dcalc");
+ if(b.dataset.line){
+  const same=!calc.hidden&&sec.dataset.dir==="o"&&+sec.dataset.line===+b.dataset.line;
+  calc.hidden=same;sec.dataset.line=b.dataset.line;sec.dataset.dir="o";
+  refresh(sec);if(!same)sec.querySelector(".dodds").focus({preventScroll:true});
+ }else if(b.dataset.step){sec.dataset.line=Math.max(0.5,+sec.dataset.line+ +b.dataset.step);refresh(sec)}
+ else if(b.dataset.dir){sec.dataset.dir=b.dataset.dir;refresh(sec)}
+ else if(b.dataset.save&&sec._calc){
+  const [id,side]=sec.dataset.id.split("|"),m=(P.matches||[]).find(x=>x.id===id);if(!m)return;
+  const bs=bets();
+  bs.push({id,side,k:st.k,team:side==="h"?m.home:m.away,home:m.home,away:m.away,date:m.date,saved:new Date().toISOString().slice(0,16),...sec._calc});
+  saveBets(bs);
+  draw();
+  const t=document.getElementById("toast");if(t){t.textContent="Spelet är sparat under Mina testspel";t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+ }
+});
+document.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.id==="dq"){st.q=t.value;const pos=t.selectionStart;draw();const s=document.getElementById("dq");if(s){s.focus();try{s.setSelectionRange(pos,pos)}catch(x){}}}
+ else if(t.classList&&t.classList.contains("dodds")){const sec=t.closest(".dt");if(sec)refresh(sec)}
+});
+window.Detalj={view};
+})();
