@@ -43,7 +43,14 @@ jobs:
         env:
           TZ: Europe/Stockholm
         run: python step5_drift.py ALLA || echo "Någon liga gav fel, se reports/korlogg.txt"
-      - name: Detaljspel (experiment, bara statistik, inga krediter)
+      - name: Hörnodds från Pinnacle (nivån i NIVA.txt styr, 1 kredit per match)
+        working-directory: python
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          TZ: Europe/Stockholm
+        run: python props_odds.py
+      - name: Detaljspel (experiment, statistik plus hörnoddsen ovan)
         working-directory: python
         continue-on-error: true
         env:

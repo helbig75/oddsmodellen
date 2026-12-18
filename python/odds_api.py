@@ -36,13 +36,15 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import requests
 
+import niva
+
 HERE = Path(__file__).parent
 REPORTS = HERE.parent / "reports"
 OUT_DIR = HERE / "data"       # testerna pekar om den, så att riktig data aldrig skrivs över
 API = "https://api.the-odds-api.com/v4"
 REGIONS = "se,eu"            # 2 krediter per liga
 COST_PER_CALL = 2
-MAX_PER_MONTH = 400          # hård gräns, långt under gratisnivåns 500
+MAX_PER_MONTH = niva.level()["cap"]   # nivå 1 (gratis): 400, hård gräns långt under gratisnivåns 500
 SWEDISH = {"atg_se", "betinia_se", "betmgm_se", "betsson", "campobet_se", "expekt_se", "hajper_se",
            "leovegas_se", "mrgreen_se", "nordicbet", "sport888_se", "svenskaspel_se", "unibet_se"}
 # Börser räknas inte in i snittet: football-datas Avg, som signalen testades på, är bara spelbolag.

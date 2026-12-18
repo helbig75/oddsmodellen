@@ -1,0 +1,11 @@
+league,match_id,date,time,home,away,side,line,over,under,fetched
+E0,E0_20261219_Bournemouth_Coventry,2026-12-19,16:00,Bournemouth,Coventry,A,3.5,2.1,1.68,2026-12-18 10:31
+E0,E0_20261219_Bournemouth_Coventry,2026-12-19,16:00,Bournemouth,Coventry,H,6.5,1.92,1.85,2026-12-18 10:31
+E0,E0_20261219_Brentford_Newcastle,2026-12-19,13:30,Brentford,Newcastle,A,4.5,2.01,1.75,2026-12-18 10:31
+E0,E0_20261219_Brentford_Newcastle,2026-12-19,13:30,Brentford,Newcastle,H,5.5,1.89,1.87,2026-12-18 10:31
+E0,E0_20261219_Leeds_Fulham,2026-12-19,16:00,Leeds,Fulham,A,3.5,1.69,2.11,2026-12-18 10:31
+E0,E0_20261219_Leeds_Fulham,2026-12-19,16:00,Leeds,Fulham,H,5.5,1.89,1.88,2026-12-18 10:31
+E0,E0_20261219_Liverpool_Tottenham,2026-12-19,18:30,Liverpool,Tottenham,A,4.5,2.02,1.75,2026-12-18 10:31
+E0,E0_20261219_Liverpool_Tottenham,2026-12-19,18:30,Liverpool,Tottenham,H,6.5,2.11,1.68,2026-12-18 10:31
+E0,E0_20261219_Man City_Hull,2026-12-19,16:00,Man City,Hull,A,2.5,1.76,2.01,2026-12-18 10:31
+E0,E0_20261219_Man City_Hull,2026-12-19,16:00,Man City,Hull,H,7.5,1.7,2.08,2026-12-18 10:31

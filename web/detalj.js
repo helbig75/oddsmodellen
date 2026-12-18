@@ -4,6 +4,7 @@
 "use strict";
 const P=window.PROPS||null;
 const VALUE=0.05,STRONG=0.10,CHECK=0.25,TOL=0.07;   // högre trösklar än 1X2: modellen är obeprövad
+const MVALUE=0.02,MSTRONG=0.04;                     // när Pinnacles pris finns: marknaden är rättvist pris
 const ICON={c:"⚑",y:"▮",r:"▮",f:"✋",s:"◎",t:"◉",g:"⚽"};
 const UNIT={c:"hörnor",y:"gula kort",r:"röda kort",f:"fouls",s:"skott",t:"skott på mål",g:"mål"};
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -17,7 +18,8 @@ const dObj=d=>new Date(d+"T12:00:00");
 const dayLong=d=>{const t=dObj(d);return `${DAYS[t.getDay()]} ${t.getDate()}/${t.getMonth()+1}`};
 const dayShort=d=>{const t=dObj(d);return `${DAYS[t.getDay()].slice(0,3)} ${t.getDate()}/${t.getMonth()+1}`};
 const kickoff=m=>new Date(`${m.date}T${/^\d\d:\d\d$/.test(m.time||"")?m.time:"23:59"}:00`);
-const st={k:store.get("om_dk","c"),league:store.get("om_dl","ALL"),q:""};
+const st={k:store.get("om_dk","c"),league:store.get("om_dl","ALL"),q:"",lv:P&&P.level?P.level.code:"1"};
+const LV={"1":"Pinnacles hörnodds för Premier League, en hämtning per match. Hämtningen stannar vid 400 krediter i månaden.",X:"Hörnodds från Pinnacle i alla tio ligor, förnyade varje dag, och 1X2-odds utan ransonering. Kräver 20 000 krediter hos oddstjänsten.","2":"Som Medel, men oddsen hämtas en vecka i förväg och två gånger per dag. Kräver 100 000 krediter hos oddstjänsten."};
 
 // Chansen att utfallet blir över linjen. r=null ger Poisson, annars negativ binomial.
 function pOver(lam,r,line){
@@ -28,7 +30,10 @@ function pOver(lam,r,line){
 const stat=()=>P.stats.find(s=>s.k===st.k)||P.stats[0];
 const sIdx=k=>P.stats.findIndex(s=>s.k===k);
 const mainLine=lam=>Math.floor(lam)+0.5;
-const tier=v=>v>=STRONG?"S":v>=VALUE?"V":v>0?"N":"";
+const tier=(v,mk)=>v>=(mk?MSTRONG:STRONG)?"S":v>=(mk?MVALUE:VALUE)?"V":v>0?"N":"";
+// Väntat antal som ger exakt marknadens chans på marknadens linje (för att räkna övriga linjer).
+function lamFit(r,line,p){let lo=0.01,hi=60;for(let i=0;i<50;i++){const mid=(lo+hi)/2;pOver(mid,r,line)<p?lo=mid:hi=mid}return(lo+hi)/2}
+const mkMain=mk=>mk&&mk.length?mk.reduce((a,b)=>Math.abs(b[3]-.5)<Math.abs(a[3]-.5)?b:a):null;
 const TIER={S:"Starkt värde",V:"Värde",N:"Nära","":"Inget värde"};
 
 // ---- Sparade testspel (bara i den här webbläsaren) ----
@@ -53,15 +58,28 @@ function xcard(){
  </section>`;
 }
 
+function levels(){
+ const L=P.level;if(!L||!L.all)return"";
+ const sel=L.all.some(a=>a.code===st.lv)?st.lv:L.code,a=L.all.find(x=>x.code===sel),act=sel===L.code;
+ return `<section class="dlev" aria-label="Nivå"><div class="dlevh"><b>Nivå</b><span class="note">hur mycket odds som hämtas automatiskt</span></div>
+  <div class="dseg3" role="group">${L.all.map(x=>`<button data-lv="${x.code}" class="${x.code===sel?"on":""}" aria-pressed="${x.code===sel}"><b>${x.code}</b><span>${esc(x.name)}</span>${x.code===L.code?`<i>Aktiv</i>`:""}</button>`).join("")}</div>
+  <p><b>${esc(a.name)} · ${esc(a.price)}.</b> ${LV[sel]||""}</p>
+  ${act?`<p class="note">Just nu hämtas hörnodds för: ${esc((L.leagues||[]).join(", "))}.</p>`:`<p class="note">Så byter du: ändra sista raden i filen NIVA.txt till ${esc(sel)} i din egen kopia av projektet och uppgradera hos the-odds-api.com. Betalningen sker hos dem, inte här, och appen kan inte byta nivå åt dig.</p>`}</section>`;
+}
+
 function teamBlock(m,side,S,i){
  const T=m[side];if(!T)return"";
- const lam=T.lam[i],avg=T.avg[i],main=mainLine(lam),id=m.id+"|"+side;
+ const mk=S.k==="c"&&T.mk&&T.mk.length?T.mk:null,mm=mkMain(mk);
+ const lam=T.lam[i],avg=T.avg[i],main=mm?mm[0]:mainLine(lam),id=m.id+"|"+side;
+ const lamU=mm?lamFit(S.r,mm[0],mm[3]):lam;
  const lines=[main-1,main,main+1].filter(l=>l>0);
  while(lines.length<3)lines.push(lines[lines.length-1]+1);
- const chips=lines.map(l=>{const p=pOver(lam,S.r,l);return `<button data-line="${l}" aria-label="Över ${num(l,1)}: chans ${pct(p)}, rättvist odds ${odd(1/p)}"><span>Över ${num(l,1)}</span><b>${odd(1/p)}</b><i>${pct(p)}</i></button>`}).join("");
- return `<section class="dt" data-id="${esc(id)}" data-lam="${lam}" data-line="${main}" data-dir="o">
+ const chips=lines.map(l=>{const q=mk&&mk.find(x=>x[0]===l),p=q?q[3]:pOver(lamU,S.r,l);return `<button data-line="${l}" class="${q?"mk":""}" aria-label="Över ${num(l,1)}: chans ${pct(p)}, rättvist odds ${odd(1/p)}${q?", enligt Pinnacle":""}"><span>Över ${num(l,1)}</span><b>${odd(1/p)}</b><i>${pct(p)}</i></button>`}).join("");
+ const pmod=mm?pOver(lam,S.r,mm[0]):0;
+ return `<section class="dt" data-id="${esc(id)}" data-lam="${lam}" data-line="${main}" data-dir="o"${mk?` data-mk="${esc(JSON.stringify(mk))}" data-lamu="${lamU}"`:""}>
   <div class="dth"><div><b class="dname">${esc(side==="h"?m.home:m.away)}</b><span class="note">${side==="h"?"Hemma":"Borta"}${avg!=null?` · snitt senaste ${T.n}: ${num(avg,1)}`:""}</span></div>
    <div class="dexp"><b>${num(lam,lam<1?2:1)}</b><span>väntat</span></div></div>
+  ${mm?`<p class="dmk"><span class="xsrc">Pinnacle</span> över ${num(mm[0],1)}: <b>${odd(mm[1])}</b> · under: <b>${odd(mm[2])}</b><span class="${Math.abs(pmod-mm[3])>=0.08?"dgap":""}">Marknaden ${pct(mm[3])}, modellen ${pct(pmod)}</span></p>`:""}
   <div class="dch">${chips}</div>
   <div class="dcalc" hidden>
    <div class="drow"><span class="dlab">Linje</span><div class="dstep"><button data-step="-1" aria-label="Lägre linje">−</button><output class="dline"></output><button data-step="1" aria-label="Högre linje">+</button></div>
@@ -85,7 +103,7 @@ function list(){
  let h=`<div class="dstats" role="group" aria-label="Välj statistik">${P.stats.map(s=>`<button data-dk="${s.k}" class="${s.k===S.k?"on":""}" aria-pressed="${s.k===S.k}"><i aria-hidden="true"${s.k==="y"?' style="color:#e0b400"':s.k==="r"?' style="color:#d7141a"':""}>${ICON[s.k]||"•"}</i>${esc(s.name)}</button>`).join("")}</div>
   <div class="tools"><input id="dq" type="search" placeholder="Sök lag" value="${esc(st.q)}" aria-label="Sök lag"></div>
   <div class="chips">${ls.map(l=>`<button data-dl="${esc(l.code)}" class="${st.league===l.code?"on":""}">${esc(l.name)}</button>`).join("")}</div>
-  <p class="note"><b>Så läser du:</b> det stora talet är hur många ${esc(UNIT[S.k])} laget väntas få. Rutorna visar rättvist odds och chans för tre linjer. Ger bolaget högre odds än rutan kan det finnas värde. Tryck på en ruta för att räkna på bolagets odds.</p>
+  <p class="note"><b>Så läser du:</b> det stora talet är hur många ${esc(UNIT[S.k])} laget väntas få enligt modellen. Rutorna visar rättvist odds och chans för tre linjer. Ger bolaget högre odds än rutan kan det finnas värde. Tryck på en ruta för att räkna på bolagets odds.${S.k==="c"?" Finns Pinnacles pris utgår rutorna från det i stället för modellen, och Pinnacles egen linje har gul kant.":""}</p>
   ${S.k==="r"?`<div class="card"><p><b>Röda kort går inte att förutse per lag.</b> I testet var ligans snitt lika bra som allt annat, så alla lag i samma liga får nästan samma chans. Se det som en referens, inte som ett spelförslag.</p></div>`:""}`;
  if(!ms.length)return h+`<div class="empty">${(P.matches||[]).length?"Ingen match matchar sökningen.":"Inga kommande matcher just nu."}</div>`;
  let day="";
@@ -106,7 +124,7 @@ function myBets(){
   const r=settle(b);
   if(r.state!=="wait"){n++;exp+=b.p;profit+=r.profit;if(r.state==="win")w++}
   const tag=r.state==="win"?`<span class="t tWin">Vann · ${r.act}</span>`:r.state==="loss"?`<span class="t tLoss">Förlust · ${r.act}</span>`:`<span class="t tWait">Väntar</span>`;
-  return `<div class="dbet"><div><b>${esc(b.team)}: ${b.dir==="o"?"över":"under"} ${num(b.line,1)} ${esc(UNIT[b.k]||"")}</b><span class="note">${esc(b.home)} – ${esc(b.away)} · ${dayShort(b.date)} · odds ${odd(b.odds)} · chans ${pct(b.p)}</span></div>${tag}<button data-del="${ix}" aria-label="Ta bort spelet">✕</button></div>`;
+  return `<div class="dbet"><div><b>${esc(b.team)}: ${b.dir==="o"?"över":"under"} ${num(b.line,1)} ${esc(UNIT[b.k]||"")}</b><span class="note">${esc(b.home)} – ${esc(b.away)} · ${dayShort(b.date)} · odds ${odd(b.odds)} · chans ${pct(b.p)} (${b.src==="pin"?"Pinnacle":"modellen"})</span></div>${tag}<button data-del="${ix}" aria-label="Ta bort spelet">✕</button></div>`;
  }).reverse().join("");
  h+=`<div class="kpis"><div><b>${n} / ${bs.length}</b><span>rättade spel</span></div><div><b>${n?w:"–"}</b><span>träffar${n?`, väntat ${num(exp,1)}`:""}</span></div><div><b class="${profit>0?"pos":profit<0?"neg":""}">${n?(profit>0?"+":"")+num(profit,2):"–"}</b><span>enheter, 1 per spel</span></div></div>${rows}
   <p class="note" style="margin-top:8px">Resultatet räknas med en enhet per spel. Få spel säger lite: även ett bra spel förlorar ofta.</p>`;
@@ -121,6 +139,7 @@ function track(){
   h+=`<p class="note">Skarpt läge sedan ${esc(L.start||"")}: ${L.matches} matcher. Huvudlinjen per lag är linjen närmast det väntade antalet.</p>
   <div class="scroll"><table><thead><tr><th></th><th>Lagmatcher</th><th>Modellen sa</th><th>Blev</th><th>Väntat</th><th>Utfall</th></tr></thead><tbody>${lv.map(s=>`<tr><td>${esc(name(s.k))}</td><td>${s.n}</td><td>${pct(s.said)}</td><td class="${Math.abs(s.said-s.was)>TOL?"neg":""}">${pct(s.was)}</td><td>${num(s.exp,2)}</td><td>${num(s.act,2)}</td></tr>`).join("")}</tbody></table></div>`;
  }else h+=`<p class="note">Skarpt läge: inga spelade matcher ännu. Tabellen fylls på när statistiken kommer in, oftast dagen efter matchen.</p>`;
+ if(L.market&&L.market.n)h+=`<div class="card"><p><b>Hörnor: modellen mot Pinnacle</b> (${L.market.n} lagmatcher)</p><p>Fel för modellen ${num(L.market.model,3)}, för Pinnacle ${num(L.market.pinnacle,3)}. Lägre är bättre, och 0,250 motsvarar att singla slant.</p></div>`;
  if((P.test||[]).length){
   h+=`<details><summary>Historiskt test ${P.split?"från "+esc(P.split):""}</summary>
   <p class="note">Modellen trimmades på äldre matcher och testades på nyare, i alla tio ligor. Avvikelse = största skillnaden mellan vad modellen sa och vad som hände, i grupper om tio procentenheter.</p>
@@ -130,14 +149,16 @@ function track(){
  h+=`<div class="card"><p><b>Så utvärderas experimentet efter ${L.target||P.target||100} matcher</b></p><ul>
   <li>Träffbilden ska hålla: för varje statistikslag får Modellen sa och Blev skilja högst ${num(TOL*100,0)} procentenheter.</li>
   <li>Dina sparade testspel ska gå plus. Med färre än 100 spel är det en fingervisning, inte ett bevis.</li>
-  <li>Klarar det inte båda läggs detaljspelen ner eller görs om.</li></ul></div>`;
+  <li>Modellen ska ligga minst lika nära utfallet som Pinnacle på hörnor. Gör den inte det används bara Pinnacle som rättvist pris.</li>
+  <li>Klarar det inte kraven läggs detaljspelen ner eller görs om.</li></ul></div>`;
  return h;
 }
 
 function about(){
  return `<details><summary>Så räknas det och vad du ska se upp med</summary>
   <p><b>Väntat antal</b> = ligans snitt hemma eller borta × lagets egen styrka × hur mycket motståndaren brukar släppa till. Styrkorna uppdateras efter varje match och bygger bara på matcher som redan är spelade.</p>
-  <p><b>Värde</b> = bolagets odds × chansen − 1. Här krävs ${pct(VALUE)} för Värde och ${pct(STRONG)} för Starkt värde, mer än för 1X2, eftersom bolagens marginal är större och modellen är obeprövad. Över ${pct(CHECK)} är det troligare att linjen eller reglerna inte stämmer än att du har hittat ett fynd.</p>
+  <p><b>Pinnacle</b> är marknadens vassaste bolag. Där deras hörnodds finns räknas chansen från dem, med marginalen borttagen, och då räcker ${pct(MVALUE)} för Värde och ${pct(MSTRONG)} för Starkt värde. Skiljer sig modellen mycket från Pinnacle är det oftast modellen som har fel.</p>
+  <p><b>Värde</b> = bolagets odds × chansen − 1. Utan Pinnacle krävs ${pct(VALUE)} för Värde och ${pct(STRONG)} för Starkt värde, mer än för 1X2, eftersom bolagens marginal är större och modellen är obeprövad. Över ${pct(CHECK)} är det troligare att linjen eller reglerna inte stämmer än att du har hittat ett fynd.</p>
   <ul><li>Kontrollera att spelet gäller <b>lagets egna</b> antal, inte matchens totala.</li>
   <li>Bolagen räknar olika. Kort: ett andra gult kort kan räknas som rött. Statistiken här kommer från football-data.co.uk och kan skilja något från bolagets källa.</li>
   <li>Skador, avstängningar, domare och vad matchen betyder finns inte med.</li>
@@ -147,29 +168,32 @@ function about(){
 
 function view(){
  if(!P||!P.stats||!P.stats.length)return `<div class="dx"><div class="empty"><h2>Detaljspel</h2><p>Ingen data ännu. Den kommer med nästa automatiska uppdatering.</p></div></div>`;
- return `<div class="dx">${xcard()}${list()}${myBets()}${track()}${about()}</div>`;
+ return `<div class="dx">${xcard()}${levels()}${list()}${myBets()}${track()}${about()}</div>`;
 }
 function draw(){const v=document.getElementById("view");if(v&&v.querySelector(".dx"))v.innerHTML=view()}
 
 // ---- Räknaren ----
 function refresh(sec){
  const S=stat(),lam=+sec.dataset.lam,line=+sec.dataset.line,dir=sec.dataset.dir;
- const po=pOver(lam,S.r,line),p=dir==="o"?po:1-po;
+ const mk=sec.dataset.mk?JSON.parse(sec.dataset.mk):null,q=mk&&mk.find(x=>x[0]===line);
+ const pmod=pOver(lam,S.r,line),po=q?q[3]:mk?pOver(+sec.dataset.lamu,S.r,line):pmod,p=dir==="o"?po:1-po,pm=dir==="o"?pmod:1-pmod;
  sec.querySelector(".dline").textContent=num(line,1);
  sec.querySelectorAll(".dseg button").forEach(b=>b.classList.toggle("on",b.dataset.dir===dir));
  sec.querySelectorAll(".dch button").forEach(b=>b.classList.toggle("on",dir==="o"&&+b.dataset.line===line));
  const o=Number(String(sec.querySelector(".dodds").value).replace(/\s/g,"").replace(",",".")),ok=isFinite(o)&&o>1;
- const v=ok?o*p-1:null,t=ok?tier(v):"",res=sec.querySelector(".dres");
+ const v=ok?o*p-1:null,t=ok?tier(v,!!q):"",res=sec.querySelector(".dres");
  res.className="dres"+(t?" "+t:"");
  res.innerHTML=`<div class="g"><div><span>Chans</span><b>${pct(p)}</b></div><div><span>Rättvist odds</span><b>${odd(1/p)}</b></div><div><span>Värde</span><b>${ok?sgn(v):"–"}</b></div></div>
-  <div class="v">${ok?`<b>${TIER[t]}</b>${v>=CHECK?`<span class="t tW">Kontrollera linje och regler</span>`:""}`:`Skriv in bolagets odds på ${dir==="o"?"över":"under"} ${num(line,1)} för att se värdet.`}</div>`;
+  <div class="v">${ok?`<b>${TIER[t]}</b>${v>=CHECK?`<span class="t tW">Kontrollera linje och regler</span>`:""}`:`Skriv in bolagets odds på ${dir==="o"?"över":"under"} ${num(line,1)} för att se värdet.`}</div>
+  <div class="dsrc">${q?`Chansen kommer från Pinnacle. Modellen säger ${pct(pm)}.`:mk?`Chansen är räknad från Pinnacles linje ${num(mkMain(mk)[0],1)}, inte från ett eget pris. Modellen säger ${pct(pm)}.`:`Chansen kommer från modellen, som är obeprövad.`}</div>`;
  const btn=sec.querySelector(".dsave");btn.disabled=!ok;btn.textContent="Spara som testspel";
- sec._calc=ok?{line,dir,odds:o,p}:null;
+ sec._calc=ok?{line,dir,odds:o,p,src:mk?"pin":"mod"}:null;
 }
 
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||!b.closest(".dx"))return;
  if(b.dataset.dk){st.k=b.dataset.dk;store.set("om_dk",st.k);draw();return}
+ if(b.dataset.lv){st.lv=b.dataset.lv;draw();return}
  if(b.dataset.dl){st.league=b.dataset.dl;store.set("om_dl",st.league);draw();return}
  if(b.dataset.del){const bs=bets();bs.splice(+b.dataset.del,1);saveBets(bs);draw();return}
  const sec=b.closest(".dt");if(!sec)return;

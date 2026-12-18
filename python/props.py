@@ -23,12 +23,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import niva
+
 HERE = Path(__file__).parent
 RAW = HERE / "data" / "raw"
 WEB = HERE.parent / "web"
 REPORTS = HERE.parent / "reports"
 PARAMS = HERE / "props_params.json"
 LOG = HERE / "data" / "props_log.csv"
+ODDS = HERE / "data" / "props_odds.csv"       # Pinnacles hörnodds per lag (props_odds.py)
 
 LEAGUES = {"E0": "Premier League", "E1": "Championship", "SP1": "La Liga", "I1": "Serie A",
            "D1": "Bundesliga", "F1": "Ligue 1", "P1": "Primeira Liga", "N1": "Eredivisie",
@@ -295,10 +298,29 @@ def forecast(lg, today, params):
     return out, df
 
 
+def market():
+    """Pinnacles hörnodds: {(match_id, sida): [[linje, över, under, rättvis chans över], ...]} och hämttid."""
+    if not ODDS.exists():
+        return {}, {}
+    o = pd.read_csv(ODDS)
+    out, at = {}, {}
+    for r in o.itertuples(index=False):
+        if r.over > 1 and r.under > 1:
+            fair = (1 / r.over) / (1 / r.over + 1 / r.under)       # marginalen delas lika
+            out.setdefault((r.match_id, r.side), []).append([float(r.line), float(r.over), float(r.under), round(fair, 4)])
+            at[r.match_id] = r.fetched
+    return out, at
+
+
+def main_line(lines):
+    """Linjen där över och under är mest jämna."""
+    return min(lines, key=lambda x: abs(x[3] - 0.5)) if lines else None
+
+
 def update_log(rows, played, today):
     """Facit. Prognosen får ändras fram till matchdagen och låses sedan. Utfallet fylls i efteråt."""
     cols = ["league", "match_id", "date", "time", "home", "away", "side", "team", "n"] + \
-           [f"lam_{k}" for k in KEYS] + [f"avg_{k}" for k in KEYS] + [f"act_{k}" for k in KEYS]
+           [f"lam_{k}" for k in KEYS] + [f"avg_{k}" for k in KEYS] + ["mk_line", "mk_p"] + [f"act_{k}" for k in KEYS]
     log = pd.read_csv(LOG, dtype={"time": str}) if LOG.exists() else pd.DataFrame(columns=cols)
     new = pd.DataFrame(rows, columns=[c for c in cols if not c.startswith("act_")])
     if len(new):
@@ -337,6 +359,14 @@ def live(log, params):
         y = (act > line).astype(float)
         avg = d[f"avg_{k}"].to_numpy(float)
         ok = ~np.isnan(avg)
+        if k == "c" and "mk_p" in d and d["mk_p"].notna().any():
+            # Hörnor där Pinnacle fanns: vem låg närmast, modellen eller marknaden? (Brier, lägre är bättre)
+            m = d[d["mk_p"].notna()]
+            ym = (m["act_c"].to_numpy(float) > m["mk_line"].to_numpy(float)).astype(float)
+            pm = np.array([p_over([l], params[k]["r"], ln)[0] for l, ln in zip(m["lam_c"], m["mk_line"])])
+            out["market"] = {"n": int(len(m)), "model": round(float(((pm - ym) ** 2).mean()), 4),
+                             "pinnacle": round(float(((m["mk_p"].to_numpy(float) - ym) ** 2).mean()), 4),
+                             "coin": 0.25}
         out["stats"].append({"k": k, "n": int(len(d)), "said": round(float(p.mean()), 4),
                              "was": round(float(y.mean()), 4),
                              "exp": round(float(lam.mean()), 2), "act": round(float(act.mean()), 2),
@@ -357,14 +387,22 @@ def run(today=None):
             played[lg] = df
         except Exception as e:                        # en trasig liga ska inte stoppa de andra
             failed.append(f"{lg}: {e}")
+    mk, mk_at = market()
+    for r in rows:                                    # marknadens huvudlinje sparas i facit (bara hörnor)
+        ml = main_line(mk.get((r["match_id"], r["side"])))
+        r["mk_line"], r["mk_p"] = (ml[0], ml[3]) if ml else (None, None)
     log = update_log(rows, played, today)
+    lv = niva.level()
     matches = {}
     for r in rows:
         m = matches.setdefault(r["match_id"], {"id": r["match_id"], "league": r["league"],
                                                "leagueName": LEAGUES[r["league"]], "date": r["date"],
                                                "time": r["time"], "home": r["home"], "away": r["away"]})
         m["h" if r["side"] == "H" else "a"] = {"n": r["n"], "lam": [r[f"lam_{k}"] for k in KEYS],
-                                              "avg": [r[f"avg_{k}"] for k in KEYS]}
+                                              "avg": [r[f"avg_{k}"] for k in KEYS],
+                                              **({"mk": mk[(r["match_id"], r["side"])]} if (r["match_id"], r["side"]) in mk else {})}
+        if r["match_id"] in mk_at:
+            m["mkAt"] = mk_at[r["match_id"]]
     done = log[log[f"act_{KEYS[0]}"].notna()]
     cut = f"{today - timedelta(days=75):%Y-%m-%d}"
     results = {}
@@ -374,7 +412,9 @@ def run(today=None):
             "stats": [{"k": k, "name": STATS[k][2], "r": params[k]["r"], "lines": STATS[k][3]} for k in KEYS],
             "matches": sorted(matches.values(), key=lambda m: (m["date"], m["time"], m["league"], m["home"])),
             "live": live(log, params), "test": saved.get("test", []), "split": saved.get("split"),
-            "results": results, "problems": failed}
+            "results": results, "problems": failed,
+            "level": {"code": lv["code"], "leagues": [LEAGUES[c] for c in lv["corner_leagues"]],
+                      "all": [{"code": c, "name": v["name"], "price": v["price"]} for c, v in niva.LEVELS.items()]}}
     txt = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     (WEB / "props.json").write_text(txt, encoding="utf-8")
     (WEB / "props.js").write_text("window.PROPS = " + txt + ";\n", encoding="utf-8")

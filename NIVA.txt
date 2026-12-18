@@ -1,0 +1,9 @@
+# Nivå för oddshämtningen. Ändra tecknet på sista raden till 1, X eller 2.
+#   1 = Gratis  Premier League-hörnor från Pinnacle, stopp vid 400 krediter/mån. Kostar 0 kr.
+#   X = Medel   Alla tio ligor, hörnodds förnyas dagligen, 1X2 utan ransonering.
+#               Kräver betalnivån 20 000 krediter (30 dollar/mån) hos the-odds-api.com.
+#   2 = Max     Som X men längre framförhållning och hämtning två gånger per dag.
+#               Kräver betalnivån 100 000 krediter (59 dollar/mån).
+# Välj aldrig högre nivå än den du betalar för hos oddstjänsten. Med gratisnyckel
+# stannar hämtningen ändå vid 400 krediter, så en felaktig nivå kan inte kosta pengar.
+1
