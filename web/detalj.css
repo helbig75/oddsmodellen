@@ -153,7 +153,7 @@ nav button[data-tab=props]::after{content:"";display:inline-block;width:7px;heig
 .dfv{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600}
 .dfv.x{color:var(--ink);font-weight:800;display:flex;justify-content:flex-end;align-items:center;gap:4px}
 .dfv i{font-style:normal;font-size:9px;width:10px;text-align:center}
-.dfv .hi,.dfv .lo{color:var(--sky)}.dfv .eq{color:var(--mute);font-size:12px}
+.dfv .hi,.dfv .lo{color:var(--skyInk)}.dfv .eq{color:var(--mute);font-size:12px}
 .dffoot{font-size:12px;color:var(--mute);margin:10px 2px 0;line-height:1.45}
 
 /* Inbördes möten */
@@ -177,7 +177,7 @@ nav button[data-tab=props]::after{content:"";display:inline-block;width:7px;heig
 .h2rn span:nth-child(2){text-align:center}
 .h2rn span:last-child{text-align:right}
 .h2rn b{font-size:28px;font-weight:800;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-.h2rn span:first-child b{color:var(--sky)}.h2rn span:last-child b{color:var(--gold)}
+.h2rn span:first-child b{color:var(--skyInk)}.h2rn span:last-child b{color:var(--goldInk)}
 .h2bar{display:flex;gap:3px;height:10px;margin-top:8px}
 .h2bar i{min-width:0;border-radius:5px}
 .h2bar .a{background:var(--sky)}.h2bar .d{background:color-mix(in srgb,var(--mute) 45%,transparent)}.h2bar .b{background:var(--gold)}
@@ -187,7 +187,7 @@ nav button[data-tab=props]::after{content:"";display:inline-block;width:7px;heig
 .h2hd b{font-size:15px;font-weight:800}
 .h2hd span{font-size:12px;color:var(--mute)}
 .h2names{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;margin-bottom:4px}
-.h2names span:first-child{color:var(--sky)}.h2names span:last-child{color:var(--gold);text-align:right}
+.h2names span:first-child{color:var(--skyInk)}.h2names span:last-child{color:var(--goldInk);text-align:right}
 
 /* Duellrader: hemmalaget till vänster, bortalaget till höger */
 .h2d{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(86px,auto) minmax(0,1fr) 34px;align-items:center;gap:6px;min-height:34px;border-top:1px solid var(--line)}
@@ -244,7 +244,7 @@ nav button[data-tab=props]::after{content:"";display:inline-block;width:7px;heig
 .trn small{font-size:11px;font-weight:700;color:var(--mute)}
 .trn span{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .trn.gap b{color:var(--neg)}
-.trw .trn:nth-child(2) b{color:var(--sky)}
+.trw .trn:nth-child(2) b{color:var(--skyInk)}
 .trmore{width:100%;margin-top:8px}
 
 /* Sammanfattning per match */
@@ -252,7 +252,7 @@ nav button[data-tab=props]::after{content:"";display:inline-block;width:7px;heig
 .h2ic.su{background:linear-gradient(135deg,var(--gold),#f0d36b);font-size:17px}
 .sul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
 .sul li{margin-bottom:6px}
-.sul li::marker{color:var(--gold)}
+.sul li::marker{color:var(--goldInk)}
 .sub0{margin-top:0}
 .sulg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 2px 2px;font-size:11px;color:var(--mute)}
 .sulg b{color:var(--ink);font-weight:800}

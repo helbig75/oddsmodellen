@@ -138,6 +138,20 @@ def forecast(df, today, days_ahead=DAYS_AHEAD):
     return up
 
 
+def only_playable(up):
+    """Signal bara på odds från svenska bolag (oddstjänsten) eller manuell fil.
+    Saknas matchen där kommer raden från football-data, med Pinnacle som rättvist pris och Max bland alla
+    bolag som bästa odds. Det oddset går inte säkert att spela i Sverige, så bästa odds, värde och insats töms."""
+    if not len(up) or "odds_src" not in up:
+        return up
+    up = up.copy()
+    res = (up["odds_src"] != "manual").to_numpy()
+    up.loc[res, ["best_h", "best_d", "best_a", "value", "book_sum"]] = np.nan
+    up.loc[res, ["arb", "check"]] = False
+    up.loc[res, "stake"] = 0.0
+    return up
+
+
 def kelly(value, odds):
     """Insats som andel av kassan: kvarts-Kelly, tak KELLY_CAP. Kelly = värde / (odds − 1)."""
     value, odds = np.asarray(value, float), np.asarray(odds, float)
@@ -321,7 +335,7 @@ def run(lg, today, online=True):
         build(lg).to_csv(HERE / "data" / f"{lg}_matches.csv", index=False)
     df = pd.read_csv(HERE / "data" / f"{lg}_matches.csv", parse_dates=["date"])
     df = add_manual(df, lg)
-    up = forecast(df, today)
+    up = only_playable(forecast(df, today))
     REPORTS.mkdir(exist_ok=True)
     (REPORTS / f"{lg}_prognos.txt").write_text(report(lg, up, today), encoding="utf-8")
     return df, up

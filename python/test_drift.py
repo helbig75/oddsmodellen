@@ -114,3 +114,16 @@ def test_odds_checks_flag_arbitrage_and_suspicious_value():
     best = up[["best_h", "best_d", "best_a"]].to_numpy(float)
     assert (up["arb"] == ((1 / best).sum(axis=1) < 1)).all()
     assert (up["check"] == (up["value"] >= s5.CHECK)).all()
+
+
+def test_no_signal_on_odds_that_are_not_from_swedish_books():
+    up = forecast(DF, TODAY).head(4).copy()
+    up["odds_src"] = ["manual", "pinnacle", "avg", "manual"]
+    before = up.copy()
+    out = s5.only_playable(up)
+    res = (up["odds_src"] != "manual").to_numpy()
+    assert out.loc[res, ["best_h", "best_d", "best_a", "value"]].isna().all().all()
+    assert not out.loc[res, ["arb", "check"]].to_numpy().any() and (out.loc[res, "stake"] == 0).all()
+    cols = ["best_h", "value", "stake", "fair_H"]
+    assert out.loc[~res, cols].equals(before.loc[~res, cols])          # svenska odds rörs inte
+    assert out.loc[res, "fair_H"].equals(before.loc[res, "fair_H"])    # rättvis chans visas fortfarande

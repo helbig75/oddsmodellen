@@ -24,8 +24,15 @@
  --n:light-dark(#eef1f5,#0d2540);--nInk:light-dark(#4f5b6b,#b4c3d6);
  --tS:light-dark(#b9f0c2,#86e39a);--tSInk:#06381a;--tV:light-dark(#0f6b2f,#15803a);--tVInk:#ffffff;--tN:light-dark(#ffe45c,#f0cc38);--tNInk:#3d3000;
  --pink:light-dark(#ffe1e3,#3a0d14);--pinkInk:light-dark(#9e0f1c,#ffb3ba);
- --neg:light-dark(#c8102e,#ff8a99);--warn:light-dark(#fff4c2,#3a3000);--warnInk:light-dark(#5c4600,#ffe27a)}
+ --neg:light-dark(#c8102e,#ff8a99);--warn:light-dark(#fff4c2,#3a3000);--warnInk:light-dark(#5c4600,#ffe27a);
+ --skyInk:light-dark(#0a6aa6,#32baf2);--goldInk:light-dark(#8a6a00,#ffd200)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Reserv för webbläsare utan light-dark() (iOS äldre än 17.5). Samma färger som ovan. */
+@supports not (color:light-dark(#000,#fff)){
+ :root{--bg:#ffffff;--ink:#0a1a33;--mute:#56657a;--line:#e1e7ef;--soft:#f2f6fa;--card:#ffffff;--deep:#002554;--deepInk:#ffffff;--pos:#0a6aa6;--v:#d9f1fc;--vInk:#003a6b;--n:#eef1f5;--nInk:#4f5b6b;--tS:#b9f0c2;--tV:#0f6b2f;--tN:#ffe45c;--pink:#ffe1e3;--pinkInk:#9e0f1c;--neg:#c8102e;--warn:#fff4c2;--warnInk:#5c4600;--skyInk:#0a6aa6;--goldInk:#8a6a00}
+ @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000f2a;--ink:#eef4fb;--mute:#9fb2c9;--line:#16305a;--soft:#041d3a;--card:#05203f;--deep:#32baf2;--deepInk:#001a3d;--pos:#32baf2;--v:#0b3a63;--vInk:#c4ecfc;--n:#0d2540;--nInk:#b4c3d6;--tS:#86e39a;--tV:#15803a;--tN:#f0cc38;--pink:#3a0d14;--pinkInk:#ffb3ba;--neg:#ff8a99;--warn:#3a3000;--warnInk:#ffe27a;--skyInk:#32baf2;--goldInk:#ffd200}}
+ :root[data-theme=dark]{--bg:#000f2a;--ink:#eef4fb;--mute:#9fb2c9;--line:#16305a;--soft:#041d3a;--card:#05203f;--deep:#32baf2;--deepInk:#001a3d;--pos:#32baf2;--v:#0b3a63;--vInk:#c4ecfc;--n:#0d2540;--nInk:#b4c3d6;--tS:#86e39a;--tV:#15803a;--tN:#f0cc38;--pink:#3a0d14;--pinkInk:#ffb3ba;--neg:#ff8a99;--warn:#3a3000;--warnInk:#ffe27a;--skyInk:#32baf2;--goldInk:#ffd200}
+}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
@@ -294,7 +301,7 @@ function slip(m,d){
 const legend=d=>`<div class="legend"><span class="t tS">Starkt ≥ ${pct(d.strong_threshold)}</span><span class="t tV">Värde ≥ ${pct(d.value_threshold)}</span><span class="t tN">Nära, under ${pct(d.value_threshold)}</span></div>`;
 
 function emptyNoData(){
- return `<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><p>Inga kommande matcher just nu.</p><p class="note">Nya odds hämtas varje morgon när det finns matcher.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;
+ return `<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><p>Inga kommande matcher just nu.</p><p class="note">Nya odds hämtas varje förmiddag när det finns matcher.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;
 }
 
 // Arbitrage: ett spel på varje utfall hos tre bolag. Insatserna väljs så att alla tre betalar lika mycket.
@@ -307,16 +314,16 @@ function arbCard(m){
  const T=state.arb||1000,p=arbPlan(m,T),names=[m.home+" vinner","Oavgjort",m.away+" vinner"];
  const share=m.best.map(o=>1/o),bk=i=>esc(book((m.books||[])[i])||"–");
  return `<article class="slip arb">
-  <div class="sh"><span>${esc(m.leagueName)} · ${dayShort(m.date)}${m.time?" "+esc(m.time):""}</span><span class="t tA">Säker vinst ${sgn(1/p.S-1)}</span></div>
+  <div class="sh"><span>${esc(m.leagueName)} · ${dayShort(m.date)}${m.time?" "+esc(m.time):""}</span><span class="t tA">Arbitrage ${sgn(1/p.S-1)}</span></div>
   <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>
   <div style="padding:0 14px 12px">
-   <p><b>Gör så här.</b> Lägg tre spel på samma match, ett på varje utfall, hos bolaget på raden. Exakt ett av spelen vinner, och det betalar mer än du satsat på alla tre tillsammans.</p>
+   <p><b>Gör så här.</b> Lägg tre spel på samma match, ett på varje utfall, hos bolaget på raden. Exakt ett av spelen vinner. Står alla tre odds kvar betalar det mer än du satsat på alla tre tillsammans.</p>
    <div class="scroll"><table>
     <tr><th style="text-align:left">Spela</th><th>Bolag</th><th>Odds</th><th>Satsa</th><th>Du får</th></tr>
     ${m.best.map((o,i)=>`<tr><td style="text-align:left"><b>${OUT[i]}</b> ${esc(names[i])}</td><td>${bk(i)}</td><td>${odd(o)}</td><td><b>${kr(p.stakes[i])}</b></td><td>${kr(p.pay[i])}</td></tr>`).join("")}
     <tr><td style="text-align:left"><b>Totalt</b></td><td></td><td></td><td><b>${kr(p.total)}</b></td><td>minst ${kr(p.low)}</td></tr>
    </table></div>
-   ${p.profit>0?`<p class="arbwin pos">Vinst oavsett resultat: +${kr(p.profit)}</p><p class="note">Du satsar ${kr(p.total)} och får tillbaka minst ${kr(p.low)}, vilket utfall det än blir.</p>`
+   ${p.profit>0?`<p class="arbwin pos">Vinst om oddsen står kvar: +${kr(p.profit)}</p><p class="note">Du satsar ${kr(p.total)} och får tillbaka minst ${kr(p.low)}, vilket utfall det än blir.</p>`
     :`<p class="arbwin">Vinsten är för liten för det här beloppet.</p><p class="note">Efter avrundning till hela kronor blir det inget över. Prova ett större belopp.</p>`}
    <details><summary>Så räknas det ut</summary>
     <p><b>1.</b> Dela 1 med varje odds. Det är utfallets andel: ${m.best.map((o,i)=>`${OUT[i]}: 1 ÷ ${odd(o)} = ${pct(share[i],1)}`).join(", ")}.</p>
@@ -331,8 +338,8 @@ function arbCard(m){
 function arbSection(ms){
  const a=ms.filter(m=>m.arb&&m.best&&m.best.every(o=>o>1));
  if(!a.length)return "";
- return `<h2>Arbitrage: ${a.length} ${a.length===1?"match":"matcher"} med säker vinst</h2>
-  <p class="note">Bolagen är oense om oddsen. Spelar du alla tre utfall med rätt insatser går du plus oavsett resultat.</p>
+ return `<h2>Arbitrage: ${a.length} ${a.length===1?"match":"matcher"} att kontrollera</h2>
+  <p class="note">Bolagen var oense om oddsen när de hämtades${state.demo?"":" ("+esc(updatedTxt(a[0].oddsAt))+")"}. Står alla tre odds kvar går du plus oavsett resultat, men odds ändras fort. Kontrollera dem hos bolagen innan du spelar.</p>
   <div class="bank"><label for="arbIn">Belopp att satsa</label><input id="arbIn" inputmode="numeric" value="${state.arb||1000}"><span class="note">kr totalt på matchens tre spel.</span></div><div style="height:12px"></div>`
   +a.map(arbCard).join("")+`<div style="height:12px"></div>`;
 }
@@ -465,7 +472,7 @@ function viewHelp(d){
   <p>Tryck <b>Dela</b> högst upp för att skicka länken. Den som får den ser samma odds, och kassan stannar på din egen enhet.</p>
   <p class="note">Hela guiden: <a href="https://github.com/helbig75/oddsmodellen#readme" rel="noopener">läs instruktionen</a>.</p></div>
   <h2>Uppdatering</h2>
-  <div class="card"><p>Appen uppdateras automatiskt två gånger om dagen. Nya odds hämtas på morgonen för de ligor som har match samma dag, och annars ungefär var tredje dag. Över/under hämtas bara på fredagar. Oftare går inte utan att tjänsten börjar kosta pengar. Resultat och facit uppdateras morgon och eftermiddag. Tryck <b>Uppdatera</b> för att läsa in den senaste versionen.</p>
+  <div class="card"><p>Appen uppdateras automatiskt två gånger om dagen. Nya odds hämtas på förmiddagen (omkring 10–11) för de ligor som har match samma dag, och annars ungefär var tredje dag. Över/under hämtas bara på fredagar. Oftare går inte utan att tjänsten börjar kosta pengar. Resultat och facit uppdateras morgon och eftermiddag. Tryck <b>Uppdatera</b> för att läsa in den senaste versionen.</p>
   ${gh?`<p class="note">För ägaren: <a href="https://github.com/${esc(u)}/${esc(r)}/actions/workflows/drift.yml" rel="noopener">hämta ny omgång nu</a> (Run workflow, cirka 3 minuter).</p>`:""}
   <button class="btn alt" data-demo="${state.demo?"0":"1"}">${state.demo?"Avsluta exempel":"Visa exempel"}</button></div>`;
 }
@@ -566,6 +573,21 @@ document.addEventListener("change",e=>{
  if(e.target.id==="bankIn"){const v=Math.max(0,Math.round(Number(String(e.target.value).replace(/\s/g,"").replace(",","."))||0));state.bank=v;store.set("om_bank",v||"");render()}
 });
 addEventListener("hashchange",()=>setDemo(location.hash==="#demo"));
+
+// Hämtar ny data när appen tas fram igen (t.ex. från hemskärmen). Högst en kontroll varannan minut.
+let lastCheck=Date.now();
+async function refreshData(){
+ if(document.visibilityState!=="visible"||Date.now()-lastCheck<120000)return;
+ lastCheck=Date.now();
+ let changed=false;
+ try{const d=await(await fetch("data.json",{cache:"no-store"})).json();
+  if(d&&d.updated&&(!state.real||d.updated>state.real.updated)){const p=prep(d);if(p){state.real=p;if(!state.demo)state.data=p;changed=true}}}catch(e){}
+ try{const p=await(await fetch("props.json",{cache:"no-store"})).json();
+  if(p&&p.updated&&window.Detalj&&window.Detalj.setData&&(!window.PROPS||p.updated>window.PROPS.updated)){window.PROPS=p;window.Detalj.setData(p);changed=true}}catch(e){}
+ if(changed&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""))render();
+}
+document.addEventListener("visibilitychange",refreshData);
+addEventListener("pageshow",e=>{if(e.persisted)refreshData()});
 
 (async()=>{
  if(window.ODDS)state.real=window.ODDS;

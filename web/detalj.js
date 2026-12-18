@@ -2,7 +2,7 @@
 // Läser window.PROPS (props.js, skrivs av python/props.py). Odds matas in för hand.
 (()=>{
 "use strict";
-const P=window.PROPS||null;
+let P=window.PROPS||null;
 const VALUE=0.05,STRONG=0.10,CHECK=0.25,TOL=0.07;   // högre trösklar än 1X2: modellen är obeprövad
 const MVALUE=0.02,MSTRONG=0.04;                     // när Pinnacles pris finns: marknaden är rättvist pris
 const ICON={c:"⚑",y:"▮",r:"▮",f:"✋",s:"◎",t:"◉",g:"⚽"};
@@ -395,5 +395,5 @@ function spelTrends(){
  const now=Date.now(),ms=P.matches.filter(m=>kickoff(m).getTime()>now),t=trendList(ms);
  return t?`<div class="dx dxsp">${t}</div>`:"";
 }
-window.Detalj={view,trends:spelTrends};
+window.Detalj={view,trends:spelTrends,setData(p){P=p||null}};
 })();
