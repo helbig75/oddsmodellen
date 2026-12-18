@@ -65,6 +65,7 @@ p{margin:0 0 10px}
 .t{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px;white-space:nowrap}
 .tS{background:var(--deep);color:var(--deepInk)}.tV{background:var(--v);color:var(--vInk)}.tN{background:var(--n);color:var(--nInk)}
 .tW{background:var(--warn);color:var(--warnInk)}.tA{background:var(--pink);color:var(--pinkInk)}
+.slip.arb{border-color:var(--pinkInk)}.arbwin{font-size:19px;font-weight:800;margin:12px 0 4px}.arb p{margin:8px 0}.arb details p{font-size:14px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .slip{border:1.5px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden;background:var(--card)}
 .slip.S{border-color:var(--deep)}
@@ -173,7 +174,7 @@ footer a{color:inherit}
 "use strict";
 const OUT=["1","X","2"],KEYS=["H","D","A"];
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const state={tab:store.get("om_tab","signals"),league:store.get("om_league","ALL"),q:"",bank:Number(store.get("om_bank",""))||0,data:null,real:null,demo:false};
+const state={tab:store.get("om_tab","signals"),league:store.get("om_league","ALL"),q:"",bank:Number(store.get("om_bank",""))||0,arb:Number(store.get("om_arb",""))||0,data:null,real:null,demo:false};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=(x,d)=>x.toFixed(d).replace(".",",").replace("-","−");
 const pct=(x,d=0)=>x==null||!isFinite(x)?"–":num(x*100,d)+" %";
@@ -290,13 +291,54 @@ function emptyNoData(){
  return `<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><p>Inga kommande matcher just nu.</p><p class="note">Nya odds hämtas varje morgon när det finns matcher.</p><button class="btn" data-demo="1">Visa exempel</button></div>`;
 }
 
+// Arbitrage: ett spel på varje utfall hos tre bolag. Insatserna väljs så att alla tre betalar lika mycket.
+function arbPlan(m,T){
+ const S=m.best.reduce((s,o)=>s+1/o,0),stakes=m.best.map(o=>Math.round(T/o/S));
+ const total=stakes.reduce((a,b)=>a+b,0),pay=stakes.map((x,i)=>x*m.best[i]);
+ return {S,stakes,total,pay,low:Math.min(...pay),profit:Math.min(...pay)-total};
+}
+function arbCard(m){
+ const T=state.arb||1000,p=arbPlan(m,T),names=[m.home+" vinner","Oavgjort",m.away+" vinner"];
+ const share=m.best.map(o=>1/o),bk=i=>esc(book((m.books||[])[i])||"–");
+ return `<article class="slip arb">
+  <div class="sh"><span>${esc(m.leagueName)} · ${dayShort(m.date)}${m.time?" "+esc(m.time):""}</span><span class="t tA">Säker vinst ${sgn(1/p.S-1)}</span></div>
+  <div class="teams">${esc(m.home)} – ${esc(m.away)}</div>
+  <div style="padding:0 14px 12px">
+   <p><b>Gör så här.</b> Lägg tre spel på samma match, ett på varje utfall, hos bolaget på raden. Exakt ett av spelen vinner, och det betalar mer än du satsat på alla tre tillsammans.</p>
+   <div class="scroll"><table>
+    <tr><th style="text-align:left">Spela</th><th>Bolag</th><th>Odds</th><th>Satsa</th><th>Du får</th></tr>
+    ${m.best.map((o,i)=>`<tr><td style="text-align:left"><b>${OUT[i]}</b> ${esc(names[i])}</td><td>${bk(i)}</td><td>${odd(o)}</td><td><b>${kr(p.stakes[i])}</b></td><td>${kr(p.pay[i])}</td></tr>`).join("")}
+    <tr><td style="text-align:left"><b>Totalt</b></td><td></td><td></td><td><b>${kr(p.total)}</b></td><td>minst ${kr(p.low)}</td></tr>
+   </table></div>
+   ${p.profit>0?`<p class="arbwin pos">Vinst oavsett resultat: +${kr(p.profit)}</p><p class="note">Du satsar ${kr(p.total)} och får tillbaka minst ${kr(p.low)}, vilket utfall det än blir.</p>`
+    :`<p class="arbwin">Vinsten är för liten för det här beloppet.</p><p class="note">Efter avrundning till hela kronor blir det inget över. Prova ett större belopp.</p>`}
+   <details><summary>Så räknas det ut</summary>
+    <p><b>1.</b> Dela 1 med varje odds. Det är utfallets andel: ${m.best.map((o,i)=>`${OUT[i]}: 1 ÷ ${odd(o)} = ${pct(share[i],1)}`).join(", ")}.</p>
+    <p><b>2.</b> Lägg ihop andelarna: ${share.map(x=>pct(x,1)).join(" + ")} = <b>${pct(p.S,1)}</b>. Är summan under 100 % finns ett arbitrage.</p>
+    <p><b>3.</b> Insats på ett utfall = ditt belopp × utfallets andel ÷ summan. För ${OUT[0]}: ${kr(T)} × ${pct(share[0],1)} ÷ ${pct(p.S,1)} = ${kr(p.stakes[0])}.</p>
+    <p><b>4.</b> Då betalar alla tre spel ungefär lika mycket: ditt belopp ÷ summan = ${kr(T)} ÷ ${num(p.S,3)} = ${kr(T/p.S)}. Skillnaden mot ${kr(T)} är vinsten.</p>
+   </details>
+   <p class="note"><b>Innan du spelar:</b> kontrollera alla tre odds hos bolagen${state.demo?"":` (hämtade ${esc(updatedTxt(m.oddsAt))})`} och lägg spelen direkt efter varandra. Har ett odds ändrats: avstå. Med bara två av tre spel lagda är vinsten inte säker. Ett odds som sticker ut kan vara ett fel som bolaget stryker i efterhand, och bolag kan begränsa konton som spelar arbitrage.</p>
+  </div>
+ </article>`;
+}
+function arbSection(ms){
+ const a=ms.filter(m=>m.arb&&m.best&&m.best.every(o=>o>1));
+ if(!a.length)return "";
+ return `<h2>Arbitrage: ${a.length} ${a.length===1?"match":"matcher"} med säker vinst</h2>
+  <p class="note">Bolagen är oense om oddsen. Spelar du alla tre utfall med rätt insatser går du plus oavsett resultat.</p>
+  <div class="bank"><label for="arbIn">Belopp att satsa</label><input id="arbIn" inputmode="numeric" value="${state.arb||1000}"><span class="note">kr totalt på matchens tre spel.</span></div><div style="height:12px"></div>`
+  +a.map(arbCard).join("")+`<div style="height:12px"></div>`;
+}
+
 function viewSignals(d){
  const ms=upcoming(d);
  if(!ms.length)return emptyNoData();
  const sig=bets(ms);
  const bank=`<div class="bank"><label for="bankIn">Din kassa</label><input id="bankIn" inputmode="numeric" placeholder="t.ex. 2000" value="${state.bank||""}"><span class="note">kr. Ger insatsen i kronor. Sparas bara på din enhet.</span></div>`;
- if(!sig.length)return `<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><h2>Inga värdespel just nu</h2><p>Apan väntar ut marknaden. Att låta bli är också ett bra beslut.</p><p class="note">Inget bästa odds för 1X2 eller över/under ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Alla ${ms.length} matcher finns under Matcher.</p></div>`;
- return `<h2>${sig.length} ${sig.length===1?"spel":"spel"} med värde</h2>
+ const arb=arbSection(ms);
+ if(!sig.length)return arb+`<div class="empty"><img class="pal" src="img/apa.png" alt="" width="159" height="257" loading="lazy"><h2>Inga värdespel just nu</h2><p>Apan väntar ut marknaden. Att låta bli är också ett bra beslut.</p><p class="note">Inget bästa odds för 1X2 eller över/under ligger minst ${pct(d.value_threshold)} över det rättvisa priset. Alla ${ms.length} matcher finns under Matcher.</p></div>`;
+ return arb+`<h2>${sig.length} ${sig.length===1?"spel":"spel"} med värde</h2>
   <p class="note">Spela bara om ditt bolag ger minst <b>Ta om minst</b>. Oddsen ändras, så kontrollera innan du spelar.</p>${legend(d)}${bank}<div style="height:12px"></div>`
   +sig.map(x=>x.ou?ouSlip(x.m,d):slip(x.m,d)).join("");
 }
@@ -402,6 +444,7 @@ function viewHelp(d){
   <p><b>Så fungerar CLV.</b> Stängningsoddset är marknadens sista pris före avspark, när all information finns med.</p>
   <p><span class="pos"><b>Positivt CLV:</b></span> du fick ett bättre pris än stängningen. Exempel: du tar 2,10 och oddset stänger på 1,90. Marknaden gick åt ditt håll.</p>
   <p><b>Negativt CLV:</b> du fick ett sämre pris än stängningen. Exempel: du tar 1,90 och oddset stänger på 2,10. Du hade fått mer betalt om du väntat.</p>
+  <p><b>Arbitrage</b> uppstår när bolagen är så oense att du kan spela alla tre utfall (1, X och 2) hos olika bolag och gå plus oavsett resultat. Under fliken Spel visas då exakt vad du ska satsa hos varje bolag, vad du får tillbaka och hur det räknas ut. Det är ovanligt och försvinner fort, så kontrollera alltid oddsen först.</p>
   <p><b>Kontrollera oddset</b> visas när värdet är ${pct(d.check_threshold??0.1)} eller mer. Så stora värden beror nästan alltid på ett felaktigt odds som bolaget kan annullera, eller på att matchen inte finns hos bolaget.</p>
   <p><b>Arbitrage</b> visas när bästa odds hos olika svenska bolag tillsammans ger mindre än 100 %. Det är sällsynt och försvinner snabbt.</p>
   <p><b>Elo</b> visas bara som jämförelse och ger aldrig spelsignal.</p></div>
@@ -460,7 +503,7 @@ function demoData(){
  const mk=(h,a,fair,best,avg,elo,date,time)=>{const v=best.map((o,i)=>o*fair[i]-1),k=v.indexOf(Math.max(...v));
   const bk=["Unibet","Betsson","Svenska Spel","LeoVegas","ATG"];
   return {id:h+a,date,time,home:h,away:a,fair,elo,avg,best,books:best.map((o,i)=>bk[(h.length+i)%5]),pick:v[k]>=0.01?KEYS[k]:null,value:v[k],
-   margin:avg.reduce((s,o)=>s+1/o,0)-1,book_sum:best.reduce((s,o)=>s+1/o,0),arb:false,check:v[k]>=0.1}};
+   margin:avg.reduce((s,o)=>s+1/o,0)-1,book_sum:best.reduce((s,o)=>s+1/o,0),arb:best.reduce((s,o)=>s+1/o,0)<1,check:v[k]>=0.1}};
  const out={updated:"exempel",value_threshold:0.01,strong_threshold:0.02,check_threshold:0.1,kelly_fraction:0.25,kelly_cap:0.02,
   track:{n:84,clv:0.038,roi:0.051},pending:6,accuracy:{n:410,market:0.981,elo:1.002},
   calibration:[{bucket:"under 0 %",n:320,clv:-0.014},{bucket:"0–1 %",n:52,clv:0.006},{bucket:"1–2 %",n:21,clv:0.017},{bucket:"minst 2 %",n:17,clv:0.061}],
@@ -473,6 +516,7 @@ function demoData(){
     mk("Fulham","Brentford",[0.44,0.27,0.29],[2.30,3.80,3.40],[2.22,3.55,3.30],[0.46,0.26,0.28],days(2),"16:00")]},
    {code:"SP1",name:"La Liga",track:{n:28,clv:0.035,roi:-0.04},matches:[
     mk("Sevilla","Betis",[0.41,0.29,0.30],[2.52,3.45,3.40],[2.40,3.30,3.25],[0.44,0.28,0.28],days(3),"21:00"),
+    mk("Valencia","Villarreal",[0.40,0.28,0.32],[2.55,3.60,3.25],[2.40,3.35,3.00],[0.41,0.28,0.31],days(2),"18:30"),
     mk("Getafe","Girona",[0.33,0.31,0.36],[3.00,3.25,2.80],[2.95,3.15,2.70],[0.35,0.30,0.35],days(2),"14:00")]},
    {code:"D1",name:"Bundesliga",track:{n:25,clv:0.036,roi:0.07},matches:[
     mk("Freiburg","Mainz",[0.47,0.27,0.26],[2.18,3.70,4.05],[2.10,3.55,3.75],[0.45,0.27,0.28],days(2),"15:30")]}],
@@ -510,6 +554,7 @@ document.addEventListener("input",e=>{
  if(e.target.id==="search"){state.q=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById("search");if(s){s.focus();try{s.setSelectionRange(pos,pos)}catch(x){}}}
 });
 document.addEventListener("change",e=>{
+ if(e.target.id==="arbIn"){const v=Math.max(0,Math.round(Number(String(e.target.value).replace(/\s/g,"").replace(",","."))||0));state.arb=v;store.set("om_arb",v||"");render()}
  if(e.target.id==="bankIn"){const v=Math.max(0,Math.round(Number(String(e.target.value).replace(/\s/g,"").replace(",","."))||0));state.bank=v;store.set("om_bank",v||"");render()}
 });
 addEventListener("hashchange",()=>setDemo(location.hash==="#demo"));
