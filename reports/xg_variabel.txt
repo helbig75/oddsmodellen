@@ -1,0 +1,94 @@
+xG-test, alla tio ligor. Skrivet 2026-12-18 14:47.
+xG = HxG/AxG i football-data.co.uk:s filer, finns bara för 2026/27.
+
+Matcher med xG per liga: E0 150, SP1 162, I1 150, D1 117, F1 126, P1 125, N1 142, B1 126, T1 135, E1 252. Totalt 1485.
+
+DEL A – DETALJMODELLEN (lagets mål, skott, skott på mål)
+Mätt på 1185 matcher (2370 lagrader) 2026/27, från match 31 i varje liga.
+Fel = snittet av |verkligt antal − väntat antal|. Lägre är bättre. w = hur mycket xG som blandas in.
+Skillnad mot dagens modell med ±2 standardfel. Är skillnaden mindre än ±-talet går den inte att skilja från slump.
+
+Mål (dagens alpha 0.035):  fel 0.9998   log loss 1.5417
+      w  inlärn.      fel  skillnad    ±2SE  log loss  skillnad    ±2SE
+   0.00       x2   1.0105   +0.0108  0.0073    1.5510   +0.0093  0.0057
+   0.00       x3   1.0303   +0.0305  0.0127    1.5693   +0.0275  0.0102
+   0.25       x1   0.9999   +0.0002  0.0014    1.5405   -0.0012  0.0012
+   0.25       x2   1.0055   +0.0057  0.0061    1.5454   +0.0037  0.0047
+   0.25       x3   1.0179   +0.0181  0.0108    1.5569   +0.0152  0.0083
+   0.50       x1   1.0004   +0.0007  0.0027    1.5400   -0.0017  0.0023
+   0.50       x2   1.0032   +0.0034  0.0059    1.5422   +0.0004  0.0045
+   0.50       x3   1.0108   +0.0110  0.0097    1.5495   +0.0077  0.0074
+   0.75       x1   1.0015   +0.0017  0.0041    1.5402   -0.0015  0.0035
+   0.75       x2   1.0031   +0.0033  0.0066    1.5412   -0.0006  0.0052
+   0.75       x3   1.0083   +0.0085  0.0099    1.5464   +0.0047  0.0076
+   1.00       x1   1.0031   +0.0033  0.0054    1.5412   -0.0006  0.0046
+   1.00       x2   1.0053   +0.0056  0.0079    1.5423   +0.0006  0.0064
+   1.00       x3   1.0105   +0.0107  0.0110    1.5475   +0.0057  0.0086
+
+Skott (dagens alpha 0.05):  fel 3.9254   log loss 3.0128
+      w  inlärn.      fel  skillnad    ±2SE  log loss  skillnad    ±2SE
+   0.00       x2   3.9858   +0.0604  0.0356    3.0263   +0.0135  0.0087
+   0.00       x3   4.0922   +0.1668  0.0603    3.0547   +0.0419  0.0151
+   0.25       x1   3.9314   +0.0060  0.0107    3.0130   +0.0002  0.0026
+   0.25       x2   3.9965   +0.0711  0.0393    3.0280   +0.0152  0.0098
+   0.25       x3   4.1041   +0.1788  0.0635    3.0581   +0.0453  0.0163
+   0.50       x1   3.9510   +0.0256  0.0211    3.0166   +0.0038  0.0052
+   0.50       x2   4.0360   +0.1106  0.0494    3.0392   +0.0264  0.0125
+   0.50       x3   4.1653   +0.2399  0.0736    3.0778   +0.0650  0.0194
+   0.75       x1   3.9804   +0.0551  0.0315    3.0235   +0.0108  0.0078
+   0.75       x2   4.1064   +0.1811  0.0619    3.0596   +0.0469  0.0160
+   0.75       x3   4.2797   +0.3543  0.0869    3.1135   +0.1007  0.0238
+   1.00       x1   4.0187   +0.0933  0.0414    3.0338   +0.0211  0.0104
+   1.00       x2   4.2062   +0.2808  0.0752    3.0894   +0.0767  0.0201
+   1.00       x3   4.4454   +0.5201  0.1024    3.1658   +0.1530  0.0293
+
+Skott på mål (dagens alpha 0.035):  fel 1.8361   log loss 2.2182
+      w  inlärn.      fel  skillnad    ±2SE  log loss  skillnad    ±2SE
+   0.00       x2   1.8585   +0.0225  0.0129    2.2251   +0.0069  0.0055
+   0.00       x3   1.8927   +0.0566  0.0218    2.2404   +0.0222  0.0094
+   0.25       x1   1.8339   -0.0022  0.0025    2.2165   -0.0016  0.0010
+   0.25       x2   1.8537   +0.0176  0.0129    2.2214   +0.0032  0.0054
+   0.25       x3   1.8835   +0.0474  0.0213    2.2342   +0.0160  0.0090
+   0.50       x1   1.8327   -0.0034  0.0050    2.2156   -0.0026  0.0021
+   0.50       x2   1.8523   +0.0163  0.0142    2.2198   +0.0016  0.0058
+   0.50       x3   1.8805   +0.0444  0.0224    2.2320   +0.0138  0.0093
+   0.75       x1   1.8330   -0.0031  0.0073    2.2152   -0.0030  0.0031
+   0.75       x2   1.8550   +0.0189  0.0164    2.2202   +0.0021  0.0067
+   0.75       x3   1.8858   +0.0497  0.0247    2.2337   +0.0155  0.0102
+   1.00       x1   1.8342   -0.0019  0.0097    2.2155   -0.0026  0.0041
+   1.00       x2   1.8605   +0.0244  0.0193    2.2227   +0.0046  0.0079
+   1.00       x3   1.8973   +0.0612  0.0280    2.2393   +0.0212  0.0115
+
+Bästa xG-variant Mål: w 0.5, inlärning x1: log loss -0.0017 ±0.0023, fel +0.0007 ±0.0027 -> ingen säker skillnad (bäst av 12 prövade, alltså gynnsamt räknat)
+Bästa xG-variant Skott: w 0.25, inlärning x1: log loss +0.0002 ±0.0026, fel +0.0060 ±0.0107 -> ingen säker skillnad (bäst av 12 prövade, alltså gynnsamt räknat)
+Bästa xG-variant Skott på mål: w 0.75, inlärning x1: log loss -0.0030 ±0.0031, fel -0.0031 ±0.0073 -> ingen säker skillnad (bäst av 12 prövade, alltså gynnsamt räknat)
+
+DEL B – HUVUDMODELLEN (1X2)
+Mätt på 898 matcher 2026-10-09 – 2026-12-14 där båda lagen har minst 3 matcher med xG.
+Modellen tränas om inför varje matchdag. Första testdagen fanns 292 tidigare matcher med xG att lära av.
+xg_form = snitt (xG för − xG mot) senaste 6, xg_sasong = samma sak hela säsongen hittills. Hemma − borta.
+
+Variant       Log loss  skillnad    ±2SE  Spel 5%     ROI     CLV   ±2SE
+utan xG         0.9816   +0.0000  0.0000      479   -8.5%   -5.8%   0.7%
++xg_form        0.9823   +0.0007  0.0039      483  -10.8%   -5.8%   0.7%
++xg_sasong      0.9821   +0.0005  0.0034      468   -8.0%   -5.9%   0.7%
++båda           0.9892   +0.0076  0.0093      582   -8.1%   -6.0%   0.6%
+marknad open    0.9706
+marknad close    0.9654
+
+Per liga (log loss, skillnad mot utan xG; minus = xG hjälper. CLV vid 5 % edge):
+Liga  matcher  utan xG   +xg_form +xg_sasong      +båda  CLV utan   CLV +xg_form CLV +xg_sasong      CLV +båda
+E0        100   1.0406    -0.0029    +0.0048    -0.0078     -4.0%          -4.0%          -4.0%          -4.4%
+SP1        93   0.9563    +0.0006    -0.0050    +0.0266     -6.3%          -5.4%          -5.7%          -5.3%
+I1        100   0.9431    +0.0024    +0.0044    +0.0163     -4.2%          -4.9%          -4.6%          -4.5%
+D1         81   0.9947    +0.0106    +0.0072    +0.0127     -5.4%          -5.3%          -5.6%          -5.5%
+F1         81   0.9708    +0.0017    -0.0017    +0.0133     -4.8%          -4.9%          -5.0%          -6.0%
+P1         63   0.9078    -0.0062    -0.0051    +0.0024     -5.5%          -5.0%          -6.3%          -5.8%
+N1         79   1.0563    +0.0115    +0.0116    +0.0119     -5.3%          -5.4%          -5.2%          -6.2%
+B1         63   0.9697    -0.0042    -0.0082    +0.0334     -6.6%          -7.2%          -6.8%          -7.4%
+T1         81   0.8267    -0.0194    -0.0144    -0.0096     -9.9%         -10.3%          -9.3%          -9.1%
+E1        157   1.0591    +0.0062    +0.0042    -0.0063     -6.9%          -6.8%          -6.9%          -6.8%
+
++xg_form: bättre log loss i 4 av 10 ligor, bättre CLV i 5 av 10.
++xg_sasong: bättre log loss i 5 av 10 ligor, bättre CLV i 5 av 10.
++båda: bättre log loss i 3 av 10 ligor, bättre CLV i 3 av 10.
