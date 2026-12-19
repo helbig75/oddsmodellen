@@ -1,8 +1,7 @@
-E1 Championship – prognos 2026-12-18
+E1 Championship – prognos 2026-12-19
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-18 West Brom – Sheffield United    47%/28%/25%         2.14/3.60/4.00     46%/27%/27%      2 @ 4.00 (+1.8%)
 2026-12-19 Birmingham – West Ham           33%/27%/40%         3.00/3.65/2.48     48%/27%/25%      
 2026-12-19 Bristol City – Cardiff          36%/25%/39%         2.67/3.80/2.55     39%/28%/33%      
 2026-12-19 Burnley – Stoke                 38%/28%/35%         2.58/3.45/2.88     45%/27%/27%      
