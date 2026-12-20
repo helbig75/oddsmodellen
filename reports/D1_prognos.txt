@@ -1,12 +1,7 @@
-D1 Bundesliga – prognos 2026-12-19
+D1 Bundesliga – prognos 2026-12-20
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-19 Augsburg – Paderborn            60%/20%/20%         –                  60%/24%/16%      
-2026-12-19 Elversberg – Hamburg            55%/23%/22%         –                  50%/26%/24%      
-2026-12-19 Leverkusen – Ein Frankfurt      67%/17%/16%         –                  59%/24%/17%      
-2026-12-19 Mainz – FC Koln                 49%/24%/27%         –                  48%/26%/25%      
-2026-12-19 RB Leipzig – Dortmund           53%/21%/26%         1.88/4.80/3.65     30%/26%/44%      
-2026-12-20 Freiburg – Stuttgart            49%/25%/27%         2.05/4.00/3.70     47%/26%/27%      
-2026-12-20 Schalke 04 – M'gladbach         45%/25%/30%         2.21/3.85/3.25     43%/27%/30%      
-2026-12-20 Union Berlin – Hoffenheim       24%/22%/54%         4.10/4.33/1.82     29%/26%/46%      
+2026-12-20 Freiburg – Stuttgart            50%/24%/26%         –                  47%/26%/27%      
+2026-12-20 Schalke 04 – M'gladbach         41%/26%/33%         2.44/3.80/3.05     43%/27%/30%      
+2026-12-20 Union Berlin – Hoffenheim       23%/22%/55%         4.20/4.40/1.82     29%/26%/46%      

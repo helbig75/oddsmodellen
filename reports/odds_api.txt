@@ -1,13 +1,13 @@
-2026-12-19 15:00
-Kvot före: använt 193, kvar 307. Gräns i projektet: 400/mån. Får vara använt i dag: 272.
-E1: hoppas över (nästa match om 165 h, oddsen 32 h gamla).
+2026-12-20 15:17
+Kvot före: använt 213, kvar 287. Gräns i projektet: 400/mån. Får vara använt i dag: 281.
+E1: hoppas över (nästa match om 141 h, oddsen 56 h gamla).
 F1: hoppas över (ingen match inom 8 dagar).
-SP1: 9 matcher (prio 1)
-N1: 8 matcher (prio 1)
-T1: 5 matcher (prio 1)
-I1: 7 matcher (prio 1)
-B1: 8 matcher (prio 1)
-D1: 4 matcher (prio 1)
-E0: 14 matcher (prio 1)
-P1: 9 matcher (prio 1)
-Kvot efter: använt 209.
+P1: 7 matcher (prio 1)
+N1: 2 matcher (prio 1)
+T1: 2 matcher (prio 1)
+D1: 2 matcher (prio 1)
+E0: 12 matcher (prio 1)
+I1: 2 matcher (prio 1)
+B1: 9 matcher (prio 1)
+SP1: 4 matcher (prio 1)
+Kvot efter: använt 229.

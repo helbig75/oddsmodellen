@@ -1,9 +1,10 @@
 date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,book_h,book_d,book_a,pin_h,pin_d,pin_a,n_books,n_se
-2026-12-19,18:15,Cercle Brugge,Waregem,2.566,3.453,2.483,2.65,3.6,2.7,Nordic Bet,ATG,ATG,2.73,3.68,2.55,27,13
-2026-12-19,20:45,Charleroi,Genk,2.265,3.475,2.832,2.4,3.65,2.95,Svenska Spel,Svenska Spel,Svenska Spel,2.34,3.66,3.03,28,13
-2026-12-19,20:45,Lommel SK,RAAL La Louviere,2.471,3.351,2.639,2.55,3.55,2.8,Svenska Spel,Svenska Spel,Svenska Spel,2.64,3.52,2.72,28,13
-2026-12-20,13:30,Standard,Anderlecht,3.26,3.477,2.039,3.4,3.7,2.17,Betinia,ATG,ATG,3.56,3.68,2.06,28,13
-2026-12-20,16:00,St Truiden,Kortrijk,1.39,4.832,6.268,1.44,5.0,7.2,Svenska Spel,Svenska Spel,Nordic Bet,1.39,5.36,6.74,28,13
-2026-12-20,18:30,St. Gilloise,Club Brugge,2.145,3.647,2.885,2.28,3.85,3.0,ATG,ATG,ATG,2.19,3.84,3.02,28,13
-2026-12-20,19:15,Westerlo,Gent,2.891,3.429,2.226,3.05,3.7,2.3,ATG,ATG,Nordic Bet,2.94,3.55,2.35,28,13
-2026-12-26,13:30,Club Brugge,Charleroi,1.373,4.906,6.706,1.42,5.25,7.5,ATG,ATG,ATG,,,,8,6
+2026-12-20,18:30,St. Gilloise,Club Brugge,2.138,3.675,2.905,2.28,3.85,3.05,ATG,ATG,Nordic Bet,2.2,3.92,3.12,28,13
+2026-12-20,19:15,Westerlo,Gent,2.884,3.468,2.238,3.05,3.7,2.3,ATG,ATG,Nordic Bet,3.0,3.58,2.39,28,13
+2026-12-26,13:30,Club Brugge,Charleroi,1.367,5.031,6.525,1.41,5.4,7.0,ATG,ATG,ATG,,,,8,6
+2026-12-26,16:00,Kortrijk,Cercle Brugge,2.382,3.415,2.597,2.55,3.6,2.75,ATG,ATG,ATG,,,,18,11
+2026-12-26,18:15,Oud-Heverlee Leuven,Westerlo,2.231,3.638,2.775,2.33,3.85,2.9,Svenska Spel,Svenska Spel,Svenska Spel,,,,8,6
+2026-12-26,20:45,RAAL La Louviere,Beveren,2.625,3.312,2.438,2.78,3.45,2.75,Nordic Bet,ATG,ATG,2.83,3.51,2.45,24,13
+2026-12-26,20:45,Standard,St. Gilloise,5.55,4.138,1.508,6.0,4.4,1.56,ATG,ATG,ATG,,,,8,6
+2026-12-27,13:30,Anderlecht,St Truiden,1.807,3.741,3.586,1.92,4.0,4.0,Nordic Bet,ATG,ATG,,,,18,11
+2026-12-27,16:00,Genk,Lommel SK,1.294,5.309,7.465,1.36,6.1,9.5,Hajper,ATG,ATG,,,,17,11

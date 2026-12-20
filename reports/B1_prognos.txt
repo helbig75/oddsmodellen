@@ -1,13 +1,15 @@
-B1 Pro League – prognos 2026-12-19
+B1 Pro League – prognos 2026-12-20
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-19 Beveren – Mechelen              50%/25%/26%         –                  46%/26%/28%      
-2026-12-19 Cercle Brugge – Waregem         36%/26%/38%         2.65/3.60/2.70     41%/26%/32%      2 @ 2.70 (+1.3%)
-2026-12-19 Charleroi – Genk                41%/26%/33%         2.40/3.65/2.95     47%/26%/28%      
-2026-12-19 Lommel SK – RAAL La Louviere    38%/27%/35%         2.55/3.55/2.80     52%/25%/23%      
-2026-12-20 St Truiden – Kortrijk           69%/17%/13%         1.44/5.00/7.20     65%/21%/14%      
-2026-12-20 St. Gilloise – Club Brugge      44%/25%/32%         2.28/3.85/3.00     48%/25%/26%      
-2026-12-20 Standard – Anderlecht           28%/26%/46%         3.40/3.70/2.17     36%/27%/38%      
+2026-12-20 St Truiden – Kortrijk           70%/17%/13%         –                  65%/21%/14%      
+2026-12-20 St. Gilloise – Club Brugge      44%/24%/32%         2.28/3.85/3.05     48%/25%/26%      
+2026-12-20 Standard – Anderlecht           29%/26%/46%         –                  36%/27%/38%      
 2026-12-20 Westerlo – Gent                 32%/26%/42%         3.05/3.70/2.30     30%/26%/44%      
-2026-12-26 Club Brugge – Charleroi         70%/17%/12%         1.42/5.25/7.50     66%/21%/13%      
+2026-12-26 Club Brugge – Charleroi         71%/17%/13%         1.41/5.40/7.00     66%/21%/13%      
+2026-12-26 Kortrijk – Cercle Brugge        39%/26%/35%         2.55/3.60/2.75     32%/26%/41%      
+2026-12-26 Oud-Heverlee Leuven – Westerlo  42%/25%/33%         2.33/3.85/2.90     45%/26%/29%      
+2026-12-26 RAAL La Louviere – Beveren      35%/27%/38%         2.78/3.45/2.75     39%/27%/35%      2 @ 2.75 (+4.2%)
+2026-12-26 Standard – St. Gilloise         15%/21%/64%         6.00/4.40/1.56     17%/23%/60%      
+2026-12-27 Anderlecht – St Truiden         52%/23%/24%         1.92/4.00/4.00     53%/25%/22%      
+2026-12-27 Genk – Lommel SK                75%/15%/10%         1.36/6.10/9.50     56%/24%/20%      1 @ 1.36 (+1.6%)

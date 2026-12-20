@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "spent": 9,
+ "spent": 10,
  "fetched": {
   "E0_20261219_Brentford_Newcastle": "2026-12-18 10:31",
   "E0_20261219_Bournemouth_Coventry": "2026-12-18 10:31",
@@ -10,6 +10,7 @@
   "E0_20261220_Brighton_Ipswich": "2026-12-19 16:01",
   "E0_20261220_Sunderland_Crystal Palace": "2026-12-19 16:01",
   "E0_20261220_Nott'm Forest_Everton": "2026-12-19 16:01",
-  "E0_20261220_Arsenal_Man United": "2026-12-19 16:01"
+  "E0_20261220_Arsenal_Man United": "2026-12-19 16:01",
+  "E0_20261221_Chelsea_Aston Villa": "2026-12-20 16:18"
  }
 }

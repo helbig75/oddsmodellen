@@ -1,5 +1,5 @@
 window.ODDS = {
- "updated": "2026-12-19 20:52",
+ "updated": "2026-12-20 16:17",
  "value_threshold": 0.01,
  "strong_threshold": 0.02,
  "check_threshold": 0.1,
@@ -41,7 +41,7 @@ window.ODDS = {
   "market": null,
   "elo": null
  },
- "pending": 11,
+ "pending": 15,
  "backtest": {
   "seasons": "2025/26–2026/27",
   "matches": 3337,
@@ -124,284 +124,15 @@ window.ODDS = {
    "name": "Premier League",
    "matches": [
     {
-     "id": "E0_20261219_Bournemouth_Coventry",
-     "date": "2026-12-19",
-     "time": "15:00",
-     "home": "Bournemouth",
-     "away": "Coventry",
-     "fair": [
-      0.7066,
-      0.1767,
-      0.1167
-     ],
-     "elo": [
-      0.6627,
-      0.2099,
-      0.1273
-     ],
-     "avg": [
-      1.38,
-      4.99,
-      7.33
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.0615,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "E0_20261219_Brentford_Newcastle",
-     "date": "2026-12-19",
-     "time": "12:30",
-     "home": "Brentford",
-     "away": "Newcastle",
-     "fair": [
-      0.4931,
-      0.2461,
-      0.2608
-     ],
-     "elo": [
-      0.541,
-      0.2458,
-      0.2131
-     ],
-     "avg": [
-      1.95,
-      3.76,
-      3.56
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.0597,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.595,
-       0.405
-      ],
-      "avg": [
-       1.6,
-       2.28
-      ],
-      "best": [
-       1.64,
-       2.3
-      ],
-      "books": [
-       "Betsson",
-       "ATG"
-      ],
-      "pick": null,
-      "value": -0.0243,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 11,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E0_20261219_Leeds_Fulham",
-     "date": "2026-12-19",
-     "time": "15:00",
-     "home": "Leeds",
-     "away": "Fulham",
-     "fair": [
-      0.535,
-      0.2574,
-      0.2077
-     ],
-     "elo": [
-      0.5292,
-      0.2484,
-      0.2225
-     ],
-     "avg": [
-      1.8,
-      3.58,
-      4.38
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.0632,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.4815,
-       0.5185
-      ],
-      "avg": [
-       1.96,
-       1.83
-      ],
-      "best": [
-       2.0,
-       1.87
-      ],
-      "books": [
-       "Betsson",
-       "Svenska Spel"
-      ],
-      "pick": null,
-      "value": -0.0303,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 18,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E0_20261219_Liverpool_Tottenham",
-     "date": "2026-12-19",
-     "time": "18:30",
-     "home": "Liverpool",
-     "away": "Tottenham",
-     "fair": [
-      0.5119,
-      0.243,
-      0.2451
-     ],
-     "elo": [
-      0.5989,
-      0.2309,
-      0.1702
-     ],
-     "avg": [
-      1.89,
-      3.84,
-      3.81
-     ],
-     "best": [
-      1.94,
-      4.0,
-      4.0
-     ],
-     "books": [
-      "Hajper",
-      "Hajper",
-      "Betinia"
-     ],
-     "pick": null,
-     "value": -0.007,
-     "margin": 0.0525,
-     "book_sum": 1.0155,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5858,
-       0.4142
-      ],
-      "avg": [
-       1.63,
-       2.24
-      ],
-      "best": [
-       1.67,
-       2.3
-      ],
-      "books": [
-       "ATG",
-       "Betsson"
-      ],
-      "pick": null,
-      "value": -0.0217,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 13,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E0_20261219_Man City_Hull",
-     "date": "2026-12-19",
-     "time": "15:00",
-     "home": "Man City",
-     "away": "Hull",
-     "fair": [
-      0.789,
-      0.1278,
-      0.0832
-     ],
-     "elo": [
-      0.6804,
-      0.2033,
-      0.1163
-     ],
-     "avg": [
-      1.24,
-      6.47,
-      9.55
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.0657,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
      "id": "E0_20261220_Arsenal_Man United",
      "date": "2026-12-20",
      "time": "17:30",
      "home": "Arsenal",
      "away": "Man United",
      "fair": [
-      0.7122,
-      0.1661,
-      0.1218
+      0.7113,
+      0.165,
+      0.1237
      ],
      "elo": [
       0.7242,
@@ -409,39 +140,39 @@ window.ODDS = {
       0.0908
      ],
      "avg": [
-      1.37,
-      5.35,
-      7.14
+      1.38,
+      5.41,
+      7.09
      ],
      "best": [
-      1.4,
-      5.6,
-      8.5
+      1.44,
+      5.75,
+      8.0
      ],
      "books": [
       "Betinia",
       "Nya Expekt",
-      "Svenska Spel"
+      "Nya Expekt"
      ],
-     "pick": "A",
-     "value": 0.0351,
-     "margin": 0.0553,
-     "book_sum": 1.0105,
-     "arb": false,
+     "pick": "H",
+     "value": 0.0243,
+     "margin": 0.0527,
+     "book_sum": 0.9934,
+     "arb": true,
      "check": false,
-     "stake": 0.0012,
+     "stake": 0.0138,
      "ou": null
     },
     {
      "id": "E0_20261220_Brighton_Ipswich",
      "date": "2026-12-20",
-     "time": "15:00",
+     "time": "14:00",
      "home": "Brighton",
      "away": "Ipswich",
      "fair": [
-      0.7493,
-      0.1572,
-      0.0934
+      0.7511,
+      0.1548,
+      0.0942
      ],
      "elo": [
       0.7502,
@@ -449,24 +180,24 @@ window.ODDS = {
       0.0767
      ],
      "avg": [
-      1.31,
-      5.59,
-      9.08
+      1.3,
+      5.53,
+      8.72
      ],
      "best": [
-      1.33,
-      6.0,
-      10.0
+      null,
+      null,
+      null
      ],
      "books": [
-      "Unibet",
-      "Unibet",
-      "Unibet"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": -0.0034,
-     "margin": 0.0535,
-     "book_sum": 1.0185,
+     "value": null,
+     "margin": 0.0647,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -475,13 +206,13 @@ window.ODDS = {
     {
      "id": "E0_20261220_Nott'm Forest_Everton",
      "date": "2026-12-20",
-     "time": "15:00",
+     "time": "14:00",
      "home": "Nott'm Forest",
      "away": "Everton",
      "fair": [
-      0.4541,
+      0.4461,
       0.2818,
-      0.2641
+      0.2721
      ],
      "elo": [
       0.4524,
@@ -489,24 +220,24 @@ window.ODDS = {
       0.2867
      ],
      "avg": [
-      2.12,
-      3.34,
-      3.55
+      2.14,
+      3.3,
+      3.41
      ],
      "best": [
-      2.17,
-      3.45,
-      3.8
+      null,
+      null,
+      null
      ],
      "books": [
-      "Hajper",
-      "Nya Expekt",
-      "Nya Expekt"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": 0.0037,
-     "margin": 0.0535,
-     "book_sum": 1.0138,
+     "value": null,
+     "margin": 0.0636,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -538,13 +269,13 @@ window.ODDS = {
     {
      "id": "E0_20261220_Sunderland_Crystal Palace",
      "date": "2026-12-20",
-     "time": "15:00",
+     "time": "14:00",
      "home": "Sunderland",
      "away": "Crystal Palace",
      "fair": [
-      0.4146,
-      0.2811,
-      0.3042
+      0.4152,
+      0.2827,
+      0.3021
      ],
      "elo": [
       0.4664,
@@ -552,24 +283,24 @@ window.ODDS = {
       0.2744
      ],
      "avg": [
-      2.31,
-      3.34,
-      3.1
+      2.29,
+      3.29,
+      3.09
      ],
      "best": [
-      2.37,
-      3.55,
-      3.2
+      null,
+      null,
+      null
      ],
      "books": [
-      "Hajper",
-      "Nya Expekt",
-      "Nya Expekt"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": -0.002,
-     "margin": 0.0545,
-     "book_sum": 1.0161,
+     "value": null,
+     "margin": 0.0643,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -605,9 +336,9 @@ window.ODDS = {
      "home": "Chelsea",
      "away": "Aston Villa",
      "fair": [
-      0.4802,
-      0.2438,
-      0.276
+      0.4757,
+      0.246,
+      0.2783
      ],
      "elo": [
       0.396,
@@ -615,27 +346,27 @@ window.ODDS = {
       0.3385
      ],
      "avg": [
-      2.0,
-      3.79,
-      3.38
+      2.02,
+      3.77,
+      3.36
      ],
      "best": [
-      2.05,
+      2.09,
       3.95,
       3.65
      ],
      "books": [
-      "Betinia",
+      "Hajper",
       "Nya Expekt",
       "Nya Expekt"
      ],
-     "pick": null,
-     "value": 0.0074,
-     "margin": 0.0598,
-     "book_sum": 1.0149,
+     "pick": "A",
+     "value": 0.0159,
+     "margin": 0.0577,
+     "book_sum": 1.0056,
      "arb": false,
      "check": false,
-     "stake": 0.0,
+     "stake": 0.0015,
      "ou": null
     },
     {
@@ -645,9 +376,9 @@ window.ODDS = {
      "home": "Aston Villa",
      "away": "Leeds",
      "fair": [
-      0.4208,
-      0.2697,
-      0.3095
+      0.42,
+      0.2699,
+      0.3101
      ],
      "elo": [
       0.4771,
@@ -655,7 +386,7 @@ window.ODDS = {
       0.2652
      ],
      "avg": [
-      2.26,
+      2.27,
       3.44,
       3.02
      ],
@@ -670,8 +401,8 @@ window.ODDS = {
       "Nya Expekt"
      ],
      "pick": null,
-     "value": -0.0157,
-     "margin": 0.0642,
+     "value": -0.0148,
+     "margin": 0.0632,
      "book_sum": 1.0225,
      "arb": false,
      "check": false,
@@ -708,9 +439,9 @@ window.ODDS = {
      "home": "Everton",
      "away": "Sunderland",
      "fair": [
-      0.525,
-      0.2657,
-      0.2093
+      0.5364,
+      0.2619,
+      0.2017
      ],
      "elo": [
       0.511,
@@ -718,24 +449,24 @@ window.ODDS = {
       0.237
      ],
      "avg": [
-      1.83,
-      3.47,
-      4.34
+      1.8,
+      3.52,
+      4.5
      ],
      "best": [
       1.87,
       3.6,
-      4.6
+      4.8
      ],
      "books": [
       "ATG",
-      "ATG",
-      "ATG"
+      "CampoBet",
+      "Nordic Bet"
      ],
      "pick": null,
-     "value": -0.0182,
-     "margin": 0.0646,
-     "book_sum": 1.0299,
+     "value": 0.003,
+     "margin": 0.0627,
+     "book_sum": 1.0209,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -748,9 +479,9 @@ window.ODDS = {
      "home": "Fulham",
      "away": "Brighton",
      "fair": [
-      0.2637,
-      0.2623,
-      0.474
+      0.2594,
+      0.2618,
+      0.4788
      ],
      "elo": [
       0.2893,
@@ -758,24 +489,24 @@ window.ODDS = {
       0.449
      ],
      "avg": [
-      3.5,
-      3.52,
-      2.02
+      3.56,
+      3.53,
+      2.0
      ],
      "best": [
-      3.67,
+      3.7,
       3.7,
       2.08
      ],
      "books": [
-      "Betinia",
+      "Nordic Bet",
       "Nya Expekt",
       "Nya Expekt"
      ],
      "pick": null,
-     "value": -0.014,
-     "margin": 0.0657,
-     "book_sum": 1.0235,
+     "value": -0.0041,
+     "margin": 0.0642,
+     "book_sum": 1.0213,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -788,9 +519,9 @@ window.ODDS = {
      "home": "Hull",
      "away": "Liverpool",
      "fair": [
-      0.1724,
-      0.2112,
-      0.6164
+      0.1664,
+      0.2109,
+      0.6226
      ],
      "elo": [
       0.289,
@@ -798,27 +529,27 @@ window.ODDS = {
       0.4494
      ],
      "avg": [
-      5.15,
-      4.26,
-      1.57
+      5.33,
+      4.27,
+      1.56
      ],
      "best": [
-      5.55,
-      4.36,
-      1.64
+      5.8,
+      4.38,
+      1.61
      ],
      "books": [
       "Nordic Bet",
       "Betsson",
       "ATG"
      ],
-     "pick": "A",
-     "value": 0.0109,
-     "margin": 0.0659,
-     "book_sum": 1.0193,
+     "pick": null,
+     "value": 0.0025,
+     "margin": 0.0643,
+     "book_sum": 1.0218,
      "arb": false,
      "check": false,
-     "stake": 0.0042,
+     "stake": 0.0,
      "ou": null
     },
     {
@@ -828,9 +559,9 @@ window.ODDS = {
      "home": "Ipswich",
      "away": "Brentford",
      "fair": [
-      0.2272,
-      0.2337,
-      0.5391
+      0.2273,
+      0.2336,
+      0.5392
      ],
      "elo": [
       0.1378,
@@ -853,8 +584,8 @@ window.ODDS = {
       "Svenska Spel"
      ],
      "pick": null,
-     "value": -0.0027,
-     "margin": 0.0653,
+     "value": -0.0025,
+     "margin": 0.065,
      "book_sum": 1.0309,
      "arb": false,
      "check": false,
@@ -868,9 +599,9 @@ window.ODDS = {
      "home": "Newcastle",
      "away": "Man City",
      "fair": [
-      0.2432,
-      0.2281,
-      0.5288
+      0.2408,
+      0.229,
+      0.5302
      ],
      "elo": [
       0.2463,
@@ -878,24 +609,24 @@ window.ODDS = {
       0.4989
      ],
      "avg": [
-      3.77,
-      4.01,
-      1.82
+      3.81,
+      3.99,
+      1.81
      ],
      "best": [
-      3.95,
-      4.25,
+      4.0,
+      4.2,
       1.85
      ],
      "books": [
-      "Nordic Bet",
+      "ATG",
       "ATG",
       "Mr Green"
      ],
      "pick": null,
-     "value": -0.0218,
-     "margin": 0.0645,
-     "book_sum": 1.029,
+     "value": -0.0191,
+     "margin": 0.0646,
+     "book_sum": 1.0286,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -908,9 +639,9 @@ window.ODDS = {
      "home": "Tottenham",
      "away": "Bournemouth",
      "fair": [
-      0.4511,
-      0.2611,
-      0.2877
+      0.4564,
+      0.2601,
+      0.2835
      ],
      "elo": [
       0.3294,
@@ -918,31 +649,151 @@ window.ODDS = {
       0.4054
      ],
      "avg": [
-      2.12,
-      3.54,
-      3.23
+      2.1,
+      3.56,
+      3.28
      ],
      "best": [
       2.18,
       3.75,
-      3.3
+      3.45
      ],
      "books": [
       "Svenska Spel",
       "Svenska Spel",
+      "Betsson"
+     ],
+     "pick": null,
+     "value": -0.005,
+     "margin": 0.0629,
+     "book_sum": 1.0152,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": null
+    },
+    {
+     "id": "E0_20261227_Coventry_Chelsea",
+     "date": "2026-12-27",
+     "time": "15:00",
+     "home": "Coventry",
+     "away": "Chelsea",
+     "fair": [
+      0.2112,
+      0.2197,
+      0.5691
+     ],
+     "elo": [
+      0.2552,
+      0.2565,
+      0.4884
+     ],
+     "avg": [
+      4.29,
+      4.14,
+      1.7
+     ],
+     "best": [
+      4.56,
+      4.35,
+      1.73
+     ],
+     "books": [
+      "Betsson",
+      "ATG",
       "888sport"
      ],
      "pick": null,
-     "value": -0.0165,
-     "margin": 0.0637,
-     "book_sum": 1.0284,
+     "value": -0.0154,
+     "margin": 0.0641,
+     "book_sum": 1.0272,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": null
+    },
+    {
+     "id": "E0_20261227_Crystal Palace_Arsenal",
+     "date": "2026-12-27",
+     "time": "20:00",
+     "home": "Crystal Palace",
+     "away": "Arsenal",
+     "fair": [
+      0.13,
+      0.1934,
+      0.6766
+     ],
+     "elo": [
+      0.111,
+      0.2013,
+      0.6877
+     ],
+     "avg": [
+      6.62,
+      4.58,
+      1.44
+     ],
+     "best": [
+      7.0,
+      4.75,
+      1.47
+     ],
+     "books": [
+      "ATG",
+      "CampoBet",
+      "ATG"
+     ],
+     "pick": null,
+     "value": -0.0054,
+     "margin": 0.0657,
+     "book_sum": 1.0337,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": null
+    },
+    {
+     "id": "E0_20261227_Man United_Nott'm Forest",
+     "date": "2026-12-27",
+     "time": "17:30",
+     "home": "Man United",
+     "away": "Nott'm Forest",
+     "fair": [
+      0.4589,
+      0.2577,
+      0.2834
+     ],
+     "elo": [
+      0.4328,
+      0.263,
+      0.3042
+     ],
+     "avg": [
+      2.08,
+      3.58,
+      3.27
+     ],
+     "best": [
+      2.14,
+      3.75,
+      3.35
+     ],
+     "books": [
+      "ATG",
+      "ATG",
+      "ATG"
+     ],
+     "pick": null,
+     "value": -0.018,
+     "margin": 0.0652,
+     "book_sum": 1.0325,
      "arb": false,
      "check": false,
      "stake": 0.0,
      "ou": null
     }
    ],
-   "odds_at": "2026-12-19 16:00",
+   "odds_at": "2026-12-20 16:17",
    "track": {
     "n": 0,
     "clv": null,
@@ -952,678 +803,7 @@ window.ODDS = {
   {
    "code": "E1",
    "name": "Championship",
-   "matches": [
-    {
-     "id": "E1_20261219_Birmingham_West Ham",
-     "date": "2026-12-19",
-     "time": "13:30",
-     "home": "Birmingham",
-     "away": "West Ham",
-     "fair": [
-      0.3331,
-      0.2655,
-      0.4015
-     ],
-     "elo": [
-      0.4842,
-      0.2669,
-      0.2489
-     ],
-     "avg": [
-      2.78,
-      3.44,
-      2.34
-     ],
-     "best": [
-      3.0,
-      3.65,
-      2.48
-     ],
-     "books": [
-      "CampoBet",
-      "LeoVegas",
-      "LeoVegas"
-     ],
-     "pick": null,
-     "value": -0.0008,
-     "margin": 0.0782,
-     "book_sum": 1.0105,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5424,
-       0.4576
-      ],
-      "avg": [
-       1.74,
-       2.02
-      ],
-      "best": [
-       1.82,
-       2.08
-      ],
-      "books": [
-       "Nordic Bet",
-       "ATG"
-      ],
-      "pick": null,
-      "value": -0.0127,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 16,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E1_20261219_Bristol City_Cardiff",
-     "date": "2026-12-19",
-     "time": "13:30",
-     "home": "Bristol City",
-     "away": "Cardiff",
-     "fair": [
-      0.3592,
-      0.2532,
-      0.3875
-     ],
-     "elo": [
-      0.3897,
-      0.2769,
-      0.3334
-     ],
-     "avg": [
-      2.6,
-      3.59,
-      2.42
-     ],
-     "best": [
-      2.67,
-      3.8,
-      2.55
-     ],
-     "books": [
-      "Betinia",
-      "Svenska Spel",
-      "Svenska Spel"
-     ],
-     "pick": null,
-     "value": -0.0118,
-     "margin": 0.0772,
-     "book_sum": 1.0298,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "E1_20261219_Burnley_Stoke",
-     "date": "2026-12-19",
-     "time": "16:00",
-     "home": "Burnley",
-     "away": "Stoke",
-     "fair": [
-      0.3779,
-      0.2753,
-      0.3468
-     ],
-     "elo": [
-      0.4546,
-      0.2713,
-      0.274
-     ],
-     "avg": [
-      2.48,
-      3.32,
-      2.68
-     ],
-     "best": [
-      2.58,
-      3.45,
-      2.88
-     ],
-     "books": [
-      "Nordic Bet",
-      "ATG",
-      "ATG"
-     ],
-     "pick": null,
-     "value": -0.0012,
-     "margin": 0.0779,
-     "book_sum": 1.0247,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5024,
-       0.4976
-      ],
-      "avg": [
-       1.86,
-       1.87
-      ],
-      "best": [
-       1.89,
-       1.92
-      ],
-      "books": [
-       "ATG",
-       "Betsson"
-      ],
-      "pick": null,
-      "value": -0.0446,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 16,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E1_20261219_Derby_Lincoln",
-     "date": "2026-12-19",
-     "time": "16:00",
-     "home": "Derby",
-     "away": "Lincoln",
-     "fair": [
-      0.4167,
-      0.2795,
-      0.3038
-     ],
-     "elo": [
-      0.4749,
-      0.2684,
-      0.2566
-     ],
-     "avg": [
-      2.26,
-      3.28,
-      3.03
-     ],
-     "best": [
-      2.36,
-      3.45,
-      3.15
-     ],
-     "books": [
-      "Betinia",
-      "Svenska Spel",
-      "Svenska Spel"
-     ],
-     "pick": null,
-     "value": -0.0165,
-     "margin": 0.077,
-     "book_sum": 1.031,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.4696,
-       0.5304
-      ],
-      "avg": [
-       1.97,
-       1.76
-      ],
-      "best": [
-       2.04,
-       1.81
-      ],
-      "books": [
-       "Betsson",
-       "Svenska Spel"
-      ],
-      "pick": null,
-      "value": -0.0399,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 15,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E1_20261219_Middlesbrough_Portsmouth",
-     "date": "2026-12-19",
-     "time": "16:00",
-     "home": "Middlesbrough",
-     "away": "Portsmouth",
-     "fair": [
-      0.6883,
-      0.1912,
-      0.1205
-     ],
-     "elo": [
-      0.5597,
-      0.2507,
-      0.1896
-     ],
-     "avg": [
-      1.41,
-      4.55,
-      6.95
-     ],
-     "best": [
-      1.44,
-      4.9,
-      7.82
-     ],
-     "books": [
-      "CampoBet",
-      "ATG",
-      "Nordic Bet"
-     ],
-     "pick": null,
-     "value": -0.0088,
-     "margin": 0.0738,
-     "book_sum": 1.0264,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5666,
-       0.4334
-      ],
-      "avg": [
-       1.66,
-       2.12
-      ],
-      "best": [
-       1.74,
-       2.23
-      ],
-      "books": [
-       "Betsson",
-       "ATG"
-      ],
-      "pick": null,
-      "value": -0.0141,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 14,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E1_20261219_Millwall_Charlton",
-     "date": "2026-12-19",
-     "time": "13:30",
-     "home": "Millwall",
-     "away": "Charlton",
-     "fair": [
-      0.5379,
-      0.2491,
-      0.213
-     ],
-     "elo": [
-      0.5173,
-      0.2607,
-      0.222
-     ],
-     "avg": [
-      1.78,
-      3.63,
-      4.2
-     ],
-     "best": [
-      1.85,
-      3.85,
-      4.7
-     ],
-     "books": [
-      "CampoBet",
-      "Svenska Spel",
-      "Svenska Spel"
-     ],
-     "pick": null,
-     "value": 0.0013,
-     "margin": 0.0758,
-     "book_sum": 1.013,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5359,
-       0.4641
-      ],
-      "avg": [
-       1.75,
-       1.99
-      ],
-      "best": [
-       1.77,
-       2.04
-      ],
-      "books": [
-       "Svenska Spel",
-       "Betsson"
-      ],
-      "pick": null,
-      "value": -0.0514,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 15,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E1_20261219_Norwich_Wolves",
-     "date": "2026-12-19",
-     "time": "16:00",
-     "home": "Norwich",
-     "away": "Wolves",
-     "fair": [
-      0.3069,
-      0.2641,
-      0.429
-     ],
-     "elo": [
-      0.3426,
-      0.2772,
-      0.3803
-     ],
-     "avg": [
-      3.01,
-      3.46,
-      2.2
-     ],
-     "best": [
-      3.15,
-      3.7,
-      2.33
-     ],
-     "books": [
-      "Betsson",
-      "LeoVegas",
-      "LeoVegas"
-     ],
-     "pick": null,
-     "value": -0.0003,
-     "margin": 0.0764,
-     "book_sum": 1.0169,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5558,
-       0.4442
-      ],
-      "avg": [
-       1.69,
-       2.07
-      ],
-      "best": [
-       1.74,
-       2.14
-      ],
-      "books": [
-       "Betsson",
-       "Svenska Spel"
-      ],
-      "pick": null,
-      "value": -0.0329,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 15,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E1_20261219_Southampton_Blackburn",
-     "date": "2026-12-19",
-     "time": "16:00",
-     "home": "Southampton",
-     "away": "Blackburn",
-     "fair": [
-      0.599,
-      0.2182,
-      0.1828
-     ],
-     "elo": [
-      0.5661,
-      0.249,
-      0.1849
-     ],
-     "avg": [
-      1.61,
-      4.09,
-      4.82
-     ],
-     "best": [
-      1.67,
-      4.4,
-      5.6
-     ],
-     "books": [
-      "CampoBet",
-      "ATG",
-      "ATG"
-     ],
-     "pick": "A",
-     "value": 0.0236,
-     "margin": 0.074,
-     "book_sum": 1.0046,
-     "arb": false,
-     "check": false,
-     "stake": 0.0013,
-     "ou": {
-      "fair": [
-       0.6084,
-       0.3916
-      ],
-      "avg": [
-       1.56,
-       2.31
-      ],
-      "best": [
-       1.58,
-       2.39
-      ],
-      "books": [
-       "Betsson",
-       "Betsson"
-      ],
-      "pick": null,
-      "value": -0.0388,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 12,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E1_20261219_Swansea_Preston",
-     "date": "2026-12-19",
-     "time": "13:30",
-     "home": "Swansea",
-     "away": "Preston",
-     "fair": [
-      0.6294,
-      0.2124,
-      0.1581
-     ],
-     "elo": [
-      0.5749,
-      0.2466,
-      0.1785
-     ],
-     "avg": [
-      1.53,
-      4.17,
-      5.47
-     ],
-     "best": [
-      1.6,
-      4.33,
-      5.92
-     ],
-     "books": [
-      "ATG",
-      "CampoBet",
-      "Nordic Bet"
-     ],
-     "pick": null,
-     "value": 0.0071,
-     "margin": 0.0754,
-     "book_sum": 1.0249,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5718,
-       0.4282
-      ],
-      "avg": [
-       1.65,
-       2.13
-      ],
-      "best": [
-       1.74,
-       2.18
-      ],
-      "books": [
-       "Betsson",
-       "ATG"
-      ],
-      "pick": null,
-      "value": -0.0051,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 13,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E1_20261219_Watford_Bolton",
-     "date": "2026-12-19",
-     "time": "13:30",
-     "home": "Watford",
-     "away": "Bolton",
-     "fair": [
-      0.4018,
-      0.2647,
-      0.3335
-     ],
-     "elo": [
-      0.4041,
-      0.2762,
-      0.3197
-     ],
-     "avg": [
-      2.34,
-      3.44,
-      2.78
-     ],
-     "best": [
-      2.5,
-      3.6,
-      2.95
-     ],
-     "books": [
-      "LeoVegas",
-      "LeoVegas",
-      "Betsson"
-     ],
-     "pick": null,
-     "value": 0.0044,
-     "margin": 0.0784,
-     "book_sum": 1.0168,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5438,
-       0.4562
-      ],
-      "avg": [
-       1.73,
-       2.02
-      ],
-      "best": [
-       1.77,
-       2.07
-      ],
-      "books": [
-       "Betsson",
-       "Svenska Spel"
-      ],
-      "pick": null,
-      "value": -0.0374,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 15,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "E1_20261219_Wrexham_QPR",
-     "date": "2026-12-19",
-     "time": "16:00",
-     "home": "Wrexham",
-     "away": "QPR",
-     "fair": [
-      0.4202,
-      0.2874,
-      0.2924
-     ],
-     "elo": [
-      0.4543,
-      0.2714,
-      0.2743
-     ],
-     "avg": [
-      2.25,
-      3.2,
-      3.15
-     ],
-     "best": [
-      2.38,
-      3.35,
-      3.36
-     ],
-     "books": [
-      "LeoVegas",
-      "LeoVegas",
-      "Nordic Bet"
-     ],
-     "pick": null,
-     "value": 0.0001,
-     "margin": 0.0756,
-     "book_sum": 1.0163,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.4461,
-       0.5539
-      ],
-      "avg": [
-       2.06,
-       1.7
-      ],
-      "best": [
-       2.19,
-       1.77
-      ],
-      "books": [
-       "Betsson",
-       "Svenska Spel"
-      ],
-      "pick": null,
-      "value": -0.0196,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 15,
-      "fetched": "2026-12-18 14:40"
-     }
-    }
-   ],
+   "matches": [],
    "odds_at": "2026-12-18 08:13",
    "track": {
     "n": 0,
@@ -1636,221 +816,15 @@ window.ODDS = {
    "name": "La Liga",
    "matches": [
     {
-     "id": "SP1_20261219_Barcelona_Sociedad",
-     "date": "2026-12-19",
-     "time": "21:00",
-     "home": "Barcelona",
-     "away": "Sociedad",
-     "fair": [
-      0.8697,
-      0.0813,
-      0.049
-     ],
-     "elo": [
-      0.8346,
-      0.128,
-      0.0374
-     ],
-     "avg": [
-      1.13,
-      9.59,
-      15.15
-     ],
-     "best": [
-      1.15,
-      11.0,
-      18.0
-     ],
-     "books": [
-      "Betinia",
-      "Unibet",
-      "Unibet"
-     ],
-     "pick": null,
-     "value": 0.0002,
-     "margin": 0.0521,
-     "book_sum": 1.016,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "SP1_20261219_Osasuna_Villarreal",
-     "date": "2026-12-19",
-     "time": "18:30",
-     "home": "Osasuna",
-     "away": "Villarreal",
-     "fair": [
-      0.2805,
-      0.2598,
-      0.4597
-     ],
-     "elo": [
-      0.256,
-      0.2918,
-      0.4522
-     ],
-     "avg": [
-      3.33,
-      3.58,
-      2.09
-     ],
-     "best": [
-      3.5,
-      3.7,
-      2.16
-     ],
-     "books": [
-      "CampoBet",
-      "Unibet",
-      "Unibet"
-     ],
-     "pick": null,
-     "value": -0.007,
-     "margin": 0.0592,
-     "book_sum": 1.0189,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5546,
-       0.4454
-      ],
-      "avg": [
-       1.72,
-       2.1
-      ],
-      "best": [
-       1.76,
-       2.14
-      ],
-      "books": [
-       "Betsson",
-       "Unibet"
-      ],
-      "pick": null,
-      "value": -0.0239,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 14,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "SP1_20261219_Sevilla_Santander",
-     "date": "2026-12-19",
-     "time": "13:00",
-     "home": "Sevilla",
-     "away": "Santander",
-     "fair": [
-      0.6333,
-      0.1973,
-      0.1694
-     ],
-     "elo": [
-      0.5346,
-      0.2629,
-      0.2025
-     ],
-     "avg": [
-      1.53,
-      4.53,
-      5.22
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.0659,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "SP1_20261219_Valencia_Espanol",
-     "date": "2026-12-19",
-     "time": "16:15",
-     "home": "Valencia",
-     "away": "Espanol",
-     "fair": [
-      0.4372,
-      0.2882,
-      0.2746
-     ],
-     "elo": [
-      0.515,
-      0.2682,
-      0.2167
-     ],
-     "avg": [
-      2.19,
-      3.25,
-      3.4
-     ],
-     "best": [
-      2.27,
-      3.4,
-      3.6
-     ],
-     "books": [
-      "Hajper",
-      "Unibet",
-      "Unibet"
-     ],
-     "pick": null,
-     "value": -0.0075,
-     "margin": 0.0575,
-     "book_sum": 1.0124,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.4506,
-       0.5494
-      ],
-      "avg": [
-       2.08,
-       1.73
-      ],
-      "best": [
-       2.12,
-       1.76
-      ],
-      "books": [
-       "Unibet",
-       "Betsson"
-      ],
-      "pick": null,
-      "value": -0.033,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 14,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
      "id": "SP1_20261220_Alaves_Elche",
      "date": "2026-12-20",
      "time": "18:30",
      "home": "Alaves",
      "away": "Elche",
      "fair": [
-      0.5469,
-      0.2524,
-      0.2006
+      0.5386,
+      0.2551,
+      0.2063
      ],
      "elo": [
       0.5406,
@@ -1858,24 +832,24 @@ window.ODDS = {
       0.1982
      ],
      "avg": [
-      1.77,
-      3.67,
-      4.55
+      1.79,
+      3.63,
+      4.44
      ],
      "best": [
-      1.82,
+      1.84,
       3.8,
-      4.75
+      4.6
      ],
      "books": [
+      "Hajper",
       "ATG",
-      "ATG",
-      "CampoBet"
+      "ATG"
      ],
      "pick": null,
-     "value": -0.0046,
-     "margin": 0.0585,
-     "book_sum": 1.0231,
+     "value": -0.009,
+     "margin": 0.0578,
+     "book_sum": 1.024,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -1907,13 +881,13 @@ window.ODDS = {
     {
      "id": "SP1_20261220_Celta_Ath Madrid",
      "date": "2026-12-20",
-     "time": "16:15",
+     "time": "15:15",
      "home": "Celta",
      "away": "Ath Madrid",
      "fair": [
-      0.2552,
-      0.2736,
-      0.4712
+      0.2293,
+      0.2617,
+      0.5089
      ],
      "elo": [
       0.2366,
@@ -1921,24 +895,24 @@ window.ODDS = {
       0.4744
      ],
      "avg": [
-      3.65,
-      3.41,
-      2.04
+      3.96,
+      3.5,
+      1.88
      ],
      "best": [
-      3.9,
-      3.55,
-      2.12
+      null,
+      null,
+      null
      ],
      "books": [
-      "ATG",
-      "ATG",
-      "CampoBet"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": -0.0011,
-     "margin": 0.0573,
-     "book_sum": 1.0098,
+     "value": null,
+     "margin": 0.0702,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -1974,9 +948,9 @@ window.ODDS = {
      "home": "Getafe",
      "away": "Levante",
      "fair": [
-      0.3957,
-      0.3018,
-      0.3025
+      0.4113,
+      0.2978,
+      0.2909
      ],
      "elo": [
       0.4293,
@@ -1984,24 +958,24 @@ window.ODDS = {
       0.2843
      ],
      "avg": [
-      2.41,
-      3.12,
-      3.11
+      2.33,
+      3.16,
+      3.23
      ],
      "best": [
-      2.47,
-      3.25,
+      2.43,
+      3.35,
       3.3
      ],
      "books": [
-      "Hajper",
       "ATG",
-      "ATG"
+      "ATG",
+      "Hajper"
      ],
      "pick": null,
-     "value": -0.0018,
-     "margin": 0.0573,
-     "book_sum": 1.0156,
+     "value": -0.0004,
+     "margin": 0.0561,
+     "book_sum": 1.0131,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2037,9 +1011,9 @@ window.ODDS = {
      "home": "La Coruna",
      "away": "Real Madrid",
      "fair": [
-      0.0688,
-      0.1219,
-      0.8094
+      0.0594,
+      0.1119,
+      0.8287
      ],
      "elo": [
       0.1047,
@@ -2047,24 +1021,24 @@ window.ODDS = {
       0.6568
      ],
      "avg": [
-      11.52,
-      6.83,
-      1.21
+      13.31,
+      7.44,
+      1.19
      ],
      "best": [
-      13.5,
-      7.2,
-      1.24
+      16.0,
+      8.0,
+      1.2
      ],
      "books": [
-      "Nordic Bet",
-      "Hajper",
-      "ATG"
+      "ATG",
+      "ATG",
+      "CampoBet"
      ],
      "pick": null,
-     "value": 0.0036,
-     "margin": 0.0576,
-     "book_sum": 1.0194,
+     "value": -0.0056,
+     "margin": 0.0512,
+     "book_sum": 1.0208,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2073,13 +1047,13 @@ window.ODDS = {
     {
      "id": "SP1_20261220_Vallecano_Malaga",
      "date": "2026-12-20",
-     "time": "14:00",
+     "time": "13:00",
      "home": "Vallecano",
      "away": "Malaga",
      "fair": [
-      0.6133,
-      0.2176,
-      0.1691
+      0.6164,
+      0.2145,
+      0.1692
      ],
      "elo": [
       0.6847,
@@ -2087,24 +1061,24 @@ window.ODDS = {
       0.1073
      ],
      "avg": [
-      1.58,
-      4.19,
-      5.31
+      1.57,
+      4.2,
+      5.24
      ],
      "best": [
-      1.62,
-      4.3,
-      5.75
+      null,
+      null,
+      null
      ],
      "books": [
-      "ATG",
-      "Hajper",
-      "ATG"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": -0.0065,
-     "margin": 0.0586,
-     "book_sum": 1.0238,
+     "value": null,
+     "margin": 0.0659,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2140,9 +1114,9 @@ window.ODDS = {
      "home": "Ath Bilbao",
      "away": "Betis",
      "fair": [
-      0.4951,
-      0.2488,
-      0.256
+      0.5041,
+      0.2458,
+      0.2501
      ],
      "elo": [
       0.3589,
@@ -2150,14 +1124,14 @@ window.ODDS = {
       0.3468
      ],
      "avg": [
-      1.94,
-      3.7,
-      3.6
+      1.91,
+      3.75,
+      3.69
      ],
      "best": [
-      2.02,
-      3.8,
-      3.8
+      1.97,
+      4.0,
+      3.85
      ],
      "books": [
       "Unibet",
@@ -2165,9 +1139,9 @@ window.ODDS = {
       "Nordic Bet"
      ],
      "pick": null,
-     "value": 0.0001,
-     "margin": 0.0634,
-     "book_sum": 1.0214,
+     "value": -0.0069,
+     "margin": 0.0626,
+     "book_sum": 1.0174,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2197,7 +1171,7 @@ window.ODDS = {
      }
     }
    ],
-   "odds_at": "2026-12-19 16:00",
+   "odds_at": "2026-12-20 16:17",
    "track": {
     "n": 0,
     "clv": null,
@@ -2209,151 +1183,65 @@ window.ODDS = {
    "name": "Serie A",
    "matches": [
     {
-     "id": "I1_20261219_Milan_Como",
-     "date": "2026-12-19",
-     "time": "18:00",
-     "home": "Milan",
-     "away": "Como",
-     "fair": [
-      0.3665,
-      0.2675,
-      0.366
-     ],
-     "elo": [
-      0.4264,
-      0.2824,
-      0.2912
-     ],
-     "avg": [
-      2.58,
-      3.48,
-      2.59
-     ],
-     "best": [
-      2.65,
-      3.7,
-      2.7
-     ],
-     "books": [
-      "Hajper",
-      "ATG",
-      "ATG"
-     ],
-     "pick": null,
-     "value": -0.0103,
-     "margin": 0.0607,
-     "book_sum": 1.018,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5419,
-       0.4581
-      ],
-      "avg": [
-       1.75,
-       2.04
-      ],
-      "best": [
-       1.78,
-       2.06
-      ],
-      "books": [
-       "Betsson",
-       "ATG"
-      ],
-      "pick": null,
-      "value": -0.0355,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 17,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "I1_20261219_Roma_Juventus",
-     "date": "2026-12-19",
+     "id": "I1_20261220_Atalanta_Napoli",
+     "date": "2026-12-20",
      "time": "20:45",
-     "home": "Roma",
-     "away": "Juventus",
+     "home": "Atalanta",
+     "away": "Napoli",
      "fair": [
-      0.4631,
-      0.2683,
-      0.2686
+      0.391,
+      0.2434,
+      0.3656
      ],
      "elo": [
-      0.5667,
-      0.2578,
-      0.1754
+      0.3819,
+      0.2844,
+      0.3338
      ],
      "avg": [
-      2.07,
-      3.48,
-      3.47
+      2.44,
+      3.82,
+      2.6
      ],
      "best": [
-      2.13,
-      3.7,
-      3.7
+      2.5,
+      4.1,
+      2.65
      ],
      "books": [
-      "Hajper",
+      "Svenska Spel",
       "Svenska Spel",
       "Svenska Spel"
      ],
      "pick": null,
-     "value": -0.0063,
-     "margin": 0.058,
-     "book_sum": 1.01,
+     "value": -0.0019,
+     "margin": 0.0577,
+     "book_sum": 1.0213,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5641,
-       0.4359
-      ],
-      "avg": [
-       1.69,
-       2.14
-      ],
-      "best": [
-       1.73,
-       2.2
-      ],
-      "books": [
-       "Betsson",
-       "LeoVegas"
-      ],
-      "pick": null,
-      "value": -0.0242,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 17,
-      "fetched": "2026-12-18 14:40"
-     }
+     "ou": null
     },
     {
-     "id": "I1_20261219_Sassuolo_Parma",
-     "date": "2026-12-19",
-     "time": "14:00",
-     "home": "Sassuolo",
-     "away": "Parma",
+     "id": "I1_20261220_Fiorentina_Bologna",
+     "date": "2026-12-20",
+     "time": "11:30",
+     "home": "Fiorentina",
+     "away": "Bologna",
      "fair": [
-      0.5085,
-      0.2579,
-      0.2336
+      0.4274,
+      0.2821,
+      0.2905
      ],
      "elo": [
-      0.4204,
-      0.2828,
-      0.2967
+      0.2836,
+      0.2771,
+      0.4394
      ],
      "avg": [
-      1.89,
-      3.58,
-      3.93
+      2.23,
+      3.3,
+      3.21
      ],
      "best": [
       null,
@@ -2367,111 +1255,8 @@ window.ODDS = {
      ],
      "pick": null,
      "value": null,
-     "margin": 0.0629,
+     "margin": 0.063,
      "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5246,
-       0.4754
-      ],
-      "avg": [
-       1.8,
-       1.98
-      ],
-      "best": [
-       1.86,
-       2.04
-      ],
-      "books": [
-       "Betsson",
-       "ATG"
-      ],
-      "pick": null,
-      "value": -0.0243,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 17,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "I1_20261220_Atalanta_Napoli",
-     "date": "2026-12-20",
-     "time": "20:45",
-     "home": "Atalanta",
-     "away": "Napoli",
-     "fair": [
-      0.3869,
-      0.2437,
-      0.3694
-     ],
-     "elo": [
-      0.3819,
-      0.2844,
-      0.3338
-     ],
-     "avg": [
-      2.45,
-      3.79,
-      2.56
-     ],
-     "best": [
-      2.5,
-      3.95,
-      2.7
-     ],
-     "books": [
-      "Svenska Spel",
-      "Svenska Spel",
-      "Svenska Spel"
-     ],
-     "pick": null,
-     "value": -0.0025,
-     "margin": 0.0623,
-     "book_sum": 1.0235,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "I1_20261220_Fiorentina_Bologna",
-     "date": "2026-12-20",
-     "time": "12:30",
-     "home": "Fiorentina",
-     "away": "Bologna",
-     "fair": [
-      0.4352,
-      0.2812,
-      0.2836
-     ],
-     "elo": [
-      0.2836,
-      0.2771,
-      0.4394
-     ],
-     "avg": [
-      2.2,
-      3.32,
-      3.3
-     ],
-     "best": [
-      2.28,
-      3.5,
-      3.35
-     ],
-     "books": [
-      "Nya Expekt",
-      "Nya Expekt",
-      "Nya Expekt"
-     ],
-     "pick": null,
-     "value": -0.0077,
-     "margin": 0.0591,
-     "book_sum": 1.0228,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2507,9 +1292,9 @@ window.ODDS = {
      "home": "Genoa",
      "away": "Udinese",
      "fair": [
-      0.423,
-      0.3039,
-      0.2731
+      0.4337,
+      0.3052,
+      0.2611
      ],
      "elo": [
       0.4852,
@@ -2517,24 +1302,24 @@ window.ODDS = {
       0.2394
      ],
      "avg": [
-      2.25,
+      2.21,
       3.08,
-      3.41
+      3.56
      ],
      "best": [
-      2.32,
-      3.25,
-      3.6
+      2.28,
+      3.2,
+      3.7
      ],
      "books": [
-      "Nordic Bet",
       "Nya Expekt",
-      "Nya Expekt"
+      "Nya Expekt",
+      "Nordic Bet"
      ],
      "pick": null,
-     "value": -0.0125,
-     "margin": 0.0611,
-     "book_sum": 1.0165,
+     "value": -0.0111,
+     "margin": 0.0592,
+     "book_sum": 1.0214,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2566,13 +1351,13 @@ window.ODDS = {
     {
      "id": "I1_20261220_Torino_Cagliari",
      "date": "2026-12-20",
-     "time": "15:00",
+     "time": "14:00",
      "home": "Torino",
      "away": "Cagliari",
      "fair": [
-      0.4762,
-      0.2891,
-      0.2347
+      0.483,
+      0.2868,
+      0.2302
      ],
      "elo": [
       0.4788,
@@ -2580,24 +1365,24 @@ window.ODDS = {
       0.2448
      ],
      "avg": [
-      2.01,
+      1.98,
       3.23,
-      3.93
+      3.97
      ],
      "best": [
-      2.08,
-      3.35,
-      3.95
+      null,
+      null,
+      null
      ],
      "books": [
-      "Nya Expekt",
-      "Nya Expekt",
-      "Nya Expekt"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": -0.0095,
-     "margin": 0.0612,
-     "book_sum": 1.0324,
+     "value": null,
+     "margin": 0.0665,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2629,13 +1414,13 @@ window.ODDS = {
     {
      "id": "I1_20261220_Venezia_Monza",
      "date": "2026-12-20",
-     "time": "15:00",
+     "time": "14:00",
      "home": "Venezia",
      "away": "Monza",
      "fair": [
-      0.418,
-      0.2778,
-      0.3041
+      0.4221,
+      0.2756,
+      0.3023
      ],
      "elo": [
       0.3681,
@@ -2643,24 +1428,24 @@ window.ODDS = {
       0.3476
      ],
      "avg": [
-      2.28,
+      2.25,
       3.36,
       3.08
      ],
      "best": [
-      2.33,
-      3.6,
-      3.15
+      null,
+      null,
+      null
      ],
      "books": [
-      "Nya Expekt",
-      "Nya Expekt",
-      "Nya Expekt"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": 0.0002,
-     "margin": 0.0609,
-     "book_sum": 1.0244,
+     "value": null,
+     "margin": 0.0667,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2690,7 +1475,7 @@ window.ODDS = {
      }
     }
    ],
-   "odds_at": "2026-12-19 16:00",
+   "odds_at": "2026-12-20 16:17",
    "track": {
     "n": 0,
     "clv": null,
@@ -2702,215 +1487,15 @@ window.ODDS = {
    "name": "Bundesliga",
    "matches": [
     {
-     "id": "D1_20261219_Augsburg_Paderborn",
-     "date": "2026-12-19",
-     "time": "14:30",
-     "home": "Augsburg",
-     "away": "Paderborn",
-     "fair": [
-      0.5967,
-      0.2038,
-      0.1995
-     ],
-     "elo": [
-      0.5995,
-      0.2388,
-      0.1616
-     ],
-     "avg": [
-      1.62,
-      4.42,
-      4.51
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.0653,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "D1_20261219_Elversberg_Hamburg",
-     "date": "2026-12-19",
-     "time": "14:30",
-     "home": "Elversberg",
-     "away": "Hamburg",
-     "fair": [
-      0.5502,
-      0.2264,
-      0.2234
-     ],
-     "elo": [
-      0.5014,
-      0.2588,
-      0.2397
-     ],
-     "avg": [
-      1.75,
-      4.02,
-      4.07
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.0659,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "D1_20261219_Leverkusen_Ein Frankfurt",
-     "date": "2026-12-19",
-     "time": "14:30",
-     "home": "Leverkusen",
-     "away": "Ein Frankfurt",
-     "fair": [
-      0.6688,
-      0.1668,
-      0.1644
-     ],
-     "elo": [
-      0.5905,
-      0.2412,
-      0.1683
-     ],
-     "avg": [
-      1.45,
-      5.23,
-      5.3
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.0695,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "D1_20261219_Mainz_FC Koln",
-     "date": "2026-12-19",
-     "time": "14:30",
-     "home": "Mainz",
-     "away": "FC Koln",
-     "fair": [
-      0.4853,
-      0.2443,
-      0.2704
-     ],
-     "elo": [
-      0.4843,
-      0.261,
-      0.2547
-     ],
-     "avg": [
-      1.97,
-      3.75,
-      3.41
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.0675,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "D1_20261219_RB Leipzig_Dortmund",
-     "date": "2026-12-19",
-     "time": "18:30",
-     "home": "RB Leipzig",
-     "away": "Dortmund",
-     "fair": [
-      0.5307,
-      0.2081,
-      0.2612
-     ],
-     "elo": [
-      0.3026,
-      0.258,
-      0.4394
-     ],
-     "avg": [
-      1.82,
-      4.38,
-      3.54
-     ],
-     "best": [
-      1.88,
-      4.8,
-      3.65
-     ],
-     "books": [
-      "CampoBet",
-      "Unibet",
-      "Unibet"
-     ],
-     "pick": null,
-     "value": -0.0011,
-     "margin": 0.0612,
-     "book_sum": 1.0142,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
      "id": "D1_20261220_Freiburg_Stuttgart",
      "date": "2026-12-20",
-     "time": "15:30",
+     "time": "14:30",
      "home": "Freiburg",
      "away": "Stuttgart",
      "fair": [
-      0.4854,
-      0.2496,
-      0.265
+      0.504,
+      0.2398,
+      0.2563
      ],
      "elo": [
       0.4652,
@@ -2918,24 +1503,24 @@ window.ODDS = {
       0.2719
      ],
      "avg": [
-      1.98,
-      3.7,
-      3.5
+      1.9,
+      3.81,
+      3.58
      ],
      "best": [
-      2.05,
-      4.0,
-      3.7
+      null,
+      null,
+      null
      ],
      "books": [
-      "CampoBet",
-      "ATG",
-      "ATG"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": -0.0016,
-     "margin": 0.0626,
-     "book_sum": 1.0081,
+     "value": null,
+     "margin": 0.0681,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2948,9 +1533,9 @@ window.ODDS = {
      "home": "Schalke 04",
      "away": "M'gladbach",
      "fair": [
-      0.4471,
-      0.2487,
-      0.3043
+      0.4115,
+      0.2579,
+      0.3306
      ],
      "elo": [
       0.4331,
@@ -2958,14 +1543,14 @@ window.ODDS = {
       0.3019
      ],
      "avg": [
-      2.13,
-      3.71,
-      3.07
+      2.32,
+      3.61,
+      2.85
      ],
      "best": [
-      2.21,
-      3.85,
-      3.25
+      2.44,
+      3.8,
+      3.05
      ],
      "books": [
       "Hajper",
@@ -2973,9 +1558,9 @@ window.ODDS = {
       "Unibet"
      ],
      "pick": null,
-     "value": -0.0112,
-     "margin": 0.0639,
-     "book_sum": 1.0199,
+     "value": 0.0082,
+     "margin": 0.0597,
+     "book_sum": 1.0009,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -3011,9 +1596,9 @@ window.ODDS = {
      "home": "Union Berlin",
      "away": "Hoffenheim",
      "fair": [
-      0.238,
-      0.2184,
-      0.5435
+      0.2332,
+      0.2202,
+      0.5465
      ],
      "elo": [
       0.2862,
@@ -3021,31 +1606,31 @@ window.ODDS = {
       0.4586
      ],
      "avg": [
-      3.85,
-      4.17,
+      3.94,
+      4.16,
       1.77
      ],
      "best": [
-      4.1,
-      4.33,
+      4.2,
+      4.4,
       1.82
      ],
      "books": [
       "Unibet",
-      "CampoBet",
-      "Hajper"
+      "Hajper",
+      "Unibet"
      ],
      "pick": null,
-     "value": -0.0108,
-     "margin": 0.0643,
-     "book_sum": 1.0243,
+     "value": -0.0053,
+     "margin": 0.0609,
+     "book_sum": 1.0148,
      "arb": false,
      "check": false,
      "stake": 0.0,
      "ou": null
     }
    ],
-   "odds_at": "2026-12-19 16:00",
+   "odds_at": "2026-12-20 16:17",
    "track": {
     "n": 0,
     "clv": null,
@@ -3068,141 +1653,15 @@ window.ODDS = {
    "name": "Primeira Liga",
    "matches": [
     {
-     "id": "P1_20261219_Alverca_Gil Vicente",
-     "date": "2026-12-19",
-     "time": "19:00",
-     "home": "Alverca",
-     "away": "Gil Vicente",
-     "fair": [
-      0.399,
-      0.2937,
-      0.3073
-     ],
-     "elo": [
-      0.3994,
-      0.2805,
-      0.3201
-     ],
-     "avg": [
-      2.34,
-      3.1,
-      2.97
-     ],
-     "best": [
-      2.4,
-      3.2,
-      3.1
-     ],
-     "books": [
-      "ATG",
-      "Hajper",
-      "Betinia"
-     ],
-     "pick": null,
-     "value": -0.0424,
-     "margin": 0.087,
-     "book_sum": 1.0517,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.4299,
-       0.5701
-      ],
-      "avg": [
-       2.12,
-       1.65
-      ],
-      "best": [
-       2.18,
-       1.7
-      ],
-      "books": [
-       "ATG",
-       "Betsson"
-      ],
-      "pick": null,
-      "value": -0.0308,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 12,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "P1_20261219_Arouca_Casa Pia",
-     "date": "2026-12-19",
-     "time": "21:30",
-     "home": "Arouca",
-     "away": "Casa Pia",
-     "fair": [
-      0.4608,
-      0.2824,
-      0.2568
-     ],
-     "elo": [
-      0.6192,
-      0.2344,
-      0.1463
-     ],
-     "avg": [
-      2.04,
-      3.21,
-      3.51
-     ],
-     "best": [
-      2.15,
-      3.35,
-      3.75
-     ],
-     "books": [
-      "Hajper",
-      "ATG",
-      "ATG"
-     ],
-     "pick": null,
-     "value": -0.0094,
-     "margin": 0.0853,
-     "book_sum": 1.0303,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.4592,
-       0.5408
-      ],
-      "avg": [
-       2.0,
-       1.73
-      ],
-      "best": [
-       2.12,
-       1.8
-      ],
-      "books": [
-       "Betsson",
-       "ATG"
-      ],
-      "pick": null,
-      "value": -0.0265,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 12,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
      "id": "P1_20261220_Estrela_Maritimo",
      "date": "2026-12-20",
      "time": "19:00",
      "home": "Estrela",
      "away": "Maritimo",
      "fair": [
-      0.4833,
-      0.2695,
-      0.2472
+      0.4583,
+      0.2806,
+      0.2611
      ],
      "elo": [
       0.5231,
@@ -3210,14 +1669,14 @@ window.ODDS = {
       0.2149
      ],
      "avg": [
-      1.95,
-      3.33,
-      3.61
+      2.05,
+      3.23,
+      3.45
      ],
      "best": [
-      2.0,
+      2.17,
       3.4,
-      3.8
+      3.75
      ],
      "books": [
       "CampoBet",
@@ -3225,9 +1684,9 @@ window.ODDS = {
       "ATG"
      ],
      "pick": null,
-     "value": -0.0334,
-     "margin": 0.0905,
-     "book_sum": 1.0573,
+     "value": -0.0056,
+     "margin": 0.0863,
+     "book_sum": 1.0216,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -3263,9 +1722,9 @@ window.ODDS = {
      "home": "Nacional",
      "away": "Moreirense",
      "fair": [
-      0.3788,
-      0.3055,
-      0.3157
+      0.3936,
+      0.3064,
+      0.3
      ],
      "elo": [
       0.4,
@@ -3273,24 +1732,24 @@ window.ODDS = {
       0.3195
      ],
      "avg": [
-      2.45,
+      2.37,
       2.98,
-      2.89
+      3.04
      ],
      "best": [
-      2.62,
-      3.15,
-      3.0
+      2.5,
+      3.1,
+      3.1
      ],
      "books": [
       "Betinia",
       "Svenska Spel",
-      "Svenska Spel"
+      "Betinia"
      ],
      "pick": null,
-     "value": -0.0076,
-     "margin": 0.0898,
-     "book_sum": 1.0325,
+     "value": -0.016,
+     "margin": 0.0869,
+     "book_sum": 1.0452,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -3326,9 +1785,9 @@ window.ODDS = {
      "home": "Santa Clara",
      "away": "Guimaraes",
      "fair": [
-      0.3946,
-      0.2889,
-      0.3165
+      0.3764,
+      0.2957,
+      0.3279
      ],
      "elo": [
       0.5237,
@@ -3336,24 +1795,24 @@ window.ODDS = {
       0.2145
      ],
      "avg": [
-      2.35,
-      3.14,
-      2.88
+      2.47,
+      3.08,
+      2.8
      ],
      "best": [
-      2.43,
-      3.25,
+      2.62,
+      3.2,
       2.95
      ],
      "books": [
+      "Nordic Bet",
       "ATG",
-      "Hajper",
       "ATG"
      ],
      "pick": null,
-     "value": -0.0412,
-     "margin": 0.0899,
-     "book_sum": 1.0582,
+     "value": -0.0138,
+     "margin": 0.086,
+     "book_sum": 1.0332,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -3389,9 +1848,9 @@ window.ODDS = {
      "home": "Famalicao",
      "away": "Porto",
      "fair": [
-      0.1195,
-      0.2016,
-      0.6789
+      0.1143,
+      0.1973,
+      0.6884
      ],
      "elo": [
       0.1225,
@@ -3399,24 +1858,24 @@ window.ODDS = {
       0.6531
      ],
      "avg": [
-      6.74,
-      4.21,
-      1.42
+      7.06,
+      4.32,
+      1.4
      ],
      "best": [
-      7.5,
-      4.4,
+      8.0,
+      4.5,
       1.44
      ],
      "books": [
       "Svenska Spel",
-      "Hajper",
+      "CampoBet",
       "Mr Green"
      ],
      "pick": null,
-     "value": -0.0224,
-     "margin": 0.0919,
-     "book_sum": 1.0551,
+     "value": -0.0087,
+     "margin": 0.0875,
+     "book_sum": 1.0417,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -3452,9 +1911,9 @@ window.ODDS = {
      "home": "Rio Ave",
      "away": "Benfica",
      "fair": [
-      0.0348,
-      0.0753,
-      0.8899
+      0.0342,
+      0.0736,
+      0.8922
      ],
      "elo": [
       0.0478,
@@ -3462,24 +1921,24 @@ window.ODDS = {
       0.7963
      ],
      "avg": [
-      16.38,
-      8.61,
+      16.75,
+      8.84,
       1.1
      ],
      "best": [
       20.0,
       9.5,
-      1.13
+      1.12
      ],
      "books": [
       "Betsson",
       "888sport",
-      "ATG"
+      "Hajper"
      ],
      "pick": null,
-     "value": 0.0056,
-     "margin": 0.0846,
-     "book_sum": 1.0402,
+     "value": -0.0008,
+     "margin": 0.082,
+     "book_sum": 1.0481,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -3492,8 +1951,8 @@ window.ODDS = {
      "home": "Sp Braga",
      "away": "Academico Viseu",
      "fair": [
-      0.7027,
-      0.186,
+      0.7024,
+      0.1862,
       0.1113
      ],
      "elo": [
@@ -3504,7 +1963,7 @@ window.ODDS = {
      "avg": [
       1.37,
       4.52,
-      7.16
+      7.17
      ],
      "best": [
       1.4,
@@ -3517,8 +1976,8 @@ window.ODDS = {
       "ATG"
      ],
      "pick": null,
-     "value": -0.0162,
-     "margin": 0.0901,
+     "value": -0.0166,
+     "margin": 0.089,
      "book_sum": 1.0498,
      "arb": false,
      "check": false,
@@ -3555,9 +2014,9 @@ window.ODDS = {
      "home": "Sp Lisbon",
      "away": "Estoril",
      "fair": [
-      0.8437,
-      0.1007,
-      0.0556
+      0.8431,
+      0.1011,
+      0.0557
      ],
      "elo": [
       0.8525,
@@ -3567,7 +2026,7 @@ window.ODDS = {
      "avg": [
       1.16,
       7.25,
-      12.1
+      12.14
      ],
      "best": [
       1.18,
@@ -3580,8 +2039,8 @@ window.ODDS = {
       "ATG"
      ],
      "pick": null,
-     "value": -0.0045,
-     "margin": 0.0841,
+     "value": -0.0051,
+     "margin": 0.083,
      "book_sum": 1.0522,
      "arb": false,
      "check": false,
@@ -3589,7 +2048,7 @@ window.ODDS = {
      "ou": null
     }
    ],
-   "odds_at": "2026-12-19 16:00",
+   "odds_at": "2026-12-20 16:17",
    "track": {
     "n": 0,
     "clv": null,
@@ -3601,158 +2060,15 @@ window.ODDS = {
    "name": "Eredivisie",
    "matches": [
     {
-     "id": "N1_20261219_Excelsior_AZ Alkmaar",
-     "date": "2026-12-19",
-     "time": "16:30",
-     "home": "Excelsior",
-     "away": "AZ Alkmaar",
-     "fair": [
-      0.246,
-      0.246,
-      0.508
-     ],
-     "elo": [
-      0.291,
-      0.2671,
-      0.4419
-     ],
-     "avg": [
-      3.68,
-      3.68,
-      1.88
-     ],
-     "best": [
-      4.2,
-      3.9,
-      1.98
-     ],
-     "books": [
-      "ATG",
-      "Hajper",
-      "Nordic Bet"
-     ],
-     "pick": "H",
-     "value": 0.0332,
-     "margin": 0.0758,
-     "book_sum": 0.9996,
-     "arb": true,
-     "check": false,
-     "stake": 0.0026,
-     "ou": null
-    },
-    {
-     "id": "N1_20261219_For Sittard_Sparta Rotterdam",
-     "date": "2026-12-19",
-     "time": "18:45",
-     "home": "For Sittard",
-     "away": "Sparta Rotterdam",
-     "fair": [
-      0.3616,
-      0.2714,
-      0.367
-     ],
-     "elo": [
-      0.5444,
-      0.2482,
-      0.2074
-     ],
-     "avg": [
-      2.58,
-      3.36,
-      2.54
-     ],
-     "best": [
-      2.7,
-      3.5,
-      2.65
-     ],
-     "books": [
-      "Svenska Spel",
-      "Svenska Spel",
-      "Svenska Spel"
-     ],
-     "pick": null,
-     "value": -0.0236,
-     "margin": 0.079,
-     "book_sum": 1.0334,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.6054,
-       0.3946
-      ],
-      "avg": [
-       1.57,
-       2.3
-      ],
-      "best": [
-       1.61,
-       2.4
-      ],
-      "books": [
-       "Nordic Bet",
-       "Svenska Spel"
-      ],
-      "pick": null,
-      "value": -0.0253,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 11,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "N1_20261219_Utrecht_Heerenveen",
-     "date": "2026-12-19",
-     "time": "21:00",
-     "home": "Utrecht",
-     "away": "Heerenveen",
-     "fair": [
-      0.3367,
-      0.2559,
-      0.4075
-     ],
-     "elo": [
-      0.3077,
-      0.2687,
-      0.4235
-     ],
-     "avg": [
-      2.76,
-      3.56,
-      2.31
-     ],
-     "best": [
-      2.95,
-      3.75,
-      2.42
-     ],
-     "books": [
-      "ATG",
-      "ATG",
-      "Nordic Bet"
-     ],
-     "pick": null,
-     "value": -0.0068,
-     "margin": 0.0769,
-     "book_sum": 1.0189,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
      "id": "N1_20261220_Cambuur_Groningen",
      "date": "2026-12-20",
-     "time": "14:30",
+     "time": "13:30",
      "home": "Cambuur",
      "away": "Groningen",
      "fair": [
-      0.3667,
-      0.2449,
-      0.3884
+      0.3715,
+      0.2405,
+      0.3881
      ],
      "elo": [
       0.3272,
@@ -3760,221 +2076,9 @@ window.ODDS = {
       0.4028
      ],
      "avg": [
-      2.54,
-      3.69,
-      2.4
-     ],
-     "best": [
-      2.7,
-      3.95,
-      2.52
-     ],
-     "books": [
-      "ATG",
-      "ATG",
-      "Nordic Bet"
-     ],
-     "pick": null,
-     "value": -0.01,
-     "margin": 0.081,
-     "book_sum": 1.0204,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "N1_20261220_Feyenoord_Twente",
-     "date": "2026-12-20",
-     "time": "14:30",
-     "home": "Feyenoord",
-     "away": "Twente",
-     "fair": [
-      0.4442,
-      0.238,
-      0.3178
-     ],
-     "elo": [
-      0.4132,
-      0.2689,
-      0.3179
-     ],
-     "avg": [
-      2.12,
-      3.79,
-      2.9
-     ],
-     "best": [
-      2.28,
-      3.95,
-      3.05
-     ],
-     "books": [
-      "ATG",
-      "ATG",
-      "ATG"
-     ],
-     "pick": "H",
-     "value": 0.0128,
-     "margin": 0.079,
-     "book_sum": 1.0196,
-     "arb": false,
-     "check": false,
-     "stake": 0.0025,
-     "ou": null
-    },
-    {
-     "id": "N1_20261220_Go Ahead Eagles_Ajax",
-     "date": "2026-12-20",
-     "time": "16:45",
-     "home": "Go Ahead Eagles",
-     "away": "Ajax",
-     "fair": [
-      0.195,
-      0.2035,
-      0.6015
-     ],
-     "elo": [
-      0.1729,
-      0.2388,
-      0.5883
-     ],
-     "avg": [
-      4.51,
-      4.33,
-      1.6
-     ],
-     "best": [
-      5.0,
-      4.6,
-      1.65
-     ],
-     "books": [
-      "ATG",
-      "ATG",
-      "ATG"
-     ],
-     "pick": null,
-     "value": -0.0075,
-     "margin": 0.0789,
-     "book_sum": 1.0235,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "N1_20261220_Nijmegen_Den Haag",
-     "date": "2026-12-20",
-     "time": "12:15",
-     "home": "Nijmegen",
-     "away": "Den Haag",
-     "fair": [
-      0.6751,
-      0.1804,
-      0.1445
-     ],
-     "elo": [
-      0.721,
-      0.188,
-      0.0911
-     ],
-     "avg": [
-      1.43,
-      4.78,
-      5.86
-     ],
-     "best": [
-      1.47,
-      5.3,
-      6.75
-     ],
-     "books": [
-      "Hajper",
-      "ATG",
-      "ATG"
-     ],
-     "pick": null,
-     "value": -0.0076,
-     "margin": 0.078,
-     "book_sum": 1.0171,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "N1_20261220_PSV Eindhoven_Zwolle",
-     "date": "2026-12-20",
-     "time": "20:00",
-     "home": "PSV Eindhoven",
-     "away": "Zwolle",
-     "fair": [
-      0.8864,
-      0.0719,
-      0.0417
-     ],
-     "elo": [
-      0.8335,
-      0.1289,
-      0.0375
-     ],
-     "avg": [
-      1.11,
-      9.58,
-      15.28
-     ],
-     "best": [
-      1.13,
-      11.5,
-      19.0
-     ],
-     "books": [
-      "Svenska Spel",
-      "Svenska Spel",
-      "Svenska Spel"
-     ],
-     "pick": null,
-     "value": 0.0017,
-     "margin": 0.0715,
-     "book_sum": 1.0245,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    }
-   ],
-   "odds_at": "2026-12-19 16:00",
-   "track": {
-    "n": 0,
-    "clv": null,
-    "roi": null
-   }
-  },
-  {
-   "code": "B1",
-   "name": "Pro League",
-   "matches": [
-    {
-     "id": "B1_20261219_Beveren_Mechelen",
-     "date": "2026-12-19",
-     "time": "15:00",
-     "home": "Beveren",
-     "away": "Mechelen",
-     "fair": [
-      0.4965,
-      0.2457,
-      0.2578
-     ],
-     "elo": [
-      0.4601,
-      0.2582,
-      0.2817
-     ],
-     "avg": [
-      1.91,
-      3.66,
-      3.5
+      2.51,
+      3.76,
+      2.41
      ],
      "best": [
       null,
@@ -3988,235 +2092,195 @@ window.ODDS = {
      ],
      "pick": null,
      "value": null,
-     "margin": 0.0825,
+     "margin": 0.0793,
      "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5754,
-       0.4246
-      ],
-      "avg": [
-       1.65,
-       2.16
-      ],
-      "best": [
-       1.66,
-       2.17
-      ],
-      "books": [
-       "Unibet",
-       "Unibet"
-      ],
-      "pick": null,
-      "value": -0.0448,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 11,
-      "fetched": "2026-12-18 14:40"
-     }
+     "ou": null
     },
     {
-     "id": "B1_20261219_Cercle Brugge_Waregem",
-     "date": "2026-12-19",
-     "time": "18:15",
-     "home": "Cercle Brugge",
-     "away": "Waregem",
+     "id": "N1_20261220_Feyenoord_Twente",
+     "date": "2026-12-20",
+     "time": "13:30",
+     "home": "Feyenoord",
+     "away": "Twente",
      "fair": [
-      0.362,
-      0.2629,
-      0.3751
+      0.4466,
+      0.2355,
+      0.3179
      ],
      "elo": [
-      0.413,
-      0.2634,
-      0.3237
+      0.4132,
+      0.2689,
+      0.3179
      ],
      "avg": [
-      2.57,
-      3.45,
-      2.48
+      2.12,
+      3.85,
+      2.91
      ],
      "best": [
-      2.65,
-      3.6,
-      2.7
+      null,
+      null,
+      null
      ],
      "books": [
-      "Nordic Bet",
+      null,
+      null,
+      null
+     ],
+     "pick": null,
+     "value": null,
+     "margin": 0.0751,
+     "book_sum": null,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": null
+    },
+    {
+     "id": "N1_20261220_Go Ahead Eagles_Ajax",
+     "date": "2026-12-20",
+     "time": "16:45",
+     "home": "Go Ahead Eagles",
+     "away": "Ajax",
+     "fair": [
+      0.1868,
+      0.1984,
+      0.6148
+     ],
+     "elo": [
+      0.1729,
+      0.2388,
+      0.5883
+     ],
+     "avg": [
+      4.7,
+      4.44,
+      1.57
+     ],
+     "best": [
+      5.3,
+      5.0,
+      1.6
+     ],
+     "books": [
       "ATG",
-      "ATG"
+      "ATG",
+      "Betinia"
      ],
-     "pick": "A",
-     "value": 0.0128,
-     "margin": 0.0821,
-     "book_sum": 1.0255,
+     "pick": null,
+     "value": -0.0082,
+     "margin": 0.0765,
+     "book_sum": 1.0137,
      "arb": false,
      "check": false,
-     "stake": 0.0019,
-     "ou": {
-      "fair": [
-       0.5569,
-       0.4431
-      ],
-      "avg": [
-       1.69,
-       2.08
-      ],
-      "best": [
-       1.72,
-       2.12
-      ],
-      "books": [
-       "Nordic Bet",
-       "ATG"
-      ],
-      "pick": null,
-      "value": -0.0421,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 12,
-      "fetched": "2026-12-18 14:40"
-     }
+     "stake": 0.0,
+     "ou": null
     },
     {
-     "id": "B1_20261219_Charleroi_Genk",
-     "date": "2026-12-19",
-     "time": "20:45",
-     "home": "Charleroi",
-     "away": "Genk",
+     "id": "N1_20261220_Nijmegen_Den Haag",
+     "date": "2026-12-20",
+     "time": "11:15",
+     "home": "Nijmegen",
+     "away": "Den Haag",
      "fair": [
-      0.4139,
-      0.2608,
-      0.3253
+      0.6668,
+      0.1816,
+      0.1516
      ],
      "elo": [
-      0.4671,
-      0.2572,
-      0.2757
+      0.721,
+      0.188,
+      0.0911
      ],
      "avg": [
-      2.27,
-      3.48,
-      2.83
+      1.45,
+      4.78,
+      5.64
      ],
      "best": [
-      2.4,
-      3.65,
-      2.95
+      null,
+      null,
+      null
+     ],
+     "books": [
+      null,
+      null,
+      null
+     ],
+     "pick": null,
+     "value": null,
+     "margin": 0.0762,
+     "book_sum": null,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": null
+    },
+    {
+     "id": "N1_20261220_PSV Eindhoven_Zwolle",
+     "date": "2026-12-20",
+     "time": "20:00",
+     "home": "PSV Eindhoven",
+     "away": "Zwolle",
+     "fair": [
+      0.903,
+      0.0631,
+      0.0338
+     ],
+     "elo": [
+      0.8335,
+      0.1289,
+      0.0375
+     ],
+     "avg": [
+      1.09,
+      10.58,
+      18.02
+     ],
+     "best": [
+      1.12,
+      12.5,
+      25.0
      ],
      "books": [
       "Svenska Spel",
       "Svenska Spel",
-      "Svenska Spel"
+      "Nordic Bet"
      ],
-     "pick": null,
-     "value": -0.0066,
-     "margin": 0.0824,
-     "book_sum": 1.0296,
+     "pick": "H",
+     "value": 0.0114,
+     "margin": 0.0666,
+     "book_sum": 1.0129,
      "arb": false,
      "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.575,
-       0.425
-      ],
-      "avg": [
-       1.65,
-       2.16
-      ],
-      "best": [
-       1.68,
-       2.2
-      ],
-      "books": [
-       "Betsson",
-       "Unibet"
-      ],
-      "pick": null,
-      "value": -0.034,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 11,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "B1_20261219_Lommel SK_RAAL La Louviere",
-     "date": "2026-12-19",
-     "time": "20:45",
-     "home": "Lommel SK",
-     "away": "RAAL La Louviere",
-     "fair": [
-      0.3771,
-      0.2716,
-      0.3513
-     ],
-     "elo": [
-      0.5172,
-      0.2483,
-      0.2345
-     ],
-     "avg": [
-      2.47,
-      3.35,
-      2.64
-     ],
-     "best": [
-      2.55,
-      3.55,
-      2.8
-     ],
-     "books": [
-      "Svenska Spel",
-      "Svenska Spel",
-      "Svenska Spel"
-     ],
-     "pick": null,
-     "value": -0.0163,
-     "margin": 0.082,
-     "book_sum": 1.031,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5283,
-       0.4717
-      ],
-      "avg": [
-       1.78,
-       1.97
-      ],
-      "best": [
-       1.81,
-       2.0
-      ],
-      "books": [
-       "Betsson",
-       "Unibet"
-      ],
-      "pick": null,
-      "value": -0.0438,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 15,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
+     "stake": 0.02,
+     "ou": null
+    }
+   ],
+   "odds_at": "2026-12-20 16:17",
+   "track": {
+    "n": 0,
+    "clv": null,
+    "roi": null
+   }
+  },
+  {
+   "code": "B1",
+   "name": "Pro League",
+   "matches": [
     {
      "id": "B1_20261220_St Truiden_Kortrijk",
      "date": "2026-12-20",
-     "time": "16:00",
+     "time": "15:00",
      "home": "St Truiden",
      "away": "Kortrijk",
      "fair": [
-      0.6944,
-      0.1747,
-      0.1309
+      0.6957,
+      0.1724,
+      0.1318
      ],
      "elo": [
       0.6543,
@@ -4225,23 +2289,23 @@ window.ODDS = {
      ],
      "avg": [
       1.39,
-      4.83,
-      6.27
+      4.93,
+      6.29
      ],
      "best": [
-      1.44,
-      5.0,
-      7.2
+      null,
+      null,
+      null
      ],
      "books": [
-      "Svenska Spel",
-      "Svenska Spel",
-      "Nordic Bet"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": -0.0001,
-     "margin": 0.0859,
-     "book_sum": 1.0333,
+     "value": null,
+     "margin": 0.0812,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -4254,9 +2318,9 @@ window.ODDS = {
      "home": "St. Gilloise",
      "away": "Club Brugge",
      "fair": [
-      0.4371,
-      0.2459,
-      0.317
+      0.4397,
+      0.2447,
+      0.3156
      ],
      "elo": [
       0.4815,
@@ -4264,24 +2328,24 @@ window.ODDS = {
       0.2635
      ],
      "avg": [
-      2.15,
-      3.65,
-      2.88
+      2.14,
+      3.67,
+      2.9
      ],
      "best": [
       2.28,
       3.85,
-      3.0
+      3.05
      ],
      "books": [
       "ATG",
       "ATG",
-      "ATG"
+      "Nordic Bet"
      ],
      "pick": null,
-     "value": -0.0033,
-     "margin": 0.087,
-     "book_sum": 1.0317,
+     "value": 0.0024,
+     "margin": 0.0841,
+     "book_sum": 1.0262,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -4313,13 +2377,13 @@ window.ODDS = {
     {
      "id": "B1_20261220_Standard_Anderlecht",
      "date": "2026-12-20",
-     "time": "13:30",
+     "time": "12:30",
      "home": "Standard",
      "away": "Anderlecht",
      "fair": [
-      0.2782,
-      0.2594,
-      0.4624
+      0.2878,
+      0.2563,
+      0.4559
      ],
      "elo": [
       0.3572,
@@ -4327,24 +2391,24 @@ window.ODDS = {
       0.377
      ],
      "avg": [
-      3.26,
-      3.48,
-      2.04
+      3.17,
+      3.53,
+      2.07
      ],
      "best": [
-      3.4,
-      3.7,
-      2.17
+      null,
+      null,
+      null
      ],
      "books": [
-      "Betinia",
-      "ATG",
-      "ATG"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": 0.0034,
-     "margin": 0.0848,
-     "book_sum": 1.0252,
+     "value": null,
+     "margin": 0.0818,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -4380,9 +2444,9 @@ window.ODDS = {
      "home": "Westerlo",
      "away": "Gent",
      "fair": [
-      0.3166,
-      0.2632,
-      0.4202
+      0.3191,
+      0.2615,
+      0.4194
      ],
      "elo": [
       0.3011,
@@ -4390,9 +2454,9 @@ window.ODDS = {
       0.4352
      ],
      "avg": [
-      2.89,
-      3.43,
-      2.23
+      2.88,
+      3.47,
+      2.24
      ],
      "best": [
       3.05,
@@ -4405,8 +2469,8 @@ window.ODDS = {
       "Nordic Bet"
      ],
      "pick": null,
-     "value": -0.0263,
-     "margin": 0.0868,
+     "value": -0.0269,
+     "margin": 0.0819,
      "book_sum": 1.0329,
      "arb": false,
      "check": false,
@@ -4443,9 +2507,9 @@ window.ODDS = {
      "home": "Club Brugge",
      "away": "Charleroi",
      "fair": [
-      0.7048,
-      0.1728,
-      0.1224
+      0.7074,
+      0.1672,
+      0.1254
      ],
      "elo": [
       0.6622,
@@ -4454,13 +2518,13 @@ window.ODDS = {
      ],
      "avg": [
       1.37,
-      4.91,
-      6.71
+      5.03,
+      6.53
      ],
      "best": [
-      1.42,
-      5.25,
-      7.5
+      1.41,
+      5.4,
+      7.0
      ],
      "books": [
       "ATG",
@@ -4468,16 +2532,256 @@ window.ODDS = {
       "ATG"
      ],
      "pick": null,
-     "value": 0.0008,
-     "margin": 0.0813,
-     "book_sum": 1.028,
+     "value": -0.0025,
+     "margin": 0.0836,
+     "book_sum": 1.0373,
      "arb": false,
      "check": false,
      "stake": 0.0,
      "ou": null
+    },
+    {
+     "id": "B1_20261226_Kortrijk_Cercle Brugge",
+     "date": "2026-12-26",
+     "time": "16:00",
+     "home": "Kortrijk",
+     "away": "Cercle Brugge",
+     "fair": [
+      0.387,
+      0.2609,
+      0.3521
+     ],
+     "elo": [
+      0.3201,
+      0.265,
+      0.4149
+     ],
+     "avg": [
+      2.38,
+      3.42,
+      2.6
+     ],
+     "best": [
+      2.55,
+      3.6,
+      2.75
+     ],
+     "books": [
+      "ATG",
+      "ATG",
+      "ATG"
+     ],
+     "pick": null,
+     "value": -0.0132,
+     "margin": 0.0977,
+     "book_sum": 1.0336,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": null
+    },
+    {
+     "id": "B1_20261226_Oud-Heverlee Leuven_Westerlo",
+     "date": "2026-12-26",
+     "time": "18:15",
+     "home": "Oud-Heverlee Leuven",
+     "away": "Westerlo",
+     "fair": [
+      0.4202,
+      0.2478,
+      0.332
+     ],
+     "elo": [
+      0.4455,
+      0.2601,
+      0.2944
+     ],
+     "avg": [
+      2.23,
+      3.64,
+      2.77
+     ],
+     "best": [
+      2.33,
+      3.85,
+      2.9
+     ],
+     "books": [
+      "Svenska Spel",
+      "Svenska Spel",
+      "Svenska Spel"
+     ],
+     "pick": null,
+     "value": -0.0208,
+     "margin": 0.0835,
+     "book_sum": 1.0338,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": null
+    },
+    {
+     "id": "B1_20261226_RAAL La Louviere_Beveren",
+     "date": "2026-12-26",
+     "time": "20:45",
+     "home": "RAAL La Louviere",
+     "away": "Beveren",
+     "fair": [
+      0.3496,
+      0.2714,
+      0.3789
+     ],
+     "elo": [
+      0.3866,
+      0.265,
+      0.3484
+     ],
+     "avg": [
+      2.62,
+      3.31,
+      2.44
+     ],
+     "best": [
+      2.78,
+      3.45,
+      2.75
+     ],
+     "books": [
+      "Nordic Bet",
+      "ATG",
+      "ATG"
+     ],
+     "pick": "A",
+     "value": 0.0421,
+     "margin": 0.0931,
+     "book_sum": 1.0132,
+     "arb": false,
+     "check": false,
+     "stake": 0.006,
+     "ou": null
+    },
+    {
+     "id": "B1_20261226_Standard_St. Gilloise",
+     "date": "2026-12-26",
+     "time": "20:45",
+     "home": "Standard",
+     "away": "St. Gilloise",
+     "fair": [
+      0.1525,
+      0.2104,
+      0.6371
+     ],
+     "elo": [
+      0.1651,
+      0.2336,
+      0.6013
+     ],
+     "avg": [
+      5.55,
+      4.14,
+      1.51
+     ],
+     "best": [
+      6.0,
+      4.4,
+      1.56
+     ],
+     "books": [
+      "ATG",
+      "ATG",
+      "ATG"
+     ],
+     "pick": null,
+     "value": -0.0061,
+     "margin": 0.085,
+     "book_sum": 1.035,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": null
+    },
+    {
+     "id": "B1_20261227_Anderlecht_St Truiden",
+     "date": "2026-12-27",
+     "time": "13:30",
+     "home": "Anderlecht",
+     "away": "St Truiden",
+     "fair": [
+      0.5212,
+      0.2338,
+      0.245
+     ],
+     "elo": [
+      0.5307,
+      0.2454,
+      0.2239
+     ],
+     "avg": [
+      1.81,
+      3.74,
+      3.59
+     ],
+     "best": [
+      1.92,
+      4.0,
+      4.0
+     ],
+     "books": [
+      "Nordic Bet",
+      "ATG",
+      "ATG"
+     ],
+     "pick": null,
+     "value": 0.0007,
+     "margin": 0.0996,
+     "book_sum": 1.0208,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": null
+    },
+    {
+     "id": "B1_20261227_Genk_Lommel SK",
+     "date": "2026-12-27",
+     "time": "16:00",
+     "home": "Genk",
+     "away": "Lommel SK",
+     "fair": [
+      0.7467,
+      0.1508,
+      0.1025
+     ],
+     "elo": [
+      0.5562,
+      0.2394,
+      0.2043
+     ],
+     "avg": [
+      1.29,
+      5.31,
+      7.46
+     ],
+     "best": [
+      1.36,
+      6.1,
+      9.5
+     ],
+     "books": [
+      "Hajper",
+      "ATG",
+      "ATG"
+     ],
+     "pick": "H",
+     "value": 0.0155,
+     "margin": 0.0951,
+     "book_sum": 1.0045,
+     "arb": false,
+     "check": false,
+     "stake": 0.0108,
+     "ou": null
     }
    ],
-   "odds_at": "2026-12-19 16:00",
+   "odds_at": "2026-12-20 16:17",
    "track": {
     "n": 0,
     "clv": null,
@@ -4489,181 +2793,15 @@ window.ODDS = {
    "name": "Süper Lig",
    "matches": [
     {
-     "id": "T1_20261219_Buyuksehyr_Erzurumspor",
-     "date": "2026-12-19",
-     "time": "13:00",
-     "home": "Buyuksehyr",
-     "away": "Erzurumspor",
-     "fair": [
-      0.6184,
-      0.214,
-      0.1676
-     ],
-     "elo": [
-      0.6806,
-      0.2143,
-      0.1051
-     ],
-     "avg": [
-      1.55,
-      4.08,
-      5.1
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.0863,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5737,
-       0.4263
-      ],
-      "avg": [
-       1.64,
-       2.14
-      ],
-      "best": [
-       1.68,
-       2.22
-      ],
-      "books": [
-       "Svenska Spel",
-       "Betsson"
-      ],
-      "pick": null,
-      "value": -0.0362,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 13,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
-     "id": "T1_20261219_Galatasaray_Alanyaspor",
-     "date": "2026-12-19",
-     "time": "17:00",
-     "home": "Galatasaray",
-     "away": "Alanyaspor",
-     "fair": [
-      0.8425,
-      0.1059,
-      0.0516
-     ],
-     "elo": [
-      0.8095,
-      0.1504,
-      0.04
-     ],
-     "avg": [
-      1.16,
-      7.24,
-      13.64
-     ],
-     "best": [
-      1.18,
-      7.5,
-      15.5
-     ],
-     "books": [
-      "Betinia",
-      "Betsson",
-      "Betsson"
-     ],
-     "pick": null,
-     "value": -0.0058,
-     "margin": 0.0714,
-     "book_sum": 1.0453,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": null
-    },
-    {
-     "id": "T1_20261219_Konyaspor_Eyupspor",
-     "date": "2026-12-19",
-     "time": "10:30",
-     "home": "Konyaspor",
-     "away": "Eyupspor",
-     "fair": [
-      0.7451,
-      0.1691,
-      0.0858
-     ],
-     "elo": [
-      0.6052,
-      0.2404,
-      0.1544
-     ],
-     "avg": [
-      1.3,
-      4.88,
-      8.94
-     ],
-     "best": [
-      null,
-      null,
-      null
-     ],
-     "books": [
-      null,
-      null,
-      null
-     ],
-     "pick": null,
-     "value": null,
-     "margin": 0.086,
-     "book_sum": null,
-     "arb": false,
-     "check": false,
-     "stake": 0.0,
-     "ou": {
-      "fair": [
-       0.5434,
-       0.4566
-      ],
-      "avg": [
-       1.73,
-       2.02
-      ],
-      "best": [
-       1.73,
-       2.07
-      ],
-      "books": [
-       "Betsson",
-       "Svenska Spel"
-      ],
-      "pick": null,
-      "value": -0.0547,
-      "stake": 0.0,
-      "check": false,
-      "n_books": 16,
-      "fetched": "2026-12-18 14:40"
-     }
-    },
-    {
      "id": "T1_20261220_Besiktas_Rizespor",
      "date": "2026-12-20",
      "time": "17:00",
      "home": "Besiktas",
      "away": "Rizespor",
      "fair": [
-      0.7143,
-      0.1656,
-      0.1201
+      0.7384,
+      0.1546,
+      0.107
      ],
      "elo": [
       0.6155,
@@ -4671,24 +2809,24 @@ window.ODDS = {
       0.1472
      ],
      "avg": [
-      1.35,
-      5.05,
-      6.75
+      1.31,
+      5.39,
+      7.52
      ],
      "best": [
-      1.38,
-      5.5,
-      7.5
+      1.34,
+      5.7,
+      8.3
      ],
      "books": [
-      "ATG",
-      "CampoBet",
-      "ATG"
+      "Unibet",
+      "Betsson",
+      "Betsson"
      ],
      "pick": null,
-     "value": -0.0143,
-     "margin": 0.0847,
-     "book_sum": 1.0398,
+     "value": -0.0106,
+     "margin": 0.0788,
+     "book_sum": 1.0422,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -4697,13 +2835,13 @@ window.ODDS = {
     {
      "id": "T1_20261220_Genclerbirligi_Corum",
      "date": "2026-12-20",
-     "time": "11:30",
+     "time": "10:30",
      "home": "Genclerbirligi",
      "away": "Corum",
      "fair": [
-      0.3472,
-      0.2744,
-      0.3784
+      0.3505,
+      0.2759,
+      0.3736
      ],
      "elo": [
       0.4387,
@@ -4711,24 +2849,24 @@ window.ODDS = {
       0.2903
      ],
      "avg": [
-      2.67,
-      3.31,
-      2.46
+      2.63,
+      3.28,
+      2.48
      ],
      "best": [
-      2.8,
-      3.45,
-      2.55
+      null,
+      null,
+      null
      ],
      "books": [
-      "Unibet",
-      "Unibet",
-      "Nordic Bet"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": -0.0278,
-     "margin": 0.0833,
-     "book_sum": 1.0392,
+     "value": null,
+     "margin": 0.0883,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -4760,13 +2898,13 @@ window.ODDS = {
     {
      "id": "T1_20261220_Samsunspor_Gaziantep",
      "date": "2026-12-20",
-     "time": "14:00",
+     "time": "13:00",
      "home": "Samsunspor",
      "away": "Gaziantep",
      "fair": [
-      0.4764,
-      0.2555,
-      0.2681
+      0.4788,
+      0.2541,
+      0.2672
      ],
      "elo": [
       0.5972,
@@ -4774,24 +2912,24 @@ window.ODDS = {
       0.16
      ],
      "avg": [
-      1.99,
+      1.97,
       3.53,
-      3.38
+      3.37
      ],
      "best": [
-      2.05,
-      3.55,
-      3.45
+      null,
+      null,
+      null
      ],
      "books": [
-      "CampoBet",
-      "Betsson",
-      "Betsson"
+      null,
+      null,
+      null
      ],
      "pick": null,
-     "value": -0.0234,
-     "margin": 0.0831,
-     "book_sum": 1.0594,
+     "value": null,
+     "margin": 0.0876,
+     "book_sum": null,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -4827,9 +2965,9 @@ window.ODDS = {
      "home": "Trabzonspor",
      "away": "Kocaelispor",
      "fair": [
-      0.6782,
-      0.1889,
-      0.1329
+      0.6751,
+      0.191,
+      0.1339
      ],
      "elo": [
       0.6671,
@@ -4837,24 +2975,24 @@ window.ODDS = {
       0.1133
      ],
      "avg": [
-      1.42,
-      4.52,
-      6.21
+      1.43,
+      4.49,
+      6.19
      ],
      "best": [
-      1.44,
+      1.45,
       4.7,
       7.0
      ],
      "books": [
-      "CampoBet",
+      "Hajper",
       "Nya Expekt",
       "Nya Expekt"
      ],
      "pick": null,
-     "value": -0.0234,
-     "margin": 0.0862,
-     "book_sum": 1.0501,
+     "value": -0.0211,
+     "margin": 0.0846,
+     "book_sum": 1.0453,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -4884,7 +3022,7 @@ window.ODDS = {
      }
     }
    ],
-   "odds_at": "2026-12-19 16:00",
+   "odds_at": "2026-12-20 16:17",
    "track": {
     "n": 0,
     "clv": null,
