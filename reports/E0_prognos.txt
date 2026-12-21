@@ -1,8 +1,7 @@
-E0 Premier League – prognos 2026-12-21
+E0 Premier League – prognos 2026-12-22
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-21 Chelsea – Aston Villa           47%/25%/28%         2.10/3.85/3.50     40%/27%/34%      
 2026-12-26 Aston Villa – Leeds             42%/27%/31%         2.32/3.60/3.25     48%/26%/27%      
 2026-12-26 Everton – Sunderland            53%/27%/21%         1.87/3.65/4.70     51%/25%/24%      
 2026-12-26 Fulham – Brighton               24%/25%/51%         4.03/3.90/1.94     29%/26%/45%      

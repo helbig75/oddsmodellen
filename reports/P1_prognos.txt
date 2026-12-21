@@ -1,9 +1,7 @@
-P1 Primeira Liga – prognos 2026-12-21
+P1 Primeira Liga – prognos 2026-12-22
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-21 Famalicao – Porto               9%/17%/74%          10.00/5.20/1.35    12%/22%/65%      
-2026-12-21 Rio Ave – Benfica               4%/8%/88%           –                  5%/16%/80%       
 2026-12-22 Sp Braga – Academico Viseu      70%/19%/12%         1.42/4.60/7.50     64%/23%/13%      
 2026-12-22 Sp Lisbon – Estoril             84%/11%/6%          1.20/7.50/14.50    85%/12%/3%       
 2026-12-27 Santa Clara – Estrela           48%/27%/24%         2.00/3.40/3.85     62%/24%/15%      
