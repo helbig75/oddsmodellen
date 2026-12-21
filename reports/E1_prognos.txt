@@ -1,4 +1,16 @@
-E1 Championship – prognos 2026-12-20
+E1 Championship – prognos 2026-12-21
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
-Inga matcher de närmaste 8 dagarna i fixtures-filen.
+Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
+2026-12-26 Blackburn – Birmingham          27%/26%/46%         3.45/3.55/2.18     35%/28%/37%      
+2026-12-26 Bolton – Burnley                42%/26%/32%         2.38/3.67/3.00     30%/27%/42%      1 @ 2.38 (+1.1%)
+2026-12-26 Cardiff – Millwall              47%/24%/30%         2.08/4.00/3.30     37%/28%/35%      
+2026-12-26 Charlton – Southampton          25%/25%/50%         3.95/3.80/1.96     25%/27%/48%      
+2026-12-26 Lincoln – West Brom             24%/27%/49%         4.00/3.50/2.02     27%/27%/46%      
+2026-12-26 Portsmouth – Watford            49%/27%/24%         2.00/3.55/4.00     54%/26%/20%      
+2026-12-26 Preston – Derby                 39%/28%/33%         2.48/3.45/2.95     38%/28%/34%      
+2026-12-26 QPR – Bristol City              58%/23%/19%         1.68/4.10/5.00     54%/26%/20%      
+2026-12-26 Sheffield United – Middlesbroug 29%/26%/45%         3.35/3.70/2.17     36%/28%/37%      
+2026-12-26 Stoke – Wrexham                 43%/30%/26%         2.28/3.25/3.67     42%/28%/31%      
+2026-12-26 West Ham – Norwich              57%/23%/20%         1.73/4.25/4.60     38%/28%/35%      
+2026-12-26 Wolves – Swansea                64%/21%/15%         1.54/4.50/6.33     54%/26%/21%      

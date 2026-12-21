@@ -1,10 +1,5 @@
-SP1 La Liga – prognos 2026-12-20
+SP1 La Liga – prognos 2026-12-21
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-20 Alaves – Elche                  54%/26%/21%         1.84/3.80/4.60     54%/26%/20%      
-2026-12-20 Celta – Ath Madrid              23%/26%/51%         –                  24%/29%/47%      
-2026-12-20 Getafe – Levante                41%/30%/29%         2.43/3.35/3.30     43%/29%/28%      
-2026-12-20 La Coruna – Real Madrid         6%/11%/83%          16.00/8.00/1.20    10%/24%/66%      
-2026-12-20 Vallecano – Malaga              62%/21%/17%         –                  68%/21%/11%      
-2026-12-21 Ath Bilbao – Betis              50%/25%/25%         1.97/4.00/3.85     36%/29%/35%      
+2026-12-21 Ath Bilbao – Betis              51%/24%/25%         1.97/3.95/3.80     36%/29%/35%      

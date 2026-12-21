@@ -1,9 +1,4 @@
-I1 Serie A – prognos 2026-12-20
+I1 Serie A – prognos 2026-12-21
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
-Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-20 Atalanta – Napoli               39%/24%/37%         2.50/4.10/2.65     38%/28%/33%      
-2026-12-20 Fiorentina – Bologna            43%/28%/29%         –                  28%/28%/44%      
-2026-12-20 Genoa – Udinese                 43%/31%/26%         2.28/3.20/3.70     49%/28%/24%      
-2026-12-20 Torino – Cagliari               48%/29%/23%         –                  48%/28%/24%      
-2026-12-20 Venezia – Monza                 42%/28%/30%         –                  37%/28%/35%      
+Inga matcher de närmaste 8 dagarna i fixtures-filen.
