@@ -190,7 +190,8 @@ def is_signal(v):
 
 def update_log(lg, up, df, now, log=None):
     """Loggen är facit. Regler (allt före avspark, inget i efterhand):
-    - En match loggas första gången den syns.
+    - En match loggas första gången den syns. Saknade den då svenska odds (inget värde) skrivs
+      den första prognosen med värde in senare.
     - Blir den en signal senare (före avspark) skrivs den körningens prognos in och signalen låses.
     - En låst signal ändras aldrig, även om värdet försvinner.
     - Spelade matcher fylls i med stängning och resultat. CLV för utfallet med störst värde
@@ -208,7 +209,8 @@ def update_log(lg, up, df, now, log=None):
             i = pos.get(r.match_id)
             if i is None or not pd.isna(log.at[i, "hg"]):
                 continue
-            if not is_signal(log.at[i, "value"]) and is_signal(r.value):
+            first_real = pd.isna(log.at[i, "value"]) and pd.notna(r.value)   # först utan svenska odds
+            if first_real or (not is_signal(log.at[i, "value"]) and is_signal(r.value)):
                 for c in SNAP + ["signal_at"]:
                     log.at[i, c] = getattr(r, c)
         new = snap[~snap["match_id"].isin(log["match_id"])]

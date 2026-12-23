@@ -127,3 +127,18 @@ def test_no_signal_on_odds_that_are_not_from_swedish_books():
     cols = ["best_h", "value", "stake", "fair_H"]
     assert out.loc[~res, cols].equals(before.loc[~res, cols])          # svenska odds rörs inte
     assert out.loc[res, "fair_H"].equals(before.loc[res, "fair_H"])    # rättvis chans visas fortfarande
+
+
+def test_match_without_swedish_odds_first_gets_its_first_real_forecast(tmp_path, monkeypatch):
+    """En match som först syns utan svenska odds (värde saknas, t.ex. när oddstjänsten inte svarat)
+    ska få den första riktiga prognosen inskriven senare. Annars räknas aldrig dess CLV i
+    kalibreringen, fast den ska räknas för alla matcher."""
+    monkeypatch.setattr(s5, "LOG", tmp_path / "log.csv")
+    empty = _res("x", np.nan, np.nan)
+    s5.update_log("E0", _up("m", np.nan, best=(np.nan, np.nan, np.nan)), empty, "tis")
+    log = s5.update_log("E0", _up("m", 0.004, best=(2.01, 3.5, 4.0)), empty, "ons")
+    assert log.loc[0, "value"] == 0.004 and log.loc[0, "best_h"] == 2.01 and pd.isna(log.loc[0, "signal_at"])
+    log = s5.update_log("E0", _up("m", -0.03, best=(1.94, 3.5, 4.0)), empty, "tor")   # sedan låst
+    assert log.loc[0, "value"] == 0.004 and log.loc[0, "logged"] == "tis"
+    log = s5.update_log("E0", _up("m", 0.004).iloc[:0], _res("m", 1, 0), "lör")
+    assert pd.notna(log.loc[0, "mclv"]) and pd.isna(log.loc[0, "profit"])
