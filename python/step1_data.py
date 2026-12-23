@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).parent
 RAW = HERE / "data" / "raw"
@@ -60,17 +61,32 @@ def pick(df, cols):
     return pd.Series(float("nan"), index=df.index)
 
 
+def swedish_time(dates, times):
+    """football-data anger avspark i brittisk tid. Appen och oddstjänsten använder svensk tid
+    (en timme senare, även under sommartid). Datumet behålls, så att match_id inte ändras."""
+    t = pd.to_datetime(dates.dt.strftime("%Y-%m-%d") + " " + times.astype(str).str.strip(),
+                       format="%Y-%m-%d %H:%M", errors="coerce")
+    ok = t.notna()
+    out = pd.Series(None, index=times.index, dtype=object)
+    loc = (t[ok].dt.tz_localize(ZoneInfo("Europe/London"), ambiguous="NaT", nonexistent="NaT")
+           .dt.tz_convert(ZoneInfo("Europe/Stockholm")))
+    out[ok] = loc.dt.strftime("%H:%M").where(loc.notna(), None)
+    return out
+
+
 def tidy(df, s):
     df = df.dropna(subset=["HomeTeam", "AwayTeam"]).copy()
     out = pd.DataFrame({
         "season": s,
         "date": pd.to_datetime(df["Date"], format="mixed", dayfirst=True, errors="coerce"),
-        "time": df["Time"] if "Time" in df.columns else None,
+        "time": None,
         "home": df["HomeTeam"].str.strip().replace(NAME_FIX),
         "away": df["AwayTeam"].str.strip().replace(NAME_FIX),
         "hg": pick(df, ["FTHG"]), "ag": pick(df, ["FTAG"]),
         "hst": pick(df, ["HST"]), "ast": pick(df, ["AST"]),
     })
+    if "Time" in df.columns:
+        out["time"] = swedish_time(out["date"], df["Time"])
     ps_open = [pick(df, [c]) for c in ("PSH", "PSD", "PSA")]
     ps_close = [pick(df, [c]) for c in ("PSCH", "PSCD", "PSCA")]
     av_open = [pick(df, [c]) for c in ("AvgH", "AvgD", "AvgA")]
