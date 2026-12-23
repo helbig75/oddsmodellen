@@ -378,16 +378,29 @@ def main(leagues, today=None):
     return "\n".join(lines)
 
 
+def redact(text, key=None):
+    """Tar bort API-nyckeln ur en text. Felmeddelanden från requests innehåller hela adressen,
+    med ?apiKey=..., och rapporten checkas in i det publika repot."""
+    text = re.sub(r"(apiKey=)[^&\s'\"]+", r"\1***", str(text))
+    return text.replace(key, "***") if key else text
+
+
+def run(leagues):
+    """Kör main() och skriver reports/odds_api.txt. Ett fel stoppar inte resten av körningen."""
+    now = lambda: datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d %H:%M")
+    try:
+        txt = f"{now()}\n" + main(leagues)
+    except Exception as e:      # noqa: BLE001 – hindret ska synas i appen, och resten av körningen ska gå
+        txt = f"{now()}\nFEL {type(e).__name__}: {e}"
+        write_status(now(), [f"Hämtningen av odds misslyckades ({type(e).__name__}). "
+                             "Äldre odds visas tills nästa hämtning."])
+    txt = redact(txt, os.environ.get("ODDS_API_KEY", "").strip())
+    REPORTS.mkdir(exist_ok=True)
+    (REPORTS / "odds_api.txt").write_text(txt, encoding="utf-8")
+    return txt
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     arg = sys.argv[1] if len(sys.argv) > 1 else "ALLA"
-    lg = list(SPORT) if arg.upper() == "ALLA" else arg.split(",")
-    try:
-        txt = f"{datetime.now():%Y-%m-%d %H:%M}\n" + main(lg)
-    except Exception as e:      # noqa: BLE001 – hindret ska synas i appen, och resten av körningen ska gå
-        txt = f"{datetime.now():%Y-%m-%d %H:%M}\nFEL {type(e).__name__}: {e}"
-        write_status(datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d %H:%M"),
-                     [f"Hämtningen av odds misslyckades ({type(e).__name__}). Äldre odds visas tills nästa hämtning."])
-    REPORTS.mkdir(exist_ok=True)
-    (REPORTS / "odds_api.txt").write_text(txt, encoding="utf-8")
-    print(txt)
+    print(run(list(SPORT) if arg.upper() == "ALLA" else arg.split(",")))

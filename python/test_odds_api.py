@@ -134,3 +134,23 @@ def test_borser_utanfor_snittet_och_pinnacle_sparas():
     out, _ = odds_api.rows(ev, odds_api.team_matcher({"Arsenal", "Everton"}))
     assert abs(out[0]["odds_h"] - (1.70 + 1.60 + 1.62 + 1.55) / 4) < 0.01     # börsens 1,80 räknas inte
     assert out[0]["pin_h"] == 1.70 and out[0]["n_books"] == 4
+
+
+def test_nyckeln_hamnar_aldrig_i_rapporten(monkeypatch, tmp_path):
+    """reports/odds_api.txt checkas in i det publika repot. Ett HTTP-fel från requests har hela
+    adressen med ?apiKey=... i texten, så nyckeln får inte följa med in i rapporten."""
+    key = "abcdef0123456789abcdef0123456789"
+    monkeypatch.setenv("ODDS_API_KEY", key)
+    monkeypatch.setattr(odds_api, "OUT_DIR", tmp_path)
+    monkeypatch.setattr(odds_api, "REPORTS", tmp_path)
+
+    def quota(k):
+        r = odds_api.requests.Response()
+        r.status_code, r.reason, r.url = 401, "Unauthorized", f"{odds_api.API}/sports?apiKey={k}"
+        r.raise_for_status()
+    monkeypatch.setattr(odds_api, "quota", quota)
+    txt = odds_api.run(["E0"])
+    saved = (tmp_path / "odds_api.txt").read_text(encoding="utf-8")
+    assert "FEL HTTPError" in saved and "401" in saved
+    assert key not in saved and key not in txt
+    assert key not in (tmp_path / odds_api.STATUS).read_text(encoding="utf-8")
