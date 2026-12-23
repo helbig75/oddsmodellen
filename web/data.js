@@ -1,5 +1,5 @@
 window.ODDS = {
- "updated": "2026-12-23 17:41",
+ "updated": "2026-12-23 22:22",
  "value_threshold": 0.01,
  "strong_threshold": 0.02,
  "check_threshold": 0.1,
