@@ -1,0 +1,5 @@
+Schibsted Grotesk
+Copyright 2022 The Schibsted Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The license text is available at https://openfontlicense.org/open-font-license-official-text/
