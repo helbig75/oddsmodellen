@@ -1,11 +1,13 @@
-B1 Pro League – prognos 2026-12-22
+B1 Pro League – prognos 2026-12-23
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-26 Club Brugge – Charleroi         71%/17%/13%         1.41/5.40/7.00     68%/20%/12%      
-2026-12-26 Kortrijk – Cercle Brugge        39%/26%/35%         2.55/3.60/2.75     31%/26%/42%      
-2026-12-26 Oud-Heverlee Leuven – Westerlo  42%/25%/33%         2.33/3.85/2.90     42%/26%/32%      
-2026-12-26 RAAL La Louviere – Beveren      35%/27%/38%         2.78/3.45/2.75     39%/27%/34%      2 @ 2.75 (+4.2%)
-2026-12-26 Standard – St. Gilloise         15%/21%/64%         6.00/4.40/1.56     15%/23%/62%      
-2026-12-27 Anderlecht – St Truiden         52%/23%/24%         1.92/4.00/4.00     54%/24%/22%      
-2026-12-27 Genk – Lommel SK                75%/15%/10%         1.36/6.10/9.50     58%/23%/19%      1 @ 1.36 (+1.6%)
+2026-12-26 Club Brugge – Charleroi         72%/16%/12%         1.39/5.80/8.00     68%/20%/12%      
+2026-12-26 Kortrijk – Cercle Brugge        39%/26%/35%         2.50/3.65/2.80     31%/26%/42%      
+2026-12-26 Oud-Heverlee Leuven – Westerlo  49%/24%/27%         2.04/3.80/3.55     42%/26%/32%      
+2026-12-26 RAAL La Louviere – Beveren      33%/27%/40%         2.90/3.50/2.50     39%/27%/34%      
+2026-12-26 Standard – St. Gilloise         15%/21%/64%         6.20/4.40/1.56     15%/23%/62%      
+2026-12-27 Anderlecht – St Truiden         53%/23%/24%         1.88/4.00/4.00     54%/24%/22%      
+2026-12-27 Genk – Lommel SK                73%/16%/11%         1.36/5.80/8.50     58%/23%/19%      
+2026-12-27 Gent – Antwerp                  58%/23%/18%         1.68/4.10/5.30     55%/24%/21%      
+2026-12-27 Mechelen – Waregem              33%/27%/40%         2.92/3.55/2.48     39%/27%/35%      
