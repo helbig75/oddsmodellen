@@ -15,7 +15,7 @@ Appen fungerar i mobilen och på datorn. Du behöver inte ladda ner något, skap
 1. [Idén på en minut](#1-idén-på-en-minut)
 2. [Kom igång: starta appen](#2-kom-igång-starta-appen)
 3. [Så använder du appen, steg för steg](#3-så-använder-du-appen-steg-för-steg)
-4. [Appens fyra flikar](#4-appens-fyra-flikar)
+4. [Appens fem flikar](#4-appens-fem-flikar)
 5. [Så läser du ett spelkort](#5-så-läser-du-ett-spelkort)
 6. [Ordlista](#6-ordlista)
 7. [Dela appen med en vän](#7-dela-appen-med-en-vän)
@@ -85,7 +85,7 @@ Nu finns *Oddsmodellen* som en ikon bland dina appar.
 
 ---
 
-## 4. Appens fyra flikar
+## 4. Appens fem flikar
 
 ### 🟢 Spel
 Dagens spelförslag, sorterade efter hur stort värdet är. Överst finns rutan för din kassa och en färgförklaring:
@@ -104,6 +104,9 @@ Alla kommande matcher i tio ligor: Premier League, Championship, La Liga, Serie 
 - **Sök lag** med sökrutan.
 - **Välj liga** med knapparna under sökrutan.
 - **Tryck på en match** för att se alla siffror: rättvist odds, bästa odds, ta om minst och värde för hemma, oavgjort och borta.
+
+### 🧪 Detalj (experiment)
+Lagets egna hörnor, kort, fouls, skott och mål: väntat antal, rättvist odds per linje, lagform, inbördes möten och en sammanfattning per match. Det är ett experiment som inte är testat mot bolagens odds, så det ger aldrig spelsignal. Du kan räkna på ett odds från ditt bolag och spara det som testspel.
 
 ### 📊 Facit
 Appens ärliga resultatlista. Här syns:
@@ -198,7 +201,7 @@ Det finns tre enkla sätt:
 
 ## 8. När uppdateras oddsen?
 
-Appen uppdateras automatiskt **varje dag, morgon och eftermiddag**. Nya odds hämtas på morgonen (cirka kl. 07 svensk tid) för de ligor som har match samma dag, och annars ungefär var tredje dag. Resultat och facit uppdateras vid båda tillfällena. Oftare går inte utan att tjänsten för odds börjar kosta pengar.
+Appen uppdateras automatiskt **varje dag, morgon och eftermiddag**. Nya odds hämtas på förmiddagen (omkring kl. 10–11 svensk tid) för de ligor som har match samma dag, och annars ungefär var tredje dag. Resultat och facit uppdateras vid båda tillfällena. Oftare går inte utan att tjänsten för odds börjar kosta pengar.
 
 - Tryck **Uppdatera** i appen för att läsa in den senaste versionen.
 - Högst upp står när oddsen senast hämtades.
@@ -260,7 +263,7 @@ football-data.co.uk ─────┘ (resultat och stängningsodds till Facit)
 - **Oddsen** kommer från The Odds API: snittet från många bolag och bästa odds från svenska bolag. Spelbörser räknas inte med i snittet.
 - **Marginalen** tas bort med den så kallade power-metoden, som hanterar att bolagen lägger mer marginal på underdogs.
 - **Allt räknas i Python** och testas automatiskt med fler än 30 tester. Spelen låses när de först visas, så facit går inte att efterhandsjustera.
-- **GitHub Actions** kör allt automatiskt tre gånger i veckan, och **GitHub Pages** publicerar appen. Allt ligger inom gratisnivåerna.
+- **GitHub Actions** kör allt automatiskt två gånger om dagen, och **GitHub Pages** publicerar appen. Allt ligger inom gratisnivåerna.
 
 ---
 

@@ -52,7 +52,7 @@ EXCHANGES = {"betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "matchbook", "sm
 SHARP = "pinnacle"           # sparas separat för framtida test (kostar inget extra)
 DAYS_AHEAD = 8
 TOTALS_DAY = 4               # fredag
-SOON_H = 20                  # match inom så många timmar = matchdag (körningen går 06 UTC)
+SOON_H = 20                  # match inom så många timmar = matchdag (oddskörningen går 09:17 UTC)
 FRESH_H = 20                 # hämta aldrig samma liga oftare än så
 STALE_H = 72                 # utan matchdag: förnya oddsen när de är så här gamla
 FLOAT = 40                   # krediter som får användas direkt den 1:a (annars räcker de inte till en helg)
