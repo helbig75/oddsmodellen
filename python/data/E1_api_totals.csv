@@ -1,12 +1,31 @@
 date,time,home,away,avg_o,avg_u,best_o,best_u,book_o,book_u,n_books,fetched
-2026-12-18,21:00,West Brom,Sheffield United,2.054,1.707,2.15,1.75,Betsson,Svenska Spel,15,2026-12-18 14:40
-2026-12-19,13:30,Birmingham,West Ham,1.736,2.024,1.82,2.08,Nordic Bet,ATG,16,2026-12-18 14:40
-2026-12-19,13:30,Watford,Bolton,1.727,2.022,1.77,2.07,Betsson,Svenska Spel,15,2026-12-18 14:40
-2026-12-19,13:30,Millwall,Charlton,1.747,1.987,1.77,2.04,Svenska Spel,Betsson,15,2026-12-18 14:40
-2026-12-19,13:30,Swansea,Preston,1.648,2.134,1.74,2.18,Betsson,ATG,13,2026-12-18 14:40
-2026-12-19,16:00,Southampton,Blackburn,1.557,2.305,1.58,2.39,Betsson,Betsson,12,2026-12-18 14:40
-2026-12-19,16:00,Burnley,Stoke,1.857,1.873,1.89,1.92,ATG,Betsson,16,2026-12-18 14:40
-2026-12-19,16:00,Derby,Lincoln,1.966,1.763,2.04,1.81,Betsson,Svenska Spel,15,2026-12-18 14:40
-2026-12-19,16:00,Middlesbrough,Portsmouth,1.664,2.116,1.74,2.23,Betsson,ATG,14,2026-12-18 14:40
-2026-12-19,16:00,Norwich,Wolves,1.693,2.07,1.74,2.14,Betsson,Svenska Spel,15,2026-12-18 14:40
-2026-12-19,16:00,Wrexham,QPR,2.063,1.699,2.19,1.77,Betsson,Svenska Spel,15,2026-12-18 14:40
+2026-12-26,13:30,Bolton,Burnley,1.612,2.203,1.65,2.29,ATG,Betsson,13,2026-12-25 17:38
+2026-12-26,13:30,Sheffield United,Middlesbrough,1.788,1.954,1.88,2.05,Betsson,ATG,16,2026-12-25 17:38
+2026-12-26,16:00,Blackburn,Birmingham,1.812,1.922,1.85,1.96,Betsson,Betsson,16,2026-12-25 17:38
+2026-12-26,16:00,QPR,Bristol City,1.658,2.121,1.7,2.17,Betsson,Svenska Spel,14,2026-12-25 17:38
+2026-12-26,16:00,Charlton,Southampton,1.66,2.123,1.7,2.16,Betsson,Svenska Spel,15,2026-12-25 17:38
+2026-12-26,16:00,Preston,Derby,1.903,1.832,1.94,1.86,Betsson,Betsson,16,2026-12-25 17:38
+2026-12-26,16:00,Lincoln,West Brom,2.066,1.691,2.19,1.75,Betsson,Svenska Spel,15,2026-12-25 17:38
+2026-12-26,16:00,West Ham,Norwich,1.553,2.317,1.6,2.38,Betsson,Svenska Spel,12,2026-12-25 17:38
+2026-12-26,16:00,Portsmouth,Watford,1.975,1.764,2.09,1.83,Betsson,Svenska Spel,15,2026-12-25 17:38
+2026-12-26,16:00,Stoke,Wrexham,2.358,1.535,2.5,1.57,Betsson,ATG,13,2026-12-25 17:38
+2026-12-26,16:00,Wolves,Swansea,1.624,2.175,1.68,2.23,Betsson,Svenska Spel,13,2026-12-25 17:38
+2026-12-29,19:00,Wrexham,Blackburn,1.905,1.8,1.93,1.83,Svenska Spel,Svenska Spel,6,2026-12-25 17:38
+2026-12-29,20:45,Bristol City,Stoke,1.963,1.745,2.0,1.78,Svenska Spel,Svenska Spel,6,2026-12-25 17:38
+2026-12-29,20:45,Burnley,Lincoln,1.715,2.008,1.75,2.04,Svenska Spel,Svenska Spel,6,2026-12-25 17:38
+2026-12-29,20:45,Norwich,Charlton,1.54,2.315,1.56,2.35,Svenska Spel,Svenska Spel,6,2026-12-25 17:38
+2026-12-29,20:45,Derby,Sheffield United,1.92,1.785,1.95,1.82,Svenska Spel,Svenska Spel,6,2026-12-25 17:38
+2026-12-29,20:45,Millwall,Portsmouth,1.867,1.828,1.89,1.87,Svenska Spel,Svenska Spel,6,2026-12-25 17:38
+2026-12-29,20:45,West Brom,Preston,1.65,2.107,1.68,2.14,Svenska Spel,Svenska Spel,6,2026-12-25 17:38
+2026-12-29,20:45,Swansea,QPR,1.73,1.988,1.76,2.02,Svenska Spel,Svenska Spel,6,2026-12-25 17:38
+2026-12-29,20:45,Watford,Wolves,1.622,2.16,1.65,2.2,Svenska Spel,Svenska Spel,6,2026-12-25 17:38
+2026-12-29,21:15,Southampton,West Ham,1.55,2.287,1.57,2.32,ATG,ATG,6,2026-12-25 17:38
+2027-01-01,13:30,Millwall,Wolves,1.71,2.012,1.74,2.05,ATG,ATG,5,2026-12-25 17:38
+2027-01-01,16:00,Birmingham,Portsmouth,1.874,1.818,1.91,1.85,ATG,ATG,5,2026-12-25 17:38
+2027-01-01,16:00,Derby,Blackburn,1.898,1.798,1.93,1.83,ATG,ATG,5,2026-12-25 17:38
+2027-01-01,16:00,Wrexham,Bolton,1.78,1.918,1.81,1.95,Svenska Spel,Svenska Spel,5,2026-12-25 17:38
+2027-01-01,16:00,Bristol City,West Ham,1.676,2.058,1.71,2.1,ATG,ATG,5,2026-12-25 17:38
+2027-01-01,16:00,Swansea,Charlton,1.71,2.01,1.74,2.05,ATG,ATG,5,2026-12-25 17:38
+2027-01-01,16:00,Norwich,Lincoln,1.566,2.252,1.6,2.28,ATG,ATG,5,2026-12-25 17:38
+2027-01-01,16:00,Watford,QPR,1.71,2.012,1.74,2.05,Svenska Spel,Svenska Spel,5,2026-12-25 17:38
+2027-01-01,16:00,West Brom,Stoke,2.012,1.71,2.05,1.74,ATG,ATG,5,2026-12-25 17:38
