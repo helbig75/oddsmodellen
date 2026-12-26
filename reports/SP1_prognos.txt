@@ -1,4 +1,6 @@
-SP1 La Liga – prognos 2026-12-25
+SP1 La Liga – prognos 2026-12-26
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
-Inga matcher de närmaste 8 dagarna i fixtures-filen.
+Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
+2027-01-02 Levante – Valencia              38%/28%/34%         2.65/3.45/2.80     38%/29%/33%      
+2027-01-02 Vallecano – Ath Madrid          20%/24%/56%         4.70/3.95/1.76     23%/29%/48%      

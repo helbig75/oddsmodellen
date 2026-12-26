@@ -1,20 +1,13 @@
-2026-12-25 17:38
-Kvot före: använt 242, kvar 258. Gräns i projektet: 400/mån. Får vara använt i dag: 326.
+2026-12-26 16:44
+Kvot före: använt 275, kvar 225. Gräns i projektet: 400/mån. Får vara använt i dag: 355.
+E1: hoppas över (nästa match om 74 h, oddsen 23 h gamla).
+SP1: hoppas över (nästa match om 165 h, oddsen 23 h gamla).
+I1: hoppas över (nästa match om 164 h, oddsen 23 h gamla).
 D1: hoppas över (ingen match inom 8 dagar).
-P1: hoppas över (nästa match om 47 h, oddsen 72 h gamla).
+F1: hoppas över (nästa match om 168 h, oddsen 23 h gamla).
 N1: hoppas över (ingen match inom 8 dagar).
 T1: hoppas över (ingen match inom 8 dagar).
-B1: 9 matcher (prio 1)
-E0: 21 matcher (prio 1)
-E1: 35 matcher (prio 1)
-I1: 3 matcher (prio 2)
-SP1: 2 matcher (prio 2)
-F1: 1 matcher (prio 2)
-E0 över/under: 17 matcher
-E1 över/under: 30 matcher
-SP1 över/under: 2 matcher
-I1 över/under: 3 matcher
-F1 över/under: 1 matcher
-P1 över/under: 5 matcher
-B1 över/under: 5 matcher
-Kvot efter: använt 268.
+B1: 7 matcher (prio 1)
+E0: 16 matcher (prio 1)
+P1: 7 matcher (prio 2)
+Kvot efter: använt 281.

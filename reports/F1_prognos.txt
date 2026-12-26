@@ -1,4 +1,5 @@
-F1 Ligue 1 – prognos 2026-12-25
+F1 Ligue 1 – prognos 2026-12-26
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
-Inga matcher de närmaste 8 dagarna i fixtures-filen.
+Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
+2027-01-02 Brest – Marseille               36%/26%/38%         2.70/3.70/2.65     31%/28%/41%      

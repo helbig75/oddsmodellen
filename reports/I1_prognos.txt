@@ -1,4 +1,7 @@
-I1 Serie A – prognos 2026-12-25
+I1 Serie A – prognos 2026-12-26
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
-Inga matcher de närmaste 8 dagarna i fixtures-filen.
+Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
+2027-01-02 Cagliari – Genoa                34%/32%/34%         2.88/3.15/2.82     39%/28%/33%      
+2027-01-02 Fiorentina – Lazio              28%/25%/48%         3.50/3.80/2.10     15%/23%/62%      
+2027-01-02 Torino – Venezia                42%/28%/29%         2.35/3.50/3.30     59%/25%/16%      
