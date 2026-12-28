@@ -1,36 +1,25 @@
 date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,book_h,book_d,book_a,pin_h,pin_d,pin_a,n_books,n_se
-2026-12-26,13:30,Bolton,Burnley,2.248,3.561,2.855,2.4,3.75,2.95,LeoVegas,Betinia,LeoVegas,2.31,3.8,2.94,29,13
-2026-12-26,13:30,Sheffield United,Middlesbrough,3.155,3.474,2.127,3.35,3.7,2.22,ATG,ATG,CampoBet,3.29,3.61,2.19,29,13
-2026-12-26,16:00,Blackburn,Birmingham,3.351,3.452,2.054,3.45,3.6,2.18,Svenska Spel,Betinia,Svenska Spel,3.51,3.63,2.1,29,13
-2026-12-26,16:00,QPR,Bristol City,1.63,3.953,4.794,1.68,4.2,5.0,Svenska Spel,Svenska Spel,Svenska Spel,1.64,4.17,5.23,29,13
-2026-12-26,16:00,Cardiff,Millwall,2.039,3.833,3.075,2.1,4.2,3.3,Mr Green,Betinia,Svenska Spel,2.13,4.04,3.13,29,13
-2026-12-26,16:00,Charlton,Southampton,3.694,3.662,1.876,4.0,3.8,1.96,Svenska Spel,Svenska Spel,Nordic Bet,3.85,3.89,1.92,29,13
-2026-12-26,16:00,Preston,Derby,2.475,3.269,2.728,2.58,3.4,2.95,Nordic Bet,ATG,ATG,2.61,3.45,2.75,29,13
-2026-12-26,16:00,Lincoln,West Brom,3.838,3.321,1.945,4.0,3.5,2.02,Betinia,Svenska Spel,Svenska Spel,4.01,3.44,2.01,29,13
-2026-12-26,16:00,West Ham,Norwich,1.694,3.934,4.317,1.73,4.1,4.7,Svenska Spel,Svenska Spel,Svenska Spel,1.75,4.14,4.45,29,13
-2026-12-26,16:00,Portsmouth,Watford,1.902,3.414,3.91,1.96,3.6,4.2,Svenska Spel,Svenska Spel,CampoBet,1.94,3.6,4.09,29,13
-2026-12-26,16:00,Stoke,Wrexham,2.189,3.042,3.438,2.28,3.25,3.6,ATG,ATG,CampoBet,,,,28,13
-2026-12-26,16:00,Wolves,Swansea,1.499,4.249,5.814,1.54,4.5,6.4,Svenska Spel,Svenska Spel,Svenska Spel,1.51,4.52,6.31,29,13
-2026-12-29,19:00,Wrexham,Blackburn,1.848,3.441,3.983,1.91,3.7,4.2,LeoVegas,LeoVegas,LeoVegas,,,,18,9
-2026-12-29,20:45,Middlesbrough,Bolton,1.243,5.898,9.515,1.3,6.5,11.5,Betinia,LeoVegas,LeoVegas,,,,18,9
-2026-12-29,20:45,Bristol City,Stoke,2.466,3.218,2.732,2.6,3.4,2.85,LeoVegas,LeoVegas,LeoVegas,,,,18,9
-2026-12-29,20:45,Burnley,Lincoln,1.828,3.594,3.891,1.91,3.75,4.1,LeoVegas,LeoVegas,LeoVegas,,,,18,9
-2026-12-29,20:45,Norwich,Charlton,1.439,4.37,6.142,1.49,4.7,6.75,Svenska Spel,Svenska Spel,Svenska Spel,,,,15,7
-2026-12-29,20:45,Derby,Sheffield United,3.215,3.274,2.141,3.45,3.45,2.25,LeoVegas,LeoVegas,Betinia,,,,17,9
-2026-12-29,20:45,Millwall,Portsmouth,2.061,3.349,3.352,2.16,3.5,3.55,LeoVegas,LeoVegas,LeoVegas,,,,18,9
-2026-12-29,20:45,West Brom,Preston,1.431,4.304,6.658,1.5,4.6,7.5,Betinia,LeoVegas,LeoVegas,,,,18,9
-2026-12-29,20:45,Swansea,QPR,2.229,3.376,2.962,2.33,3.55,3.1,LeoVegas,LeoVegas,LeoVegas,,,,18,9
-2026-12-29,20:45,Watford,Wolves,5.735,4.178,1.501,6.4,4.5,1.56,LeoVegas,LeoVegas,Betinia,,,,18,9
-2026-12-29,21:00,Birmingham,Cardiff,1.738,3.95,3.91,1.82,4.25,4.1,Betinia,Svenska Spel,Svenska Spel,,,,17,9
-2026-12-29,21:15,Southampton,West Ham,2.534,3.577,2.452,2.63,3.75,2.6,ATG,ATG,ATG,,,,18,9
-2027-01-01,13:30,Millwall,Wolves,3.665,3.55,1.855,3.9,3.75,1.95,ATG,ATG,ATG,,,,13,6
-2027-01-01,16:00,Birmingham,Portsmouth,1.76,3.464,4.225,1.86,3.7,4.6,Betinia,ATG,ATG,,,,12,6
-2027-01-01,16:00,Derby,Blackburn,2.346,3.247,2.775,2.48,3.4,2.95,ATG,ATG,ATG,,,,12,6
-2027-01-01,16:00,Wrexham,Bolton,1.748,3.556,4.168,1.83,3.8,4.5,CampoBet,Svenska Spel,Svenska Spel,,,,13,6
-2027-01-01,16:00,Bristol City,West Ham,3.844,3.648,1.785,4.1,3.85,1.88,ATG,ATG,ATG,,,,12,6
-2027-01-01,16:00,Southampton,Cardiff,1.609,4.265,4.232,1.69,4.6,4.6,Betinia,ATG,ATG,,,,13,6
-2027-01-01,16:00,Swansea,Charlton,1.577,3.84,5.004,1.65,4.1,5.5,Betinia,ATG,ATG,,,,12,6
-2027-01-01,16:00,Norwich,Lincoln,1.484,4.118,5.5,1.56,4.4,6.1,ATG,ATG,ATG,,,,10,4
-2027-01-01,16:00,Middlesbrough,Preston,1.196,6.173,10.838,1.27,7.0,13.0,Betinia,ATG,ATG,,,,13,6
-2027-01-01,16:00,Watford,QPR,3.362,3.444,1.98,3.65,3.65,2.08,Svenska Spel,Svenska Spel,CampoBet,,,,13,6
-2027-01-01,16:00,West Brom,Stoke,1.857,3.34,3.873,1.95,3.55,4.2,Betinia,ATG,ATG,,,,12,6
+2026-12-29,19:00,Wrexham,Blackburn,1.768,3.541,4.489,1.83,3.7,4.75,Svenska Spel,Svenska Spel,Svenska Spel,1.8,3.65,4.78,29,13
+2026-12-29,20:45,Middlesbrough,Bolton,1.354,5.204,7.196,1.4,5.6,9.0,BetMGM,Svenska Spel,Svenska Spel,1.38,5.65,7.15,29,13
+2026-12-29,20:45,Bristol City,Stoke,3.062,3.308,2.259,3.2,3.5,2.4,Svenska Spel,Svenska Spel,BetMGM,3.19,3.49,2.29,29,13
+2026-12-29,20:45,Burnley,Lincoln,2.221,3.338,3.112,2.35,3.55,3.3,Nya Expekt,Svenska Spel,Svenska Spel,2.27,3.34,3.39,29,13
+2026-12-29,20:45,Norwich,Charlton,1.484,4.448,5.769,1.55,4.75,6.75,Nya Expekt,Svenska Spel,Svenska Spel,1.51,4.7,5.97,29,13
+2026-12-29,20:45,Derby,Sheffield United,3.243,3.304,2.169,3.45,3.45,2.3,Svenska Spel,Svenska Spel,Nya Expekt,3.48,3.41,2.19,29,13
+2026-12-29,20:45,Millwall,Portsmouth,2.029,3.327,3.603,2.12,3.55,3.75,BetMGM,Svenska Spel,Betinia,2.02,3.44,3.97,29,13
+2026-12-29,20:45,West Brom,Preston,1.4,4.561,7.304,1.44,5.0,8.5,Betinia,Svenska Spel,Svenska Spel,1.45,4.67,7.36,29,13
+2026-12-29,20:45,Swansea,QPR,2.126,3.517,3.141,2.23,3.75,3.35,Svenska Spel,Betinia,Nordic Bet,2.08,3.7,3.48,29,13
+2026-12-29,20:45,Watford,Wolves,5.462,4.219,1.537,6.4,4.5,1.6,Svenska Spel,Nya Expekt,Betinia,5.45,4.37,1.59,29,13
+2026-12-29,21:00,Birmingham,Cardiff,1.802,4.052,3.685,1.9,4.35,4.1,Nya Expekt,Svenska Spel,Svenska Spel,1.85,4.25,3.66,29,13
+2026-12-29,21:15,Southampton,West Ham,2.561,3.667,2.418,2.7,4.0,2.55,ATG,CampoBet,ATG,2.58,3.86,2.5,29,13
+2027-01-01,13:30,Millwall,Wolves,4.038,3.654,1.783,4.46,3.85,1.94,Nordic Bet,Nya Expekt,ATG,,,,25,13
+2027-01-01,16:00,Birmingham,Portsmouth,1.748,3.468,4.578,1.83,3.7,4.92,ATG,ATG,Nordic Bet,,,,25,13
+2027-01-01,16:00,Derby,Blackburn,2.132,3.34,3.21,2.38,3.5,3.4,ATG,Nya Expekt,CampoBet,,,,25,13
+2027-01-01,16:00,Wrexham,Bolton,1.78,3.521,4.226,1.83,3.75,4.5,Svenska Spel,Svenska Spel,Svenska Spel,,,,22,11
+2027-01-01,16:00,Bristol City,West Ham,4.72,3.846,1.645,5.0,4.1,1.76,Betinia,Nya Expekt,ATG,,,,25,13
+2027-01-01,16:00,Southampton,Cardiff,1.728,4.082,3.825,1.8,4.4,4.3,Nya Expekt,ATG,ATG,,,,23,11
+2027-01-01,16:00,Swansea,Charlton,1.621,3.839,4.908,1.67,4.1,5.5,888sport,ATG,ATG,,,,23,11
+2027-01-01,16:00,Norwich,Lincoln,1.553,4.082,5.193,1.6,4.4,6.0,888sport,ATG,ATG,,,,25,13
+2027-01-01,16:00,Middlesbrough,Preston,1.207,6.294,10.724,1.23,7.0,13.0,ATG,ATG,ATG,,,,25,13
+2027-01-01,16:00,Watford,QPR,3.377,3.49,1.999,3.65,3.7,2.05,Svenska Spel,Svenska Spel,CampoBet,,,,24,13
+2027-01-01,16:00,West Brom,Stoke,1.834,3.342,4.249,1.94,3.55,4.5,ATG,ATG,Betinia,,,,24,13
+2027-01-01,18:30,Burnley,Sheffield United,2.625,3.362,2.46,2.75,3.55,2.7,BetMGM,ATG,ATG,,,,22,11

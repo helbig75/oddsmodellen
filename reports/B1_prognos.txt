@@ -1,8 +1,4 @@
-B1 Pro League – prognos 2026-12-27
+B1 Pro League – prognos 2026-12-28
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
-Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2026-12-27 Anderlecht – St Truiden         52%/23%/25%         –                  54%/24%/22%      
-2026-12-27 Genk – Lommel SK                72%/16%/12%         –                  58%/23%/19%      
-2026-12-27 Gent – Antwerp                  60%/22%/18%         1.67/4.20/5.50     55%/24%/21%      
-2026-12-27 Mechelen – Waregem              31%/27%/42%         3.15/3.65/2.35     39%/27%/35%      
+Inga matcher de närmaste 8 dagarna i fixtures-filen.

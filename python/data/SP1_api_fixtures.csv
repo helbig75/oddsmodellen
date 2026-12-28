@@ -1,3 +1,11 @@
 date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,book_h,book_d,book_a,pin_h,pin_d,pin_a,n_books,n_se
-2027-01-02,14:00,Vallecano,Ath Madrid,4.433,3.85,1.733,4.7,3.95,1.76,Svenska Spel,Svenska Spel,Svenska Spel,4.57,3.92,1.77,22,9
-2027-01-02,16:15,Levante,Valencia,2.516,3.301,2.743,2.65,3.45,2.8,Svenska Spel,Svenska Spel,Betinia,2.58,3.36,2.85,23,9
+2027-01-02,14:00,Vallecano,Ath Madrid,4.502,3.911,1.724,4.7,4.0,1.76,Svenska Spel,Betinia,Svenska Spel,4.75,4.03,1.74,23,9
+2027-01-02,16:15,Levante,Valencia,2.54,3.307,2.752,2.65,3.4,2.8,Svenska Spel,Svenska Spel,Betinia,2.6,3.38,2.85,24,9
+2027-01-02,18:30,Sociedad,Osasuna,1.663,4.068,4.718,1.73,4.2,4.9,Svenska Spel,Betinia,Svenska Spel,1.68,4.26,4.93,24,9
+2027-01-02,21:00,Espanol,Barcelona,12.135,7.26,1.19,14.0,7.6,1.23,Nordic Bet,Hajper,Svenska Spel,13.73,7.73,1.19,24,9
+2027-01-03,14:00,Villarreal,Sevilla,1.916,3.783,3.621,1.95,3.95,3.8,Mr Green,Svenska Spel,Svenska Spel,1.95,3.93,3.78,24,9
+2027-01-03,16:15,Real Madrid,Getafe,1.09,10.581,22.467,1.11,11.0,28.0,Svenska Spel,Betinia,Betsson,1.1,12.59,23.46,24,9
+2027-01-03,18:30,Santander,Ath Bilbao,4.089,4.11,1.738,4.3,4.2,1.79,Svenska Spel,Betinia,Svenska Spel,4.18,4.4,1.76,24,9
+2027-01-03,18:30,Malaga,Elche,2.502,3.519,2.643,2.55,3.6,2.8,Svenska Spel,Betinia,Svenska Spel,2.59,3.67,2.69,24,9
+2027-01-03,21:00,Celta,La Coruna,1.869,3.542,4.087,1.9,3.65,4.5,Hajper,Svenska Spel,Svenska Spel,1.93,3.66,4.07,24,9
+2027-01-04,21:00,Betis,Alaves,1.676,4.032,4.569,1.77,4.0,4.85,Svenska Spel,Betinia,Betsson,1.69,4.24,4.69,23,9
