@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "spent": 23,
+ "spent": 30,
  "fetched": {
   "E0_20261219_Brentford_Newcastle": "2026-12-18 10:31",
   "E0_20261219_Bournemouth_Coventry": "2026-12-18 10:31",
@@ -24,6 +24,13 @@
   "E0_20261227_Crystal Palace_Arsenal": "2026-12-26 16:45",
   "E0_20261229_Tottenham_Brighton": "2026-12-28 21:06",
   "E0_20261229_Hull_Leeds": "2026-12-28 21:06",
-  "E0_20261229_Everton_Man City": "2026-12-28 21:06"
+  "E0_20261229_Everton_Man City": "2026-12-28 21:06",
+  "E0_20261230_Fulham_Arsenal": "2026-12-29 18:21",
+  "E0_20261230_Crystal Palace_Bournemouth": "2026-12-29 18:21",
+  "E0_20261230_Coventry_Brentford": "2026-12-29 18:21",
+  "E0_20261230_Man United_Sunderland": "2026-12-29 18:21",
+  "E0_20261230_Newcastle_Nott'm Forest": "2026-12-29 18:21",
+  "E0_20261230_Aston Villa_Liverpool": "2026-12-29 18:21",
+  "E0_20261230_Ipswich_Chelsea": "2026-12-29 18:21"
  }
 }
