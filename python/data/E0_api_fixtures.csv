@@ -1,21 +1,18 @@
 date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,book_h,book_d,book_a,pin_h,pin_d,pin_a,n_books,n_se
-2026-12-29,20:30,Tottenham,Brighton,3.086,3.405,2.321,3.35,3.55,2.41,Svenska Spel,Hajper,Hajper,3.15,3.42,2.41,32,13
-2026-12-29,20:30,Hull,Leeds,4.603,3.546,1.82,5.0,3.7,1.85,ATG,Nya Expekt,CampoBet,5.0,3.55,1.83,32,13
-2026-12-29,21:15,Everton,Man City,5.259,4.23,1.605,5.75,4.6,1.64,Svenska Spel,Hajper,Nya Expekt,5.56,4.23,1.62,32,13
-2026-12-30,20:30,Fulham,Arsenal,6.451,4.395,1.486,7.0,4.6,1.52,Svenska Spel,Nya Expekt,Nya Expekt,6.75,4.48,1.51,32,13
-2026-12-30,20:30,Crystal Palace,Bournemouth,3.551,3.725,1.983,3.9,3.95,2.05,Unibet,Unibet,CampoBet,3.71,3.83,2.0,32,13
-2026-12-30,20:30,Coventry,Brentford,4.231,4.074,1.752,4.5,4.35,1.8,ATG,ATG,BetMGM,4.25,4.2,1.79,32,13
-2026-12-30,20:30,Man United,Sunderland,1.568,4.338,5.317,1.62,4.5,5.75,Nya Expekt,Unibet,Unibet,1.6,4.5,5.42,32,13
-2026-12-30,20:30,Newcastle,Nott'm Forest,2.107,3.516,3.395,2.17,3.65,3.5,Svenska Spel,Svenska Spel,Nya Expekt,2.17,3.59,3.42,31,13
-2026-12-30,21:15,Aston Villa,Liverpool,2.546,3.84,2.492,2.63,4.0,2.56,Unibet,Unibet,Betsson,2.6,3.91,2.56,32,13
-2026-12-30,21:15,Ipswich,Chelsea,4.885,4.267,1.626,5.5,4.5,1.67,ATG,ATG,CampoBet,4.87,4.39,1.67,32,13
-2027-01-01,21:00,Leeds,Everton,1.866,3.486,4.183,1.92,3.6,4.4,Nya Expekt,Unibet,Unibet,1.88,3.5,4.3,30,13
-2027-01-02,13:30,Brighton,Man United,1.673,4.138,4.52,1.7,4.3,4.8,Unibet,Unibet,Unibet,1.69,4.22,4.49,30,13
-2027-01-02,16:00,Arsenal,Ipswich,1.181,7.291,13.422,1.2,7.9,16.0,Unibet,Nordic Bet,Unibet,1.19,7.25,12.32,30,13
-2027-01-02,16:00,Brentford,Crystal Palace,1.63,4.181,4.809,1.65,4.3,5.4,Mr Green,Unibet,Unibet,1.65,4.28,4.75,30,13
-2027-01-02,16:00,Liverpool,Coventry,1.247,6.494,9.591,1.26,7.0,11.12,Nya Expekt,Unibet,Betsson,1.25,6.56,9.51,30,13
-2027-01-02,16:00,Nott'm Forest,Fulham,1.901,3.49,4.026,1.98,3.6,4.35,Nya Expekt,Unibet,Unibet,1.93,3.48,4.13,30,13
-2027-01-02,16:00,Sunderland,Hull,2.064,3.28,3.684,2.12,3.4,3.9,Betsson,Unibet,Unibet,2.12,3.24,3.73,30,13
-2027-01-02,18:30,Bournemouth,Aston Villa,2.208,3.621,3.008,2.25,3.75,3.15,Nordic Bet,Unibet,Unibet,2.21,3.75,3.04,30,13
-2027-01-03,15:00,Chelsea,Newcastle,1.829,3.898,3.874,1.87,4.0,4.03,Unibet,Unibet,Betsson,1.83,3.99,3.96,30,13
-2027-01-03,17:30,Man City,Tottenham,1.608,4.362,4.756,1.64,4.4,5.2,Nya Expekt,Unibet,Unibet,1.62,4.49,4.67,30,13
+2026-12-30,20:30,Fulham,Arsenal,6.639,4.206,1.516,7.0,4.6,1.56,Svenska Spel,Hajper,Svenska Spel,7.32,4.32,1.51,32,13
+2026-12-30,20:30,Crystal Palace,Bournemouth,3.583,3.555,2.033,3.75,3.65,2.1,Unibet,Hajper,Hajper,3.75,3.6,2.08,32,13
+2026-12-30,20:30,Coventry,Brentford,4.494,4.052,1.72,4.75,4.25,1.76,Nordic Bet,ATG,ATG,4.73,4.15,1.73,32,13
+2026-12-30,20:30,Man United,Sunderland,1.541,4.318,5.849,1.57,4.6,6.25,CampoBet,Hajper,Nya Expekt,1.55,4.46,6.18,32,13
+2026-12-30,20:30,Newcastle,Nott'm Forest,1.999,3.596,3.67,2.05,3.75,3.9,Nya Expekt,Hajper,Svenska Spel,2.02,3.68,3.86,31,13
+2026-12-30,21:15,Aston Villa,Liverpool,2.503,3.801,2.569,2.6,3.85,2.65,Nya Expekt,Hajper,Unibet,2.57,3.79,2.69,32,13
+2026-12-30,21:15,Ipswich,Chelsea,4.954,3.965,1.675,5.5,4.1,1.73,ATG,Nya Expekt,CampoBet,5.01,4.04,1.71,32,13
+2027-01-01,21:00,Leeds,Everton,1.782,3.614,4.535,1.83,3.7,4.7,Unibet,Unibet,Nya Expekt,1.79,3.69,4.53,32,13
+2027-01-02,13:30,Brighton,Man United,1.666,4.212,4.503,1.73,4.33,4.75,Nya Expekt,CampoBet,Unibet,1.65,4.33,4.61,31,13
+2027-01-02,16:00,Arsenal,Ipswich,1.183,7.276,13.456,1.21,7.8,16.0,Nya Expekt,Nordic Bet,Unibet,1.19,7.27,12.35,31,13
+2027-01-02,16:00,Brentford,Crystal Palace,1.632,4.169,4.848,1.67,4.33,5.4,Nya Expekt,Nya Expekt,Unibet,1.65,4.27,4.74,31,13
+2027-01-02,16:00,Liverpool,Coventry,1.251,6.482,9.543,1.27,7.0,11.0,Nordic Bet,Unibet,Unibet,1.25,6.56,9.51,31,13
+2027-01-02,16:00,Nott'm Forest,Fulham,1.907,3.48,4.034,2.0,3.6,4.3,Nya Expekt,Unibet,Unibet,1.93,3.48,4.13,31,13
+2027-01-02,16:00,Sunderland,Hull,2.008,3.317,3.84,2.08,3.45,4.1,Nya Expekt,Unibet,Unibet,2.02,3.31,3.97,31,13
+2027-01-02,18:30,Bournemouth,Aston Villa,2.216,3.594,3.005,2.25,3.7,3.15,Hajper,Unibet,Unibet,2.22,3.72,3.05,31,13
+2027-01-03,15:00,Chelsea,Newcastle,1.828,3.905,3.873,1.87,4.0,4.03,Unibet,Unibet,Betsson,1.83,3.99,3.96,31,13
+2027-01-03,17:30,Man City,Tottenham,1.674,4.133,4.496,1.73,4.3,4.9,Nya Expekt,Unibet,Unibet,1.7,4.23,4.4,32,13
