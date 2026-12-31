@@ -1,25 +1,13 @@
 date,time,home,away,odds_h,odds_d,odds_a,best_h,best_d,best_a,book_h,book_d,book_a,pin_h,pin_d,pin_a,n_books,n_se
-2026-12-29,19:00,Wrexham,Blackburn,1.794,3.397,4.577,1.88,3.55,4.8,Svenska Spel,Svenska Spel,Svenska Spel,1.79,3.6,5.06,29,13
-2026-12-29,20:45,Middlesbrough,Bolton,1.397,4.979,6.51,1.44,5.25,7.5,BetMGM,Svenska Spel,Svenska Spel,1.43,5.39,6.56,29,13
-2026-12-29,20:45,Bristol City,Stoke,3.032,3.278,2.294,3.2,3.55,2.4,Svenska Spel,Svenska Spel,Nya Expekt,3.15,3.35,2.42,29,13
-2026-12-29,20:45,Burnley,Lincoln,2.342,3.297,2.937,2.45,3.55,3.15,BetMGM,Svenska Spel,Svenska Spel,2.48,3.31,3.07,29,13
-2026-12-29,20:45,Norwich,Charlton,1.514,4.321,5.61,1.57,4.6,6.25,BetMGM,Svenska Spel,Svenska Spel,1.54,4.54,6.0,29,13
-2026-12-29,20:45,Derby,Sheffield United,3.295,3.271,2.169,3.45,3.45,2.3,Svenska Spel,Svenska Spel,BetMGM,3.56,3.32,2.23,29,13
-2026-12-29,20:45,Millwall,Portsmouth,1.845,3.43,4.254,1.92,3.6,4.5,Svenska Spel,Nya Expekt,Betinia,1.85,3.6,4.65,29,13
-2026-12-29,20:45,West Brom,Preston,1.389,4.716,7.37,1.42,5.0,8.5,Betinia,Svenska Spel,Svenska Spel,1.42,4.96,7.81,29,13
-2026-12-29,20:45,Swansea,QPR,1.964,3.648,3.486,2.07,3.85,3.7,Svenska Spel,Svenska Spel,Nya Expekt,2.02,3.78,3.66,29,13
-2026-12-29,20:45,Watford,Wolves,4.587,3.91,1.675,5.0,4.2,1.73,Svenska Spel,Svenska Spel,BetMGM,4.72,4.0,1.75,29,13
-2026-12-29,21:00,Birmingham,Cardiff,1.953,3.997,3.222,2.05,4.2,3.5,Betinia,Svenska Spel,Svenska Spel,2.04,4.15,3.33,29,13
-2026-12-29,21:15,Southampton,West Ham,2.509,3.575,2.544,2.7,3.8,2.7,ATG,ATG,Nya Expekt,2.56,3.68,2.72,29,13
-2027-01-01,13:30,Millwall,Wolves,4.056,3.666,1.785,4.46,3.95,1.94,Nordic Bet,Nya Expekt,ATG,,,,25,13
-2027-01-01,16:00,Birmingham,Portsmouth,1.747,3.478,4.637,1.83,3.7,5.2,ATG,ATG,Nya Expekt,,,,25,13
-2027-01-01,16:00,Derby,Blackburn,2.135,3.336,3.236,2.38,3.55,3.55,ATG,Nya Expekt,Nya Expekt,,,,25,13
-2027-01-01,16:00,Wrexham,Bolton,1.781,3.535,4.252,1.85,3.75,4.5,Nya Expekt,Svenska Spel,Svenska Spel,,,,22,11
-2027-01-01,16:00,Bristol City,West Ham,4.754,3.875,1.642,5.2,4.2,1.76,BetMGM,Nya Expekt,ATG,,,,25,13
-2027-01-01,16:00,Southampton,Cardiff,1.765,4.124,3.667,1.85,4.33,4.0,Nya Expekt,888sport,ATG,,,,23,11
-2027-01-01,16:00,Swansea,Charlton,1.623,3.856,4.921,1.68,4.1,5.5,BetMGM,ATG,ATG,,,,23,11
-2027-01-01,16:00,Norwich,Lincoln,1.554,4.099,5.211,1.62,4.4,6.0,Nya Expekt,ATG,ATG,,,,25,13
-2027-01-01,16:00,Middlesbrough,Preston,1.208,6.328,10.864,1.25,7.0,13.0,Nya Expekt,ATG,ATG,,,,25,13
-2027-01-01,16:00,Watford,QPR,3.393,3.498,2.003,3.65,3.7,2.08,Svenska Spel,Svenska Spel,BetMGM,,,,24,13
-2027-01-01,16:00,West Brom,Stoke,1.838,3.342,4.295,1.94,3.55,4.7,ATG,ATG,Nya Expekt,,,,24,13
-2027-01-01,18:30,Burnley,Sheffield United,2.655,3.358,2.435,2.75,3.5,2.6,ATG,ATG,ATG,,,,22,11
+2027-01-01,13:30,Millwall,Wolves,3.397,3.513,2.03,3.7,3.7,2.15,ATG,ATG,BetMGM,3.48,3.67,2.1,29,13
+2027-01-01,16:00,Birmingham,Portsmouth,1.764,3.581,4.444,1.83,3.8,4.7,Nya Expekt,Nya Expekt,ATG,1.82,3.66,4.65,29,13
+2027-01-01,16:00,Derby,Blackburn,2.287,3.377,2.95,2.4,3.5,3.1,BetMGM,ATG,ATG,2.34,3.56,3.04,29,13
+2027-01-01,16:00,Wrexham,Bolton,1.901,3.493,3.858,2.02,3.7,4.25,Nya Expekt,Svenska Spel,Svenska Spel,1.97,3.56,4.02,29,13
+2027-01-01,16:00,Bristol City,West Ham,4.929,3.927,1.628,5.36,4.2,1.67,Nordic Bet,Nya Expekt,Betinia,5.03,4.06,1.68,29,13
+2027-01-01,16:00,Southampton,Cardiff,1.94,3.997,3.227,2.05,4.2,3.5,Nya Expekt,Nya Expekt,Betinia,1.98,4.28,3.35,29,13
+2027-01-01,16:00,Swansea,Charlton,1.537,4.185,5.511,1.6,4.5,6.0,ATG,BetMGM,ATG,1.56,4.42,5.73,29,13
+2027-01-01,16:00,Norwich,Lincoln,1.615,4.048,4.863,1.67,4.2,5.3,CampoBet,ATG,ATG,1.65,4.34,4.93,29,13
+2027-01-01,16:00,Middlesbrough,Preston,1.279,5.676,8.974,1.32,6.4,11.0,Nya Expekt,ATG,ATG,1.32,5.96,8.55,29,13
+2027-01-01,16:00,Watford,QPR,2.871,3.432,2.323,3.0,3.6,2.45,Svenska Spel,Svenska Spel,BetMGM,2.9,3.65,2.4,29,13
+2027-01-01,16:00,West Brom,Stoke,2.203,3.271,3.191,2.3,3.4,3.4,Nya Expekt,ATG,ATG,2.26,3.42,3.31,29,13
+2027-01-01,18:30,Burnley,Sheffield United,3.045,3.361,2.233,3.17,3.55,2.35,Nordic Bet,ATG,ATG,3.24,3.41,2.25,29,13
