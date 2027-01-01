@@ -1,5 +1,5 @@
 window.ODDS = {
- "updated": "2026-12-31 22:54",
+ "updated": "2027-01-01 18:30",
  "value_threshold": 0.01,
  "strong_threshold": 0.02,
  "check_threshold": 0.1,
@@ -41,7 +41,7 @@ window.ODDS = {
   "market": 0.987050872444119,
   "elo": 1.0005274460712381
  },
- "pending": 11,
+ "pending": 21,
  "backtest": {
   "seasons": "2025/26–2026/27",
   "matches": 3337,
@@ -130,9 +130,9 @@ window.ODDS = {
      "home": "Leeds",
      "away": "Everton",
      "fair": [
-      0.5422,
-      0.2563,
-      0.2015
+      0.529,
+      0.2691,
+      0.2019
      ],
      "elo": [
       0.5741,
@@ -140,28 +140,51 @@ window.ODDS = {
       0.1884
      ],
      "avg": [
-      1.78,
-      3.61,
-      4.54
+      1.84,
+      3.5,
+      4.6
      ],
      "best": [
-      1.83,
-      3.7,
-      4.7
+      1.87,
+      3.6,
+      4.9
      ],
      "books": [
-      "Unibet",
-      "Unibet",
-      "Nya Expekt"
+      "Hajper",
+      "Hajper",
+      "Unibet"
      ],
      "pick": null,
-     "value": -0.0078,
-     "margin": 0.0584,
-     "book_sum": 1.0295,
+     "value": -0.0107,
+     "margin": 0.0478,
+     "book_sum": 1.0166,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.4405,
+       0.5595
+      ],
+      "avg": [
+       2.12,
+       1.7
+      ],
+      "best": [
+       2.19,
+       1.75
+      ],
+      "books": [
+       "Betsson",
+       "Svenska Spel"
+      ],
+      "pick": null,
+      "value": -0.0209,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 18,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "E0_20270102_Arsenal_Ipswich",
@@ -170,9 +193,9 @@ window.ODDS = {
      "home": "Arsenal",
      "away": "Ipswich",
      "fair": [
-      0.8309,
-      0.1122,
-      0.0569
+      0.8595,
+      0.0972,
+      0.0433
      ],
      "elo": [
       0.8563,
@@ -180,24 +203,24 @@ window.ODDS = {
       0.0299
      ],
      "avg": [
-      1.18,
-      7.28,
-      13.46
+      1.15,
+      8.37,
+      17.51
      ],
      "best": [
-      1.21,
-      7.8,
-      16.0
+      1.17,
+      9.0,
+      21.0
      ],
      "books": [
+      "CampoBet",
       "Nya Expekt",
-      "Nordic Bet",
-      "Unibet"
+      "Nordic Bet"
      ],
      "pick": null,
-     "value": 0.0054,
-     "margin": 0.0571,
-     "book_sum": 1.0172,
+     "value": 0.0056,
+     "margin": 0.0477,
+     "book_sum": 1.0134,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -210,9 +233,9 @@ window.ODDS = {
      "home": "Bournemouth",
      "away": "Aston Villa",
      "fair": [
-      0.4304,
-      0.2579,
-      0.3117
+      0.4325,
+      0.2548,
+      0.3127
      ],
      "elo": [
       0.4188,
@@ -221,27 +244,50 @@ window.ODDS = {
      ],
      "avg": [
       2.22,
-      3.59,
-      3.0
+      3.66,
+      3.02
      ],
      "best": [
-      2.25,
-      3.7,
-      3.15
+      2.3,
+      3.8,
+      3.1
      ],
      "books": [
-      "Hajper",
+      "Nya Expekt",
       "Unibet",
       "Unibet"
      ],
      "pick": null,
-     "value": -0.0181,
-     "margin": 0.0623,
-     "book_sum": 1.0322,
+     "value": -0.0054,
+     "margin": 0.0556,
+     "book_sum": 1.0205,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.603,
+       0.397
+      ],
+      "avg": [
+       1.59,
+       2.35
+      ],
+      "best": [
+       1.62,
+       2.4
+      ],
+      "books": [
+       "Unibet",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0231,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 10,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "E0_20270102_Brentford_Crystal Palace",
@@ -250,9 +296,9 @@ window.ODDS = {
      "home": "Brentford",
      "away": "Crystal Palace",
      "fair": [
-      0.5941,
-      0.2192,
-      0.1867
+      0.6194,
+      0.2132,
+      0.1674
      ],
      "elo": [
       0.6557,
@@ -260,28 +306,51 @@ window.ODDS = {
       0.1324
      ],
      "avg": [
-      1.63,
-      4.17,
-      4.85
+      1.57,
+      4.3,
+      5.41
      ],
      "best": [
-      1.67,
-      4.33,
-      5.4
+      1.61,
+      4.5,
+      5.75
      ],
      "books": [
-      "Nya Expekt",
+      "Unibet",
       "Nya Expekt",
       "Unibet"
      ],
      "pick": null,
-     "value": 0.0082,
-     "margin": 0.0589,
-     "book_sum": 1.0149,
+     "value": -0.0028,
+     "margin": 0.0534,
+     "book_sum": 1.0173,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.6077,
+       0.3923
+      ],
+      "avg": [
+       1.57,
+       2.34
+      ],
+      "best": [
+       1.6,
+       2.39
+      ],
+      "books": [
+       "Unibet",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0276,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 13,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "E0_20270102_Brighton_Man United",
@@ -290,9 +359,9 @@ window.ODDS = {
      "home": "Brighton",
      "away": "Man United",
      "fair": [
-      0.5812,
-      0.2168,
-      0.202
+      0.5453,
+      0.2271,
+      0.2276
      ],
      "elo": [
       0.5725,
@@ -300,24 +369,24 @@ window.ODDS = {
       0.1896
      ],
      "avg": [
-      1.67,
-      4.21,
-      4.5
+      1.78,
+      4.09,
+      4.08
      ],
      "best": [
-      1.73,
-      4.33,
-      4.75
+      1.83,
+      4.4,
+      4.2
      ],
      "books": [
       "Nya Expekt",
-      "CampoBet",
-      "Unibet"
+      "Unibet",
+      "CampoBet"
      ],
      "pick": null,
-     "value": 0.0055,
-     "margin": 0.0597,
-     "book_sum": 1.0195,
+     "value": -0.0009,
+     "margin": 0.0518,
+     "book_sum": 1.0118,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -330,9 +399,9 @@ window.ODDS = {
      "home": "Liverpool",
      "away": "Coventry",
      "fair": [
-      0.7836,
-      0.1307,
-      0.0857
+      0.7966,
+      0.1268,
+      0.0766
      ],
      "elo": [
       0.7443,
@@ -340,24 +409,24 @@ window.ODDS = {
       0.0804
      ],
      "avg": [
-      1.25,
-      6.48,
-      9.54
+      1.24,
+      6.79,
+      10.85
      ],
      "best": [
-      1.27,
-      7.0,
-      11.0
+      1.25,
+      7.5,
+      12.51
      ],
      "books": [
-      "Nordic Bet",
-      "Unibet",
-      "Unibet"
+      "CampoBet",
+      "Nya Expekt",
+      "Betsson"
      ],
      "pick": null,
-     "value": -0.0048,
-     "margin": 0.0584,
-     "book_sum": 1.0212,
+     "value": -0.0043,
+     "margin": 0.0491,
+     "book_sum": 1.0133,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -370,9 +439,9 @@ window.ODDS = {
      "home": "Nott'm Forest",
      "away": "Fulham",
      "fair": [
-      0.5048,
-      0.2669,
-      0.2283
+      0.5173,
+      0.2645,
+      0.2182
      ],
      "elo": [
       0.5097,
@@ -380,28 +449,51 @@ window.ODDS = {
       0.2382
      ],
      "avg": [
-      1.91,
-      3.48,
-      4.03
+      1.87,
+      3.54,
+      4.25
      ],
      "best": [
-      2.0,
-      3.6,
-      4.3
+      1.93,
+      3.7,
+      4.6
      ],
      "books": [
-      "Nya Expekt",
+      "CampoBet",
       "Unibet",
       "Unibet"
      ],
      "pick": null,
-     "value": 0.0095,
-     "margin": 0.0596,
-     "book_sum": 1.0103,
+     "value": 0.0036,
+     "margin": 0.0523,
+     "book_sum": 1.0058,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.4768,
+       0.5232
+      ],
+      "avg": [
+       1.98,
+       1.81
+      ],
+      "best": [
+       2.0,
+       1.83
+      ],
+      "books": [
+       "Unibet",
+       "Unibet"
+      ],
+      "pick": null,
+      "value": -0.0425,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 19,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "E0_20270102_Sunderland_Hull",
@@ -410,9 +502,9 @@ window.ODDS = {
      "home": "Sunderland",
      "away": "Hull",
      "fair": [
-      0.4782,
-      0.2811,
-      0.2407
+      0.4784,
+      0.2902,
+      0.2313
      ],
      "elo": [
       0.4123,
@@ -420,14 +512,14 @@ window.ODDS = {
       0.3228
      ],
      "avg": [
-      2.01,
-      3.32,
-      3.84
+      2.02,
+      3.25,
+      4.03
      ],
      "best": [
-      2.08,
-      3.45,
-      4.1
+      2.1,
+      3.4,
+      4.2
      ],
      "books": [
       "Nya Expekt",
@@ -435,13 +527,36 @@ window.ODDS = {
       "Unibet"
      ],
      "pick": null,
-     "value": -0.0054,
-     "margin": 0.0599,
-     "book_sum": 1.0145,
+     "value": 0.0047,
+     "margin": 0.0515,
+     "book_sum": 1.0084,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.3988,
+       0.6012
+      ],
+      "avg": [
+       2.31,
+       1.59
+      ],
+      "best": [
+       2.39,
+       1.63
+      ],
+      "books": [
+       "Betsson",
+       "Unibet"
+      ],
+      "pick": null,
+      "value": -0.0201,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 16,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "E0_20270103_Chelsea_Newcastle",
@@ -450,9 +565,9 @@ window.ODDS = {
      "home": "Chelsea",
      "away": "Newcastle",
      "fair": [
-      0.5271,
-      0.2354,
-      0.2375
+      0.5477,
+      0.2304,
+      0.222
      ],
      "elo": [
       0.4493,
@@ -460,28 +575,51 @@ window.ODDS = {
       0.2892
      ],
      "avg": [
-      1.83,
-      3.9,
-      3.87
+      1.77,
+      4.03,
+      4.17
      ],
      "best": [
-      1.87,
-      4.0,
-      4.03
+      1.83,
+      4.3,
+      4.6
      ],
      "books": [
+      "Nya Expekt",
       "Unibet",
-      "Unibet",
-      "Betsson"
+      "Unibet"
      ],
-     "pick": null,
-     "value": -0.0144,
-     "margin": 0.0613,
-     "book_sum": 1.0329,
-     "arb": false,
+     "pick": "A",
+     "value": 0.021,
+     "margin": 0.0524,
+     "book_sum": 0.9964,
+     "arb": true,
      "check": false,
-     "stake": 0.0,
-     "ou": null
+     "stake": 0.0015,
+     "ou": {
+      "fair": [
+       0.6187,
+       0.3813
+      ],
+      "avg": [
+       1.55,
+       2.4
+      ],
+      "best": [
+       1.59,
+       2.48
+      ],
+      "books": [
+       "Betsson",
+       "Unibet"
+      ],
+      "pick": null,
+      "value": -0.0163,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 10,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "E0_20270103_Man City_Tottenham",
@@ -490,9 +628,9 @@ window.ODDS = {
      "home": "Man City",
      "away": "Tottenham",
      "fair": [
-      0.5777,
+      0.5842,
       0.2206,
-      0.2017
+      0.1952
      ],
      "elo": [
       0.6866,
@@ -500,31 +638,661 @@ window.ODDS = {
       0.1132
      ],
      "avg": [
-      1.67,
-      4.13,
-      4.5
+      1.66,
+      4.18,
+      4.69
      ],
      "best": [
-      1.73,
-      4.3,
-      4.9
+      1.7,
+      4.4,
+      5.2
      ],
      "books": [
       "Nya Expekt",
       "Unibet",
       "Unibet"
      ],
+     "pick": "A",
+     "value": 0.015,
+     "margin": 0.0537,
+     "book_sum": 1.0078,
+     "arb": false,
+     "check": false,
+     "stake": 0.0009,
+     "ou": {
+      "fair": [
+       0.6091,
+       0.3909
+      ],
+      "avg": [
+       1.56,
+       2.33
+      ],
+      "best": [
+       1.59,
+       2.4
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0315,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 7,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "E0_20270105_Arsenal_Brentford",
+     "date": "2027-01-05",
+     "time": "20:30",
+     "home": "Arsenal",
+     "away": "Brentford",
+     "fair": [
+      0.6338,
+      0.2045,
+      0.1616
+     ],
+     "elo": [
+      0.6324,
+      0.22,
+      0.1476
+     ],
+     "avg": [
+      1.53,
+      4.38,
+      5.46
+     ],
+     "best": [
+      1.55,
+      4.6,
+      6.0
+     ],
+     "books": [
+      "Hajper",
+      "ATG",
+      "ATG"
+     ],
      "pick": null,
-     "value": -0.0006,
-     "margin": 0.0617,
-     "book_sum": 1.0147,
+     "value": -0.0176,
+     "margin": 0.0654,
+     "book_sum": 1.0292,
      "arb": false,
      "check": false,
      "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.6091,
+       0.3909
+      ],
+      "avg": [
+       1.56,
+       2.33
+      ],
+      "best": [
+       1.61,
+       2.36
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0193,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 16,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "E0_20270105_Brighton_Bournemouth",
+     "date": "2027-01-05",
+     "time": "20:30",
+     "home": "Brighton",
+     "away": "Bournemouth",
+     "fair": [
+      0.5677,
+      0.2264,
+      0.206
+     ],
+     "elo": [
+      0.5084,
+      0.2524,
+      0.2392
+     ],
+     "avg": [
+      1.7,
+      4.02,
+      4.39
+     ],
+     "best": [
+      1.74,
+      4.2,
+      4.6
+     ],
+     "books": [
+      "Svenska Spel",
+      "CampoBet",
+      "Svenska Spel"
+     ],
+     "pick": null,
+     "value": -0.0122,
+     "margin": 0.0653,
+     "book_sum": 1.0302,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.5886,
+       0.4114
+      ],
+      "avg": [
+       1.61,
+       2.23
+      ],
+      "best": [
+       1.64,
+       2.29
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0348,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 16,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "E0_20270105_Everton_Aston Villa",
+     "date": "2027-01-05",
+     "time": "20:30",
+     "home": "Everton",
+     "away": "Aston Villa",
+     "fair": [
+      0.3373,
+      0.2664,
+      0.3964
+     ],
+     "elo": [
+      0.2906,
+      0.2628,
+      0.4465
+     ],
+     "avg": [
+      2.78,
+      3.48,
+      2.39
+     ],
+     "best": [
+      2.88,
+      3.6,
+      2.46
+     ],
+     "books": [
+      "ATG",
+      "ATG",
+      "Betsson"
+     ],
+     "pick": null,
+     "value": -0.0249,
+     "margin": 0.065,
+     "book_sum": 1.0315,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.5468,
+       0.4532
+      ],
+      "avg": [
+       1.73,
+       2.05
+      ],
+      "best": [
+       1.74,
+       2.11
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0438,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 17,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "E0_20270105_Nott'm Forest_Hull",
+     "date": "2027-01-05",
+     "time": "20:30",
+     "home": "Nott'm Forest",
+     "away": "Hull",
+     "fair": [
+      0.6164,
+      0.227,
+      0.1566
+     ],
+     "elo": [
+      0.4828,
+      0.2568,
+      0.2604
+     ],
+     "avg": [
+      1.57,
+      3.99,
+      5.65
+     ],
+     "best": [
+      1.61,
+      4.15,
+      6.5
+     ],
+     "books": [
+      "Mr Green",
+      "Nordic Bet",
+      "ATG"
+     ],
+     "pick": "A",
+     "value": 0.0177,
+     "margin": 0.064,
+     "book_sum": 1.0159,
+     "arb": false,
+     "check": false,
+     "stake": 0.0008,
+     "ou": {
+      "fair": [
+       0.5155,
+       0.4845
+      ],
+      "avg": [
+       1.82,
+       1.93
+      ],
+      "best": [
+       1.86,
+       1.96
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0412,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 17,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "E0_20270105_Sunderland_Liverpool",
+     "date": "2027-01-05",
+     "time": "21:15",
+     "home": "Sunderland",
+     "away": "Liverpool",
+     "fair": [
+      0.1901,
+      0.2284,
+      0.5814
+     ],
+     "elo": [
+      0.2107,
+      0.2474,
+      0.5419
+     ],
+     "avg": [
+      4.74,
+      3.99,
+      1.66
+     ],
+     "best": [
+      5.0,
+      4.2,
+      1.73
+     ],
+     "books": [
+      "Unibet",
+      "CampoBet",
+      "Unibet"
+     ],
+     "pick": null,
+     "value": 0.0059,
+     "margin": 0.0636,
+     "book_sum": 1.0161,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.5615,
+       0.4385
+      ],
+      "avg": [
+       1.69,
+       2.11
+      ],
+      "best": [
+       1.71,
+       2.19
+      ],
+      "books": [
+       "Unibet",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0397,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 16,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "E0_20270106_Crystal Palace_Chelsea",
+     "date": "2027-01-06",
+     "time": "20:30",
+     "home": "Crystal Palace",
+     "away": "Chelsea",
+     "fair": [
+      0.222,
+      0.2395,
+      0.5384
+     ],
+     "elo": [
+      0.2678,
+      0.2598,
+      0.4724
+     ],
+     "avg": [
+      4.09,
+      3.81,
+      1.79
+     ],
+     "best": [
+      4.26,
+      3.95,
+      1.85
+     ],
+     "books": [
+      "Betsson",
+      "Nya Expekt",
+      "ATG"
+     ],
+     "pick": null,
+     "value": -0.0039,
+     "margin": 0.0663,
+     "book_sum": 1.0284,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.574,
+       0.426
+      ],
+      "avg": [
+       1.65,
+       2.16
+      ],
+      "best": [
+       1.67,
+       2.23
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0415,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 16,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "E0_20270106_Fulham_Tottenham",
+     "date": "2027-01-06",
+     "time": "20:30",
+     "home": "Fulham",
+     "away": "Tottenham",
+     "fair": [
+      0.2746,
+      0.2618,
+      0.4636
+     ],
+     "elo": [
+      0.3762,
+      0.2666,
+      0.3572
+     ],
+     "avg": [
+      3.37,
+      3.52,
+      2.06
+     ],
+     "best": [
+      3.45,
+      3.65,
+      2.12
+     ],
+     "books": [
+      "Nya Expekt",
+      "ATG",
+      "ATG"
+     ],
+     "pick": null,
+     "value": -0.0171,
+     "margin": 0.0658,
+     "book_sum": 1.0355,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.5332,
+       0.4668
+      ],
+      "avg": [
+       1.77,
+       2.0
+      ],
+      "best": [
+       1.8,
+       2.03
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0402,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 17,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "E0_20270106_Ipswich_Coventry",
+     "date": "2027-01-06",
+     "time": "20:30",
+     "home": "Ipswich",
+     "away": "Coventry",
+     "fair": [
+      0.4504,
+      0.2638,
+      0.2858
+     ],
+     "elo": [
+      0.3632,
+      0.2667,
+      0.3701
+     ],
+     "avg": [
+      2.12,
+      3.5,
+      3.25
+     ],
+     "best": [
+      2.17,
+      3.6,
+      3.4
+     ],
+     "books": [
+      "ATG",
+      "Nya Expekt",
+      "ATG"
+     ],
+     "pick": null,
+     "value": -0.0226,
+     "margin": 0.0666,
+     "book_sum": 1.0327,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.5396,
+       0.4604
+      ],
+      "avg": [
+       1.75,
+       2.02
+      ],
+      "best": [
+       1.8,
+       2.05
+      ],
+      "books": [
+       "Betsson",
+       "ATG"
+      ],
+      "pick": null,
+      "value": -0.0286,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 16,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "E0_20270106_Leeds_Man City",
+     "date": "2027-01-06",
+     "time": "21:15",
+     "home": "Leeds",
+     "away": "Man City",
+     "fair": [
+      0.2882,
+      0.259,
+      0.4528
+     ],
+     "elo": [
+      0.2809,
+      0.2617,
+      0.4574
+     ],
+     "avg": [
+      3.22,
+      3.56,
+      2.11
+     ],
+     "best": [
+      3.4,
+      3.75,
+      2.18
+     ],
+     "books": [
+      "ATG",
+      "ATG",
+      "Nya Expekt"
+     ],
+     "pick": null,
+     "value": -0.0128,
+     "margin": 0.0655,
+     "book_sum": 1.0195,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.5526,
+       0.4474
+      ],
+      "avg": [
+       1.71,
+       2.07
+      ],
+      "best": [
+       1.74,
+       2.11
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0385,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 16,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "E0_20270107_Man United_Newcastle",
+     "date": "2027-01-07",
+     "time": "21:00",
+     "home": "Man United",
+     "away": "Newcastle",
+     "fair": [
+      0.4724,
+      0.2443,
+      0.2833
+     ],
+     "elo": [
+      0.406,
+      0.2653,
+      0.3287
+     ],
+     "avg": [
+      2.02,
+      3.75,
+      3.26
+     ],
+     "best": [
+      2.14,
+      3.95,
+      3.4
+     ],
+     "books": [
+      "ATG",
+      "ATG",
+      "Nordic Bet"
+     ],
+     "pick": "H",
+     "value": 0.0109,
+     "margin": 0.0683,
+     "book_sum": 1.0146,
+     "arb": false,
+     "check": false,
+     "stake": 0.0024,
      "ou": null
     }
    ],
-   "odds_at": "2026-12-30 18:04",
+   "odds_at": "2027-01-01 18:30",
    "track": {
     "n": 9,
     "clv": 0.028140278564309514,
@@ -1241,9 +2009,9 @@ window.ODDS = {
      "home": "Espanol",
      "away": "Barcelona",
      "fair": [
-      0.0633,
-      0.1117,
-      0.825
+      0.054,
+      0.1004,
+      0.8456
      ],
      "elo": [
       0.0879,
@@ -1251,27 +2019,27 @@ window.ODDS = {
       0.6872
      ],
      "avg": [
-      12.13,
-      7.26,
-      1.19
+      14.5,
+      8.21,
+      1.17
      ],
      "best": [
-      14.0,
-      7.6,
-      1.23
+      18.0,
+      9.0,
+      1.2
      ],
      "books": [
-      "Nordic Bet",
-      "Hajper",
-      "Svenska Spel"
+      "Svenska Spel",
+      "Svenska Spel",
+      "Mr Green"
      ],
      "pick": "A",
      "value": 0.0148,
-     "margin": 0.0605,
-     "book_sum": 1.016,
+     "margin": 0.0484,
+     "book_sum": 1.0,
      "arb": false,
      "check": false,
-     "stake": 0.0161,
+     "stake": 0.0185,
      "ou": null
     },
     {
@@ -1281,9 +2049,9 @@ window.ODDS = {
      "home": "Levante",
      "away": "Valencia",
      "fair": [
-      0.3737,
-      0.2829,
-      0.3434
+      0.3614,
+      0.2865,
+      0.3521
      ],
      "elo": [
       0.3758,
@@ -1291,50 +2059,50 @@ window.ODDS = {
       0.3317
      ],
      "avg": [
-      2.54,
-      3.31,
-      2.75
+      2.64,
+      3.29,
+      2.71
      ],
      "best": [
-      2.65,
-      3.4,
-      2.8
+      2.7,
+      3.45,
+      2.75
      ],
      "books": [
+      "Hajper",
       "Svenska Spel",
-      "Svenska Spel",
-      "Betinia"
+      "Svenska Spel"
      ],
      "pick": null,
-     "value": -0.0096,
-     "margin": 0.0595,
-     "book_sum": 1.0286,
+     "value": -0.0115,
+     "margin": 0.0519,
+     "book_sum": 1.0239,
      "arb": false,
      "check": false,
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.4929,
-       0.5071
+       0.4717,
+       0.5283
       ],
       "avg": [
-       1.91,
-       1.86
+       1.99,
+       1.8
       ],
       "best": [
-       1.96,
-       1.88
+       2.09,
+       1.87
       ],
       "books": [
        "Betsson",
        "Svenska Spel"
       ],
       "pick": null,
-      "value": -0.034,
+      "value": -0.0121,
       "stake": 0.0,
       "check": false,
-      "n_books": 13,
-      "fetched": "2026-12-25 17:38"
+      "n_books": 17,
+      "fetched": "2027-01-01 18:30"
      }
     },
     {
@@ -1344,9 +2112,9 @@ window.ODDS = {
      "home": "Sociedad",
      "away": "Osasuna",
      "fair": [
-      0.5825,
-      0.2252,
-      0.1923
+      0.5914,
+      0.2207,
+      0.1879
      ],
      "elo": [
       0.5146,
@@ -1354,28 +2122,51 @@ window.ODDS = {
       0.2174
      ],
      "avg": [
-      1.66,
-      4.07,
-      4.72
+      1.65,
+      4.19,
+      4.88
      ],
      "best": [
-      1.73,
-      4.2,
-      4.9
+      1.7,
+      4.33,
+      5.5
      ],
      "books": [
-      "Svenska Spel",
-      "Betinia",
+      "Nya Expekt",
+      "Nya Expekt",
       "Svenska Spel"
      ],
-     "pick": null,
-     "value": 0.0077,
-     "margin": 0.0591,
-     "book_sum": 1.0202,
+     "pick": "A",
+     "value": 0.0333,
+     "margin": 0.0518,
+     "book_sum": 1.001,
      "arb": false,
      "check": false,
-     "stake": 0.0,
-     "ou": null
+     "stake": 0.0019,
+     "ou": {
+      "fair": [
+       0.5978,
+       0.4022
+      ],
+      "avg": [
+       1.6,
+       2.29
+      ],
+      "best": [
+       1.63,
+       2.41
+      ],
+      "books": [
+       "Svenska Spel",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0256,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 13,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "SP1_20270102_Vallecano_Ath Madrid",
@@ -1384,9 +2175,9 @@ window.ODDS = {
      "home": "Vallecano",
      "away": "Ath Madrid",
      "fair": [
-      0.203,
-      0.2356,
-      0.5614
+      0.1925,
+      0.2322,
+      0.5753
      ],
      "elo": [
       0.2282,
@@ -1394,50 +2185,50 @@ window.ODDS = {
       0.4849
      ],
      "avg": [
-      4.5,
-      3.91,
-      1.72
+      4.79,
+      4.01,
+      1.69
      ],
      "best": [
-      4.7,
-      4.0,
-      1.76
+      5.1,
+      4.2,
+      1.75
      ],
      "books": [
       "Svenska Spel",
-      "Betinia",
-      "Svenska Spel"
+      "Svenska Spel",
+      "Nya Expekt"
      ],
      "pick": null,
-     "value": -0.0119,
-     "margin": 0.0579,
-     "book_sum": 1.0309,
+     "value": 0.0068,
+     "margin": 0.049,
+     "book_sum": 1.0056,
      "arb": false,
      "check": false,
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5607,
-       0.4393
+       0.5673,
+       0.4327
       ],
       "avg": [
-       1.69,
-       2.11
+       1.68,
+       2.15
       ],
       "best": [
        1.73,
-       2.13
+       2.23
       ],
       "books": [
        "Betsson",
-       "Betsson"
+       "Svenska Spel"
       ],
       "pick": null,
-      "value": -0.03,
+      "value": -0.0185,
       "stake": 0.0,
       "check": false,
-      "n_books": 12,
-      "fetched": "2026-12-25 17:38"
+      "n_books": 15,
+      "fetched": "2027-01-01 18:30"
      }
     },
     {
@@ -1447,9 +2238,9 @@ window.ODDS = {
      "home": "Celta",
      "away": "La Coruna",
      "fair": [
-      0.5147,
-      0.261,
-      0.2242
+      0.5062,
+      0.2676,
+      0.2263
      ],
      "elo": [
       0.5281,
@@ -1457,28 +2248,51 @@ window.ODDS = {
       0.2075
      ],
      "avg": [
-      1.87,
-      3.54,
-      4.09
+      1.91,
+      3.5,
+      4.11
      ],
      "best": [
-      1.9,
+      1.98,
       3.65,
-      4.5
+      4.35
      ],
      "books": [
-      "Hajper",
+      "Nya Expekt",
       "Svenska Spel",
       "Svenska Spel"
      ],
      "pick": null,
-     "value": 0.0091,
-     "margin": 0.0621,
-     "book_sum": 1.0225,
+     "value": 0.0022,
+     "margin": 0.052,
+     "book_sum": 1.0089,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.4629,
+       0.5371
+      ],
+      "avg": [
+       2.03,
+       1.77
+      ],
+      "best": [
+       2.09,
+       1.77
+      ],
+      "books": [
+       "Betsson",
+       "Svenska Spel"
+      ],
+      "pick": null,
+      "value": -0.0326,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 17,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "SP1_20270103_Malaga_Elche",
@@ -1487,9 +2301,9 @@ window.ODDS = {
      "home": "Malaga",
      "away": "Elche",
      "fair": [
-      0.3787,
-      0.2639,
-      0.3574
+      0.3815,
+      0.2681,
+      0.3504
      ],
      "elo": [
       0.2884,
@@ -1498,27 +2312,50 @@ window.ODDS = {
      ],
      "avg": [
       2.5,
-      3.52,
-      2.64
+      3.5,
+      2.71
      ],
      "best": [
       2.55,
       3.6,
-      2.8
+      2.85
      ],
      "books": [
       "Svenska Spel",
-      "Betinia",
+      "Svenska Spel",
       "Svenska Spel"
      ],
      "pick": null,
-     "value": 0.0006,
-     "margin": 0.0622,
-     "book_sum": 1.0271,
+     "value": -0.0014,
+     "margin": 0.054,
+     "book_sum": 1.0208,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.547,
+       0.453
+      ],
+      "avg": [
+       1.74,
+       2.06
+      ],
+      "best": [
+       1.79,
+       2.1
+      ],
+      "books": [
+       "Svenska Spel",
+       "Nya Expekt"
+      ],
+      "pick": null,
+      "value": -0.0209,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 16,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "SP1_20270103_Real Madrid_Getafe",
@@ -1527,9 +2364,9 @@ window.ODDS = {
      "home": "Real Madrid",
      "away": "Getafe",
      "fair": [
-      0.9057,
-      0.0664,
-      0.0279
+      0.9129,
+      0.0612,
+      0.0259
      ],
      "elo": [
       0.8211,
@@ -1537,24 +2374,24 @@ window.ODDS = {
       0.0426
      ],
      "avg": [
-      1.09,
-      10.58,
-      22.47
+      1.08,
+      11.85,
+      25.39
      ],
      "best": [
-      1.11,
-      11.0,
-      28.0
+      1.1,
+      14.0,
+      31.0
      ],
      "books": [
-      "Svenska Spel",
       "Betinia",
-      "Betsson"
+      "Svenska Spel",
+      "Nordic Bet"
      ],
      "pick": null,
-     "value": 0.0053,
-     "margin": 0.0564,
-     "book_sum": 1.0275,
+     "value": 0.0042,
+     "margin": 0.0463,
+     "book_sum": 1.0128,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -1567,9 +2404,9 @@ window.ODDS = {
      "home": "Santander",
      "away": "Ath Bilbao",
      "fair": [
-      0.2231,
-      0.2219,
-      0.555
+      0.2156,
+      0.2159,
+      0.5685
      ],
      "elo": [
       0.3087,
@@ -1577,27 +2414,27 @@ window.ODDS = {
       0.3965
      ],
      "avg": [
-      4.09,
-      4.11,
-      1.74
+      4.28,
+      4.27,
+      1.71
      ],
      "best": [
-      4.3,
-      4.2,
-      1.79
+      4.7,
+      4.4,
+      1.75
      ],
      "books": [
       "Svenska Spel",
-      "Betinia",
-      "Svenska Spel"
+      "Svenska Spel",
+      "Nya Expekt"
      ],
-     "pick": null,
-     "value": -0.0065,
-     "margin": 0.0632,
-     "book_sum": 1.0293,
+     "pick": "H",
+     "value": 0.0133,
+     "margin": 0.054,
+     "book_sum": 1.0115,
      "arb": false,
      "check": false,
-     "stake": 0.0,
+     "stake": 0.0009,
      "ou": null
     },
     {
@@ -1607,9 +2444,9 @@ window.ODDS = {
      "home": "Villarreal",
      "away": "Sevilla",
      "fair": [
-      0.5014,
-      0.2435,
-      0.2551
+      0.508,
+      0.2409,
+      0.2511
      ],
      "elo": [
       0.5852,
@@ -1617,28 +2454,51 @@ window.ODDS = {
       0.1679
      ],
      "avg": [
-      1.92,
-      3.78,
-      3.62
+      1.9,
+      3.87,
+      3.72
      ],
      "best": [
-      1.95,
+      1.98,
       3.95,
-      3.8
+      4.0
      ],
      "books": [
-      "Mr Green",
+      "Nya Expekt",
       "Svenska Spel",
-      "Svenska Spel"
+      "Betinia"
      ],
      "pick": null,
-     "value": -0.0223,
-     "margin": 0.0624,
-     "book_sum": 1.0291,
+     "value": 0.0058,
+     "margin": 0.0533,
+     "book_sum": 1.0082,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.6077,
+       0.3923
+      ],
+      "avg": [
+       1.58,
+       2.36
+      ],
+      "best": [
+       1.58,
+       2.42
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0398,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 9,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "SP1_20270104_Betis_Alaves",
@@ -1647,9 +2507,9 @@ window.ODDS = {
      "home": "Betis",
      "away": "Alaves",
      "fair": [
-      0.5764,
-      0.2259,
-      0.1977
+      0.58,
+      0.2241,
+      0.1958
      ],
      "elo": [
       0.5702,
@@ -1657,31 +2517,117 @@ window.ODDS = {
       0.178
      ],
      "avg": [
-      1.68,
-      4.03,
-      4.57
+      1.67,
+      4.11,
+      4.67
      ],
      "best": [
-      1.77,
-      4.0,
-      4.85
+      1.74,
+      4.2,
+      4.9
      ],
      "books": [
       "Svenska Spel",
       "Betinia",
-      "Betsson"
+      "Svenska Spel"
      ],
-     "pick": "H",
-     "value": 0.0202,
-     "margin": 0.0635,
-     "book_sum": 1.0212,
+     "pick": null,
+     "value": 0.0093,
+     "margin": 0.0554,
+     "book_sum": 1.0169,
      "arb": false,
      "check": false,
-     "stake": 0.0066,
-     "ou": null
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.5871,
+       0.4129
+      ],
+      "avg": [
+       1.62,
+       2.23
+      ],
+      "best": [
+       1.68,
+       2.32
+      ],
+      "books": [
+       "Svenska Spel",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0136,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 14,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "SP1_20270108_Elche_Getafe",
+     "date": "2027-01-08",
+     "time": "21:00",
+     "home": "Elche",
+     "away": "Getafe",
+     "fair": [
+      0.4104,
+      0.2955,
+      0.2941
+     ],
+     "elo": [
+      0.4465,
+      0.283,
+      0.2705
+     ],
+     "avg": [
+      2.32,
+      3.16,
+      3.18
+     ],
+     "best": [
+      2.38,
+      3.25,
+      3.3
+     ],
+     "books": [
+      "Unibet",
+      "Unibet",
+      "Unibet"
+     ],
+     "pick": null,
+     "value": -0.0232,
+     "margin": 0.0617,
+     "book_sum": 1.0309,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.4105,
+       0.5895
+      ],
+      "avg": [
+       2.24,
+       1.61
+      ],
+      "best": [
+       2.36,
+       1.65
+      ],
+      "books": [
+       "Betsson",
+       "Unibet"
+      ],
+      "pick": null,
+      "value": -0.0273,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 13,
+      "fetched": "2027-01-01 18:30"
+     }
     }
    ],
-   "odds_at": "2026-12-28 21:05",
+   "odds_at": "2027-01-01 18:30",
    "track": {
     "n": 0,
     "clv": null,
@@ -1699,9 +2645,9 @@ window.ODDS = {
      "home": "Cagliari",
      "away": "Genoa",
      "fair": [
-      0.3473,
-      0.3142,
-      0.3386
+      0.3533,
+      0.314,
+      0.3327
      ],
      "elo": [
       0.3883,
@@ -1709,50 +2655,50 @@ window.ODDS = {
       0.3276
      ],
      "avg": [
-      2.72,
-      2.99,
-      2.78
+      2.69,
+      3.01,
+      2.85
      ],
      "best": [
-      2.88,
+      2.75,
       3.15,
-      2.88
+      2.95
      ],
      "books": [
+      "Nya Expekt",
       "Unibet",
-      "Unibet",
-      "Betsson"
+      "Unibet"
      ],
      "pick": null,
-     "value": 0.0002,
-     "margin": 0.0622,
-     "book_sum": 1.0119,
+     "value": -0.011,
+     "margin": 0.0544,
+     "book_sum": 1.0201,
      "arb": false,
      "check": false,
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.3686,
-       0.6314
+       0.3772,
+       0.6228
       ],
       "avg": [
-       2.47,
-       1.52
+       2.42,
+       1.54
       ],
       "best": [
-       2.6,
-       1.54
+       2.47,
+       1.56
       ],
       "books": [
        "Betsson",
-       "Unibet"
+       "Betsson"
       ],
       "pick": null,
-      "value": -0.0276,
+      "value": -0.0284,
       "stake": 0.0,
       "check": false,
-      "n_books": 12,
-      "fetched": "2026-12-25 17:38"
+      "n_books": 15,
+      "fetched": "2027-01-01 18:30"
      }
     },
     {
@@ -1762,9 +2708,9 @@ window.ODDS = {
      "home": "Fiorentina",
      "away": "Lazio",
      "fair": [
-      0.2788,
-      0.2463,
-      0.4749
+      0.2754,
+      0.246,
+      0.4786
      ],
      "elo": [
       0.1462,
@@ -1772,50 +2718,50 @@ window.ODDS = {
       0.623
      ],
      "avg": [
-      3.32,
-      3.73,
+      3.39,
+      3.77,
       2.01
      ],
      "best": [
-      3.45,
       3.75,
-      2.1
+      3.9,
+      2.05
      ],
      "books": [
       "Unibet",
-      "Betinia",
-      "Unibet"
+      "Unibet",
+      "Betinia"
      ],
-     "pick": null,
-     "value": -0.0028,
-     "margin": 0.0654,
-     "book_sum": 1.0327,
+     "pick": "H",
+     "value": 0.0326,
+     "margin": 0.0585,
+     "book_sum": 1.0109,
      "arb": false,
      "check": false,
-     "stake": 0.0,
+     "stake": 0.003,
      "ou": {
       "fair": [
-       0.5889,
-       0.4111
+       0.6032,
+       0.3968
       ],
       "avg": [
-       1.62,
-       2.24
+       1.58,
+       2.32
       ],
       "best": [
-       1.66,
-       2.36
+       1.6,
+       2.4
       ],
       "books": [
        "Unibet",
        "Betsson"
       ],
       "pick": null,
-      "value": -0.0224,
+      "value": -0.0349,
       "stake": 0.0,
       "check": false,
       "n_books": 12,
-      "fetched": "2026-12-25 17:38"
+      "fetched": "2027-01-01 18:30"
      }
     },
     {
@@ -1825,9 +2771,9 @@ window.ODDS = {
      "home": "Monza",
      "away": "Milan",
      "fair": [
-      0.192,
-      0.2423,
-      0.5657
+      0.2177,
+      0.248,
+      0.5344
      ],
      "elo": [
       0.1354,
@@ -1835,28 +2781,51 @@ window.ODDS = {
       0.6401
      ],
      "avg": [
-      4.7,
-      3.78,
-      1.71
+      4.24,
+      3.74,
+      1.81
      ],
      "best": [
-      5.1,
-      3.95,
-      1.75
+      4.8,
+      4.0,
+      1.88
      ],
      "books": [
       "Unibet",
       "Unibet",
-      "Betsson"
+      "Nya Expekt"
      ],
-     "pick": null,
-     "value": -0.0101,
-     "margin": 0.0638,
-     "book_sum": 1.0207,
-     "arb": false,
+     "pick": "H",
+     "value": 0.0448,
+     "margin": 0.0557,
+     "book_sum": 0.9902,
+     "arb": true,
      "check": false,
-     "stake": 0.0,
-     "ou": null
+     "stake": 0.0029,
+     "ou": {
+      "fair": [
+       0.5397,
+       0.4603
+      ],
+      "avg": [
+       1.76,
+       2.03
+      ],
+      "best": [
+       1.78,
+       2.08
+      ],
+      "books": [
+       "Betsson",
+       "Nya Expekt"
+      ],
+      "pick": null,
+      "value": -0.0393,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 18,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "I1_20270102_Roma_Frosinone",
@@ -1865,9 +2834,9 @@ window.ODDS = {
      "home": "Roma",
      "away": "Frosinone",
      "fair": [
-      0.6876,
-      0.1621,
-      0.1503
+      0.6827,
+      0.1613,
+      0.156
      ],
      "elo": [
       0.6561,
@@ -1875,27 +2844,27 @@ window.ODDS = {
       0.1156
      ],
      "avg": [
-      1.41,
-      5.38,
-      5.77
+      1.43,
+      5.51,
+      5.68
      ],
      "best": [
-      1.44,
-      5.75,
-      6.5
+      1.47,
+      5.8,
+      7.0
      ],
      "books": [
-      "Betinia",
+      "Nya Expekt",
       "Unibet",
       "Unibet"
      ],
-     "pick": null,
-     "value": -0.0098,
-     "margin": 0.0663,
-     "book_sum": 1.0222,
-     "arb": false,
+     "pick": "A",
+     "value": 0.0923,
+     "margin": 0.0574,
+     "book_sum": 0.9955,
+     "arb": true,
      "check": false,
-     "stake": 0.0,
+     "stake": 0.0038,
      "ou": null
     },
     {
@@ -1905,9 +2874,9 @@ window.ODDS = {
      "home": "Torino",
      "away": "Venezia",
      "fair": [
-      0.4184,
-      0.2858,
-      0.2958
+      0.4209,
+      0.2889,
+      0.2903
      ],
      "elo": [
       0.5905,
@@ -1915,50 +2884,50 @@ window.ODDS = {
       0.1586
      ],
      "avg": [
-      2.27,
+      2.28,
       3.26,
-      3.15
+      3.24
      ],
      "best": [
       2.35,
-      3.5,
-      3.25
+      3.45,
+      3.35
      ],
      "books": [
+      "Nya Expekt",
       "Unibet",
-      "Unibet",
-      "Nordic Bet"
+      "Betsson"
      ],
      "pick": null,
-     "value": 0.0002,
-     "margin": 0.0637,
-     "book_sum": 1.0189,
+     "value": -0.0035,
+     "margin": 0.0547,
+     "book_sum": 1.0139,
      "arb": false,
      "check": false,
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.4779,
-       0.5221
+       0.4741,
+       0.5259
       ],
       "avg": [
-       1.96,
-       1.81
+       1.98,
+       1.8
       ],
       "best": [
-       2.0,
-       1.83
+       2.03,
+       1.85
       ],
       "books": [
        "Betsson",
        "Unibet"
       ],
       "pick": null,
-      "value": -0.0442,
+      "value": -0.0271,
       "stake": 0.0,
       "check": false,
-      "n_books": 14,
-      "fetched": "2026-12-25 17:38"
+      "n_books": 19,
+      "fetched": "2027-01-01 18:30"
      }
     },
     {
@@ -1968,9 +2937,9 @@ window.ODDS = {
      "home": "Bologna",
      "away": "Juventus",
      "fair": [
-      0.2414,
-      0.2818,
-      0.4768
+      0.2372,
+      0.2794,
+      0.4834
      ],
      "elo": [
       0.3548,
@@ -1978,28 +2947,51 @@ window.ODDS = {
       0.3613
      ],
      "avg": [
-      3.82,
-      3.3,
-      2.01
+      3.92,
+      3.35,
+      1.99
      ],
      "best": [
-      3.85,
-      3.4,
-      2.08
+      4.1,
+      3.45,
+      2.07
      ],
      "books": [
-      "Hajper",
       "ATG",
-      "Betsson"
+      "Nya Expekt",
+      "ATG"
      ],
      "pick": null,
-     "value": -0.0082,
-     "margin": 0.0625,
-     "book_sum": 1.0346,
+     "value": 0.0007,
+     "margin": 0.0553,
+     "book_sum": 1.0168,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.4384,
+       0.5616
+      ],
+      "avg": [
+       2.12,
+       1.69
+      ],
+      "best": [
+       2.2,
+       1.73
+      ],
+      "books": [
+       "ATG",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0284,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 18,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "I1_20270103_Como_Lecce",
@@ -2008,9 +3000,9 @@ window.ODDS = {
      "home": "Como",
      "away": "Lecce",
      "fair": [
-      0.7706,
-      0.1447,
-      0.0847
+      0.7829,
+      0.138,
+      0.079
      ],
      "elo": [
       0.7457,
@@ -2018,24 +3010,24 @@ window.ODDS = {
       0.0666
      ],
      "avg": [
-      1.27,
-      5.89,
-      9.62
+      1.25,
+      6.2,
+      10.37
      ],
      "best": [
-      1.29,
-      6.33,
-      11.0
+      1.27,
+      6.5,
+      12.0
      ],
      "books": [
-      "888sport",
       "Betinia",
-      "Unibet"
+      "Unibet",
+      "Betsson"
      ],
      "pick": null,
-     "value": -0.006,
-     "margin": 0.0612,
-     "book_sum": 1.0241,
+     "value": -0.0057,
+     "margin": 0.0557,
+     "book_sum": 1.0246,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2048,9 +3040,9 @@ window.ODDS = {
      "home": "Inter",
      "away": "Sassuolo",
      "fair": [
-      0.8065,
-      0.1189,
-      0.0746
+      0.7976,
+      0.1232,
+      0.0792
      ],
      "elo": [
       0.7932,
@@ -2058,24 +3050,24 @@ window.ODDS = {
       0.0453
      ],
      "avg": [
-      1.22,
-      6.94,
-      10.6
+      1.23,
+      6.9,
+      10.38
      ],
      "best": [
-      1.24,
-      7.5,
+      1.26,
+      7.1,
       12.5
      ],
      "books": [
-      "ATG",
-      "Betinia",
+      "Nya Expekt",
+      "Betsson",
       "ATG"
      ],
      "pick": null,
-     "value": 0.0001,
-     "margin": 0.0608,
-     "book_sum": 1.0198,
+     "value": 0.005,
+     "margin": 0.0529,
+     "book_sum": 1.0145,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2088,9 +3080,9 @@ window.ODDS = {
      "home": "Parma",
      "away": "Napoli",
      "fair": [
-      0.116,
-      0.1842,
-      0.6998
+      0.1185,
+      0.1866,
+      0.6949
      ],
      "elo": [
       0.1727,
@@ -2098,28 +3090,51 @@ window.ODDS = {
       0.5832
      ],
      "avg": [
-      7.36,
-      4.79,
-      1.39
+      7.37,
+      4.82,
+      1.41
      ],
      "best": [
       8.5,
-      5.0,
-      1.41
+      5.1,
+      1.44
      ],
      "books": [
       "Unibet",
-      "Betinia",
-      "Unibet"
+      "Unibet",
+      "Nya Expekt"
      ],
      "pick": null,
-     "value": -0.0133,
-     "margin": 0.0629,
-     "book_sum": 1.0269,
+     "value": 0.007,
+     "margin": 0.0546,
+     "book_sum": 1.0082,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.587,
+       0.413
+      ],
+      "avg": [
+       1.62,
+       2.23
+      ],
+      "best": [
+       1.65,
+       2.28
+      ],
+      "books": [
+       "Betsson",
+       "Unibet"
+      ],
+      "pick": null,
+      "value": -0.0315,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 15,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "I1_20270103_Udinese_Atalanta",
@@ -2128,9 +3143,9 @@ window.ODDS = {
      "home": "Udinese",
      "away": "Atalanta",
      "fair": [
-      0.2838,
-      0.2554,
-      0.4608
+      0.2782,
+      0.2573,
+      0.4645
      ],
      "elo": [
       0.245,
@@ -2138,28 +3153,51 @@ window.ODDS = {
       0.486
      ],
      "avg": [
-      3.27,
-      3.6,
+      3.36,
+      3.62,
       2.07
      ],
      "best": [
-      3.4,
-      3.75,
-      2.16
+      3.5,
+      3.8,
+      2.15
      ],
      "books": [
-      "Betsson",
+      "Betinia",
       "ATG",
-      "ATG"
+      "Nya Expekt"
      ],
      "pick": null,
-     "value": -0.0048,
-     "margin": 0.0665,
-     "book_sum": 1.0237,
+     "value": -0.0013,
+     "margin": 0.0566,
+     "book_sum": 1.014,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.5905,
+       0.4095
+      ],
+      "avg": [
+       1.61,
+       2.25
+      ],
+      "best": [
+       1.63,
+       2.32
+      ],
+      "books": [
+       "ATG",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0375,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 15,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "I1_20270105_Genoa_Monza",
@@ -2168,9 +3206,9 @@ window.ODDS = {
      "home": "Genoa",
      "away": "Monza",
      "fair": [
-      0.4132,
-      0.2816,
-      0.3052
+      0.4125,
+      0.2828,
+      0.3047
      ],
      "elo": [
       0.4629,
@@ -2178,14 +3216,14 @@ window.ODDS = {
       0.2586
      ],
      "avg": [
-      2.29,
-      3.28,
-      3.04
+      2.3,
+      3.29,
+      3.07
      ],
      "best": [
       2.38,
       3.45,
-      3.4
+      3.45
      ],
      "books": [
       "Betsson",
@@ -2193,13 +3231,36 @@ window.ODDS = {
       "Unibet"
      ],
      "pick": "A",
-     "value": 0.0375,
-     "margin": 0.0701,
-     "book_sum": 1.0041,
-     "arb": false,
+     "value": 0.0511,
+     "margin": 0.0642,
+     "book_sum": 0.9999,
+     "arb": true,
      "check": false,
-     "stake": 0.0039,
-     "ou": null
+     "stake": 0.0052,
+     "ou": {
+      "fair": [
+       0.4523,
+       0.5477
+      ],
+      "avg": [
+       2.05,
+       1.72
+      ],
+      "best": [
+       2.09,
+       1.76
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0361,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 15,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "I1_20270105_Milan_Fiorentina",
@@ -2208,9 +3269,9 @@ window.ODDS = {
      "home": "Milan",
      "away": "Fiorentina",
      "fair": [
-      0.544,
-      0.2389,
-      0.2171
+      0.5507,
+      0.2372,
+      0.2121
      ],
      "elo": [
       0.6968,
@@ -2218,28 +3279,51 @@ window.ODDS = {
       0.092
      ],
      "avg": [
-      1.77,
-      3.81,
-      4.16
+      1.75,
+      3.86,
+      4.28
      ],
      "best": [
-      1.83,
-      3.9,
-      4.4
+      1.82,
+      4.0,
+      4.6
      ],
      "books": [
       "Unibet",
-      "Betsson",
+      "Betinia",
       "Betsson"
      ],
      "pick": null,
-     "value": -0.0045,
-     "margin": 0.0689,
-     "book_sum": 1.0301,
+     "value": 0.0023,
+     "margin": 0.0642,
+     "book_sum": 1.0168,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.548,
+       0.452
+      ],
+      "avg": [
+       1.72,
+       2.05
+      ],
+      "best": [
+       1.76,
+       2.09
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0355,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 15,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "I1_20270105_Venezia_Roma",
@@ -2248,9 +3332,9 @@ window.ODDS = {
      "home": "Venezia",
      "away": "Roma",
      "fair": [
-      0.1539,
-      0.1995,
-      0.6466
+      0.1515,
+      0.1992,
+      0.6493
      ],
      "elo": [
       0.0858,
@@ -2258,31 +3342,449 @@ window.ODDS = {
       0.7266
      ],
      "avg": [
-      5.65,
-      4.44,
-      1.5
+      5.78,
+      4.48,
+      1.49
      ],
      "best": [
-      6.33,
-      4.55,
-      1.56
+      6.4,
+      4.7,
+      1.53
      ],
      "books": [
-      "Betinia",
-      "Betsson",
+      "Unibet",
+      "Nya Expekt",
       "Unibet"
      ],
      "pick": null,
-     "value": 0.0087,
-     "margin": 0.07,
-     "book_sum": 1.0188,
+     "value": -0.0066,
+     "margin": 0.0656,
+     "book_sum": 1.0226,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.6143,
+       0.3857
+      ],
+      "avg": [
+       1.57,
+       2.42
+      ],
+      "best": [
+       1.55,
+       2.48
+      ],
+      "books": [
+       "Nordic Bet",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0434,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 6,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "I1_20270106_Atalanta_Como",
+     "date": "2027-01-06",
+     "time": "18:00",
+     "home": "Atalanta",
+     "away": "Como",
+     "fair": [
+      0.3009,
+      0.2444,
+      0.4547
+     ],
+     "elo": [
+      0.3027,
+      0.2797,
+      0.4176
+     ],
+     "avg": [
+      3.09,
+      3.76,
+      2.1
+     ],
+     "best": [
+      3.25,
+      3.95,
+      2.15
+     ],
+     "books": [
+      "Unibet",
+      "Unibet",
+      "Nordic Bet"
+     ],
+     "pick": null,
+     "value": -0.0221,
+     "margin": 0.0658,
+     "book_sum": 1.026,
      "arb": false,
      "check": false,
      "stake": 0.0,
      "ou": null
+    },
+    {
+     "id": "I1_20270106_Frosinone_Bologna",
+     "date": "2027-01-06",
+     "time": "15:00",
+     "home": "Frosinone",
+     "away": "Bologna",
+     "fair": [
+      0.4077,
+      0.248,
+      0.3443
+     ],
+     "elo": [
+      0.3129,
+      0.2809,
+      0.4062
+     ],
+     "avg": [
+      2.33,
+      3.72,
+      2.73
+     ],
+     "best": [
+      2.38,
+      3.8,
+      2.88
+     ],
+     "books": [
+      "888sport",
+      "Betinia",
+      "Unibet"
+     ],
+     "pick": null,
+     "value": -0.0085,
+     "margin": 0.0637,
+     "book_sum": 1.0305,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": null
+    },
+    {
+     "id": "I1_20270106_Juventus_Torino",
+     "date": "2027-01-06",
+     "time": "12:30",
+     "home": "Juventus",
+     "away": "Torino",
+     "fair": [
+      0.6546,
+      0.2092,
+      0.1362
+     ],
+     "elo": [
+      0.6143,
+      0.2433,
+      0.1424
+     ],
+     "avg": [
+      1.48,
+      4.29,
+      6.41
+     ],
+     "best": [
+      1.5,
+      4.5,
+      7.0
+     ],
+     "books": [
+      "888sport",
+      "Betinia",
+      "Unibet"
+     ],
+     "pick": null,
+     "value": -0.0181,
+     "margin": 0.0628,
+     "book_sum": 1.0317,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.5137,
+       0.4863
+      ],
+      "avg": [
+       1.83,
+       1.92
+      ],
+      "best": [
+       1.86,
+       1.96
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0446,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 15,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "I1_20270106_Lazio_Inter",
+     "date": "2027-01-06",
+     "time": "20:45",
+     "home": "Lazio",
+     "away": "Inter",
+     "fair": [
+      0.3577,
+      0.2555,
+      0.3868
+     ],
+     "elo": [
+      0.3106,
+      0.2807,
+      0.4087
+     ],
+     "avg": [
+      2.64,
+      3.62,
+      2.45
+     ],
+     "best": [
+      2.85,
+      3.75,
+      2.52
+     ],
+     "books": [
+      "Unibet",
+      "Unibet",
+      "Nordic Bet"
+     ],
+     "pick": "H",
+     "value": 0.0193,
+     "margin": 0.0637,
+     "book_sum": 1.0144,
+     "arb": false,
+     "check": false,
+     "stake": 0.0026,
+     "ou": {
+      "fair": [
+       0.6056,
+       0.3944
+      ],
+      "avg": [
+       1.57,
+       2.32
+      ],
+      "best": [
+       1.6,
+       2.48
+      ],
+      "books": [
+       "Unibet",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0219,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 7,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "I1_20270106_Lecce_Parma",
+     "date": "2027-01-06",
+     "time": "15:00",
+     "home": "Lecce",
+     "away": "Parma",
+     "fair": [
+      0.478,
+      0.2745,
+      0.2476
+     ],
+     "elo": [
+      0.4097,
+      0.2833,
+      0.3069
+     ],
+     "avg": [
+      2.0,
+      3.38,
+      3.73
+     ],
+     "best": [
+      2.06,
+      3.5,
+      3.8
+     ],
+     "books": [
+      "Unibet",
+      "Unibet",
+      "Betinia"
+     ],
+     "pick": null,
+     "value": -0.0154,
+     "margin": 0.0627,
+     "book_sum": 1.0343,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.4613,
+       0.5387
+      ],
+      "avg": [
+       2.01,
+       1.75
+      ],
+      "best": [
+       2.07,
+       1.78
+      ],
+      "books": [
+       "Unibet",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.041,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 14,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "I1_20270107_Napoli_Cagliari",
+     "date": "2027-01-07",
+     "time": "20:45",
+     "home": "Napoli",
+     "away": "Cagliari",
+     "fair": [
+      0.6971,
+      0.1881,
+      0.1148
+     ],
+     "elo": [
+      0.6595,
+      0.2269,
+      0.1136
+     ],
+     "avg": [
+      1.4,
+      4.7,
+      7.43
+     ],
+     "best": [
+      1.43,
+      4.9,
+      8.0
+     ],
+     "books": [
+      "Unibet",
+      "Betsson",
+      "Betsson"
+     ],
+     "pick": null,
+     "value": -0.0032,
+     "margin": 0.0632,
+     "book_sum": 1.0284,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.5593,
+       0.4407
+      ],
+      "avg": [
+       1.69,
+       2.1
+      ],
+      "best": [
+       1.71,
+       2.16
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0437,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 14,
+      "fetched": "2027-01-01 18:30"
+     }
+    },
+    {
+     "id": "I1_20270107_Sassuolo_Udinese",
+     "date": "2027-01-07",
+     "time": "18:30",
+     "home": "Sassuolo",
+     "away": "Udinese",
+     "fair": [
+      0.4279,
+      0.2703,
+      0.3018
+     ],
+     "elo": [
+      0.41,
+      0.2833,
+      0.3067
+     ],
+     "avg": [
+      2.22,
+      3.43,
+      3.09
+     ],
+     "best": [
+      2.25,
+      3.55,
+      3.25
+     ],
+     "books": [
+      "Nordic Bet",
+      "Unibet",
+      "Unibet"
+     ],
+     "pick": null,
+     "value": -0.0192,
+     "margin": 0.065,
+     "book_sum": 1.0338,
+     "arb": false,
+     "check": false,
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.5021,
+       0.4979
+      ],
+      "avg": [
+       1.87,
+       1.88
+      ],
+      "best": [
+       1.91,
+       1.91
+      ],
+      "books": [
+       "Betsson",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0411,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 15,
+      "fetched": "2027-01-01 18:30"
+     }
     }
    ],
-   "odds_at": "2026-12-28 21:05",
+   "odds_at": "2027-01-01 18:30",
    "track": {
     "n": 0,
     "clv": null,
@@ -2311,9 +3813,9 @@ window.ODDS = {
      "home": "Brest",
      "away": "Marseille",
      "fair": [
-      0.36,
-      0.2645,
-      0.3755
+      0.3514,
+      0.265,
+      0.3836
      ],
      "elo": [
       0.3111,
@@ -2321,50 +3823,50 @@ window.ODDS = {
       0.4131
      ],
      "avg": [
-      2.62,
-      3.51,
-      2.52
+      2.69,
+      3.52,
+      2.48
      ],
      "best": [
-      2.7,
+      2.8,
       3.7,
-      2.65
+      2.63
      ],
      "books": [
-      "Unibet",
+      "Nya Expekt",
       "Unibet",
       "Unibet"
      ],
      "pick": null,
-     "value": -0.0049,
-     "margin": 0.0628,
-     "book_sum": 1.018,
+     "value": 0.0088,
+     "margin": 0.0583,
+     "book_sum": 1.0076,
      "arb": false,
      "check": false,
      "stake": 0.0,
      "ou": {
       "fair": [
-       0.5641,
-       0.4359
+       0.5708,
+       0.4292
       ],
       "avg": [
-       1.69,
-       2.14
+       1.67,
+       2.17
       ],
       "best": [
-       1.73,
-       2.2
+       1.7,
+       2.25
       ],
       "books": [
        "Betsson",
        "Unibet"
       ],
       "pick": null,
-      "value": -0.024,
+      "value": -0.0297,
       "stake": 0.0,
       "check": false,
-      "n_books": 12,
-      "fetched": "2026-12-25 17:38"
+      "n_books": 14,
+      "fetched": "2027-01-01 18:30"
      }
     },
     {
@@ -2374,9 +3876,9 @@ window.ODDS = {
      "home": "Lorient",
      "away": "Auxerre",
      "fair": [
-      0.558,
-      0.2516,
-      0.1904
+      0.6016,
+      0.2382,
+      0.1602
      ],
      "elo": [
       0.5485,
@@ -2384,28 +3886,51 @@ window.ODDS = {
       0.2018
      ],
      "avg": [
-      1.73,
-      3.66,
-      4.75
+      1.61,
+      3.86,
+      5.61
      ],
      "best": [
-      1.81,
-      3.85,
-      5.0
+      1.67,
+      4.1,
+      6.0
      ],
      "books": [
       "Unibet",
-      "Unibet",
-      "CampoBet"
+      "Nya Expekt",
+      "Nya Expekt"
      ],
      "pick": null,
-     "value": 0.01,
-     "margin": 0.062,
-     "book_sum": 1.0122,
+     "value": 0.0047,
+     "margin": 0.0565,
+     "book_sum": 1.0094,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.4676,
+       0.5324
+      ],
+      "avg": [
+       2.01,
+       1.78
+      ],
+      "best": [
+       2.06,
+       1.83
+      ],
+      "books": [
+       "Betsson",
+       "Unibet"
+      ],
+      "pick": null,
+      "value": -0.0257,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 17,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "F1_20270102_Monaco_Nice",
@@ -2414,9 +3939,9 @@ window.ODDS = {
      "home": "Monaco",
      "away": "Nice",
      "fair": [
-      0.4992,
-      0.2502,
-      0.2506
+      0.501,
+      0.2508,
+      0.2482
      ],
      "elo": [
       0.5388,
@@ -2425,27 +3950,50 @@ window.ODDS = {
      ],
      "avg": [
       1.92,
-      3.68,
-      3.68
+      3.71,
+      3.74
      ],
      "best": [
-      1.98,
-      3.85,
-      3.9
+      2.0,
+      3.9,
+      4.0
      ],
      "books": [
       "Nya Expekt",
       "ATG",
-      "ATG"
+      "CampoBet"
      ],
      "pick": null,
-     "value": -0.0116,
-     "margin": 0.0633,
-     "book_sum": 1.0212,
+     "value": 0.002,
+     "margin": 0.057,
+     "book_sum": 1.0064,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.5851,
+       0.4149
+      ],
+      "avg": [
+       1.63,
+       2.23
+      ],
+      "best": [
+       1.65,
+       2.28
+      ],
+      "books": [
+       "Betsson",
+       "ATG"
+      ],
+      "pick": null,
+      "value": -0.0346,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 13,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "F1_20270102_Toulouse_Angers",
@@ -2454,9 +4002,9 @@ window.ODDS = {
      "home": "Toulouse",
      "away": "Angers",
      "fair": [
-      0.6494,
-      0.2008,
-      0.1498
+      0.6585,
+      0.1998,
+      0.1417
      ],
      "elo": [
       0.6198,
@@ -2464,28 +4012,51 @@ window.ODDS = {
       0.1517
      ],
      "avg": [
-      1.5,
-      4.48,
-      5.89
+      1.48,
+      4.52,
+      6.24
      ],
      "best": [
-      1.55,
-      4.75,
-      6.4
+      1.52,
+      4.8,
+      6.6
      ],
      "books": [
-      "Unibet",
       "CampoBet",
-      "Unibet"
+      "Nya Expekt",
+      "Nordic Bet"
      ],
      "pick": null,
-     "value": 0.0065,
-     "margin": 0.0608,
-     "book_sum": 1.0119,
+     "value": 0.0009,
+     "margin": 0.0578,
+     "book_sum": 1.0177,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.5949,
+       0.4051
+      ],
+      "avg": [
+       1.6,
+       2.27
+      ],
+      "best": [
+       1.65,
+       2.38
+      ],
+      "books": [
+       "Betsson",
+       "Unibet"
+      ],
+      "pick": null,
+      "value": -0.0185,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 13,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "F1_20270102_Troyes_Rennes",
@@ -2494,9 +4065,9 @@ window.ODDS = {
      "home": "Troyes",
      "away": "Rennes",
      "fair": [
-      0.2635,
-      0.2472,
-      0.4894
+      0.2651,
+      0.2478,
+      0.4872
      ],
      "elo": [
       0.1966,
@@ -2504,28 +4075,51 @@ window.ODDS = {
       0.5475
      ],
      "avg": [
-      3.51,
-      3.73,
-      1.96
+      3.52,
+      3.75,
+      1.98
      ],
      "best": [
-      3.65,
-      3.9,
-      2.04
+      3.7,
+      3.85,
+      2.05
      ],
      "books": [
       "Svenska Spel",
       "Svenska Spel",
-      "Svenska Spel"
+      "Nya Expekt"
      ],
      "pick": null,
-     "value": -0.0017,
-     "margin": 0.0632,
-     "book_sum": 1.0206,
+     "value": -0.0013,
+     "margin": 0.0571,
+     "book_sum": 1.0178,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.6029,
+       0.3971
+      ],
+      "avg": [
+       1.59,
+       2.32
+      ],
+      "best": [
+       1.62,
+       2.41
+      ],
+      "books": [
+       "Svenska Spel",
+       "Betsson"
+      ],
+      "pick": null,
+      "value": -0.0233,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 11,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "F1_20270103_Le Mans_Lyon",
@@ -2534,9 +4128,9 @@ window.ODDS = {
      "home": "Le Mans",
      "away": "Lyon",
      "fair": [
-      0.2351,
-      0.2636,
-      0.5013
+      0.2428,
+      0.2662,
+      0.4911
      ],
      "elo": [
       0.2548,
@@ -2544,28 +4138,51 @@ window.ODDS = {
       0.4757
      ],
      "avg": [
-      3.91,
+      3.83,
       3.51,
-      1.92
+      1.96
      ],
      "best": [
-      4.2,
-      3.8,
-      2.0
+      4.0,
+      3.75,
+      2.05
      ],
      "books": [
       "Unibet",
       "Unibet",
-      "CampoBet"
+      "Nya Expekt"
      ],
      "pick": null,
-     "value": 0.0025,
-     "margin": 0.0628,
-     "book_sum": 1.0013,
+     "value": 0.0067,
+     "margin": 0.0548,
+     "book_sum": 1.0045,
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.4977,
+       0.5023
+      ],
+      "avg": [
+       1.9,
+       1.88
+      ],
+      "best": [
+       1.93,
+       1.91
+      ],
+      "books": [
+       "Betsson",
+       "Unibet"
+      ],
+      "pick": null,
+      "value": -0.0394,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 17,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "F1_20270103_Lens_Paris SG",
@@ -2574,9 +4191,9 @@ window.ODDS = {
      "home": "Lens",
      "away": "Paris SG",
      "fair": [
-      0.1949,
-      0.2042,
-      0.6009
+      0.1881,
+      0.2058,
+      0.6061
      ],
      "elo": [
       0.2298,
@@ -2584,24 +4201,24 @@ window.ODDS = {
       0.5054
      ],
      "avg": [
-      4.62,
-      4.42,
-      1.61
+      4.82,
+      4.43,
+      1.6
      ],
      "best": [
-      5.0,
+      5.05,
       4.6,
-      1.67
+      1.66
      ],
      "books": [
-      "ATG",
+      "Nordic Bet",
       "Nya Expekt",
       "ATG"
      ],
      "pick": null,
-     "value": 0.0035,
-     "margin": 0.0642,
-     "book_sum": 1.0162,
+     "value": 0.0062,
+     "margin": 0.0575,
+     "book_sum": 1.0178,
      "arb": false,
      "check": false,
      "stake": 0.0,
@@ -2614,9 +4231,9 @@ window.ODDS = {
      "home": "Lille",
      "away": "Strasbourg",
      "fair": [
-      0.4997,
-      0.2643,
-      0.236
+      0.5122,
+      0.2599,
+      0.2279
      ],
      "elo": [
       0.5463,
@@ -2624,28 +4241,51 @@ window.ODDS = {
       0.2034
      ],
      "avg": [
-      1.92,
-      3.5,
-      3.89
+      1.88,
+      3.58,
+      4.05
      ],
      "best": [
-      2.0,
-      3.8,
-      4.35
+      1.95,
+      3.75,
+      4.2
      ],
      "books": [
-      "CampoBet",
+      "Nya Expekt",
       "ATG",
-      "ATG"
+      "CampoBet"
      ],
-     "pick": "A",
-     "value": 0.0266,
-     "margin": 0.0633,
-     "book_sum": 0.993,
-     "arb": true,
+     "pick": null,
+     "value": -0.0012,
+     "margin": 0.0575,
+     "book_sum": 1.0176,
+     "arb": false,
      "check": false,
-     "stake": 0.002,
-     "ou": null
+     "stake": 0.0,
+     "ou": {
+      "fair": [
+       0.511,
+       0.489
+      ],
+      "avg": [
+       1.85,
+       1.93
+      ],
+      "best": [
+       1.89,
+       2.0
+      ],
+      "books": [
+       "Betsson",
+       "ATG"
+      ],
+      "pick": null,
+      "value": -0.0219,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 17,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "F1_20270103_Paris FC_Le Havre",
@@ -2654,8 +4294,8 @@ window.ODDS = {
      "home": "Paris FC",
      "away": "Le Havre",
      "fair": [
-      0.7324,
-      0.167,
+      0.7335,
+      0.1659,
       0.1006
      ],
      "elo": [
@@ -2665,13 +4305,13 @@ window.ODDS = {
      ],
      "avg": [
       1.33,
-      5.22,
-      8.33
+      5.31,
+      8.46
      ],
      "best": [
       1.36,
-      5.5,
-      10.0
+      5.6,
+      9.5
      ],
      "books": [
       "Nya Expekt",
@@ -2679,16 +4319,16 @@ window.ODDS = {
       "Unibet"
      ],
      "pick": null,
-     "value": 0.006,
-     "margin": 0.062,
-     "book_sum": 1.0171,
+     "value": -0.0025,
+     "margin": 0.0561,
+     "book_sum": 1.0191,
      "arb": false,
      "check": false,
      "stake": 0.0,
      "ou": null
     }
    ],
-   "odds_at": "2026-12-28 21:05",
+   "odds_at": "2027-01-01 18:30",
    "track": {
     "n": 0,
     "clv": null,
@@ -2737,7 +4377,30 @@ window.ODDS = {
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.5883,
+       0.4117
+      ],
+      "avg": [
+       1.6,
+       2.19
+      ],
+      "best": [
+       1.62,
+       2.23
+      ],
+      "books": [
+       "Betsson",
+       "ATG"
+      ],
+      "pick": null,
+      "value": -0.047,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 12,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "P1_20270103_Guimaraes_Rio Ave",
@@ -2777,7 +4440,30 @@ window.ODDS = {
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.5636,
+       0.4364
+      ],
+      "avg": [
+       1.66,
+       2.08
+      ],
+      "best": [
+       1.68,
+       2.12
+      ],
+      "books": [
+       "Nordic Bet",
+       "Nordic Bet"
+      ],
+      "pick": null,
+      "value": -0.0532,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 13,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "P1_20270103_Moreirense_Academico Viseu",
@@ -2817,7 +4503,30 @@ window.ODDS = {
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.4611,
+       0.5389
+      ],
+      "avg": [
+       1.99,
+       1.73
+      ],
+      "best": [
+       2.02,
+       1.77
+      ],
+      "books": [
+       "Nordic Bet",
+       "Nya Expekt"
+      ],
+      "pick": null,
+      "value": -0.0462,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 14,
+      "fetched": "2027-01-01 18:30"
+     }
     },
     {
      "id": "P1_20270104_Estoril_Maritimo",
@@ -2857,7 +4566,30 @@ window.ODDS = {
      "arb": false,
      "check": false,
      "stake": 0.0,
-     "ou": null
+     "ou": {
+      "fair": [
+       0.495,
+       0.505
+      ],
+      "avg": [
+       1.87,
+       1.83
+      ],
+      "best": [
+       1.97,
+       1.88
+      ],
+      "books": [
+       "ATG",
+       "Nordic Bet"
+      ],
+      "pick": null,
+      "value": -0.0249,
+      "stake": 0.0,
+      "check": false,
+      "n_books": 15,
+      "fetched": "2027-01-01 18:30"
+     }
     }
    ],
    "odds_at": "2026-12-30 18:04",

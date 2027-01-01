@@ -1,4 +1,16 @@
 date,time,home,away,avg_o,avg_u,best_o,best_u,book_o,book_u,n_books,fetched
-2027-01-02,12:30,Cagliari,Genoa,2.471,1.517,2.6,1.54,Betsson,Unibet,12,2026-12-25 17:38
-2027-01-02,15:00,Fiorentina,Lazio,1.618,2.243,1.66,2.36,Unibet,Betsson,12,2026-12-25 17:38
-2027-01-02,15:00,Torino,Venezia,1.961,1.809,2.0,1.83,Betsson,Unibet,14,2026-12-25 17:38
+2027-01-02,12:30,Cagliari,Genoa,2.423,1.537,2.47,1.56,Betsson,Betsson,15,2027-01-01 18:30
+2027-01-02,15:00,Fiorentina,Lazio,1.585,2.321,1.6,2.4,Unibet,Betsson,12,2027-01-01 18:30
+2027-01-02,15:00,Torino,Venezia,1.983,1.803,2.03,1.85,Betsson,Unibet,19,2027-01-01 18:30
+2027-01-02,20:45,Monza,Milan,1.757,2.032,1.78,2.08,Betsson,Nya Expekt,18,2027-01-01 18:30
+2027-01-03,15:00,Udinese,Atalanta,1.614,2.251,1.63,2.32,ATG,Betsson,15,2027-01-01 18:30
+2027-01-03,18:00,Parma,Napoli,1.623,2.234,1.65,2.28,Betsson,Unibet,15,2027-01-01 18:30
+2027-01-03,20:45,Bologna,Juventus,2.124,1.694,2.2,1.73,ATG,Betsson,18,2027-01-01 18:30
+2027-01-05,18:30,Venezia,Roma,1.57,2.415,1.55,2.48,Nordic Bet,Betsson,6,2027-01-01 18:30
+2027-01-05,18:30,Genoa,Monza,2.048,1.723,2.09,1.76,Betsson,Betsson,15,2027-01-01 18:30
+2027-01-05,20:45,Milan,Fiorentina,1.723,2.051,1.76,2.09,Betsson,Betsson,15,2027-01-01 18:30
+2027-01-06,12:30,Juventus,Torino,1.829,1.922,1.86,1.96,Betsson,Betsson,15,2027-01-01 18:30
+2027-01-06,15:00,Lecce,Parma,2.014,1.75,2.07,1.78,Unibet,Betsson,14,2027-01-01 18:30
+2027-01-06,20:45,Lazio,Inter,1.573,2.317,1.6,2.48,Unibet,Betsson,7,2027-01-01 18:30
+2027-01-07,18:30,Sassuolo,Udinese,1.868,1.882,1.91,1.91,Betsson,Betsson,15,2027-01-01 18:30
+2027-01-07,20:45,Napoli,Cagliari,1.692,2.099,1.71,2.16,Betsson,Betsson,14,2027-01-01 18:30
