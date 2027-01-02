@@ -1,6 +1,6 @@
 {
  "month": "2027-01",
- "spent": 8,
+ "spent": 10,
  "fetched": {
   "E0_20270101_Leeds_Everton": "2027-01-01 18:31",
   "E0_20270102_Brighton_Man United": "2027-01-01 18:31",
@@ -9,6 +9,8 @@
   "E0_20270102_Liverpool_Coventry": "2027-01-01 18:31",
   "E0_20270102_Nott'm Forest_Fulham": "2027-01-01 18:31",
   "E0_20270102_Sunderland_Hull": "2027-01-01 18:31",
-  "E0_20270102_Bournemouth_Aston Villa": "2027-01-01 18:31"
+  "E0_20270102_Bournemouth_Aston Villa": "2027-01-01 18:31",
+  "E0_20270103_Chelsea_Newcastle": "2027-01-02 17:22",
+  "E0_20270103_Man City_Tottenham": "2027-01-02 17:22"
  }
 }

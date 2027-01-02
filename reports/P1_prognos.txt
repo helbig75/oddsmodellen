@@ -1,8 +1,8 @@
-P1 Primeira Liga – prognos 2027-01-01
+P1 Primeira Liga – prognos 2027-01-02
 Rättvis P = marknadssnittet utan marginal (power). Signal = bästa odds ger ≥1% värde.
 
 Datum      Match                           Rättvis 1/X/2       Bästa odds         Elo 1/X/2        Signal
-2027-01-02 Sp Lisbon – Santa Clara         73%/17%/10%         1.35/5.25/9.00     74%/18%/8%       
-2027-01-03 Guimaraes – Rio Ave             64%/21%/15%         1.53/4.35/6.25     55%/26%/20%      
-2027-01-03 Moreirense – Academico Viseu    37%/29%/34%         2.63/3.25/2.80     42%/28%/30%      
-2027-01-04 Estoril – Maritimo              47%/27%/26%         2.08/3.40/3.55     53%/26%/21%      
+2027-01-02 Sp Lisbon – Santa Clara         73%/17%/10%         1.36/5.20/8.50     74%/18%/8%       
+2027-01-03 Guimaraes – Rio Ave             63%/21%/16%         1.55/4.35/6.25     55%/26%/20%      
+2027-01-03 Moreirense – Academico Viseu    37%/29%/34%         2.60/3.30/2.80     42%/28%/30%      
+2027-01-04 Estoril – Maritimo              45%/27%/29%         2.18/3.50/3.30     53%/26%/21%      

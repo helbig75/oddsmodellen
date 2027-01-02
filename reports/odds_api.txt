@@ -1,20 +1,13 @@
-2027-01-01 18:30
-Kvot före: använt 0, kvar 500. Gräns i projektet: 400/mån. Får vara använt i dag: 48.
+2027-01-02 17:21
+Kvot före: använt 30, kvar 470. Gräns i projektet: 400/mån. Får vara använt i dag: 77.
 E1: hoppas över (ingen match inom 8 dagar).
-P1: hoppas över (nästa match om 27 h, oddsen 48 h gamla).
 B1: hoppas över (ingen match inom 8 dagar).
 T1: hoppas över (ingen match inom 8 dagar).
-E0: 20 matcher (prio 1)
-I1: 20 matcher (prio 1)
-SP1: 13 matcher (prio 1)
-F1: 9 matcher (prio 2)
-N1: väntar – dagens krediter är slut (8 använt, prio 2).
-D1: väntar – dagens krediter är slut (8 använt, prio 2).
-E0 över/under: 16 matcher
-SP1 över/under: 9 matcher
-I1 över/under: 15 matcher
-D1 över/under: 1 matcher
-F1 över/under: 7 matcher
-P1 över/under: 4 matcher
-N1 över/under: 1 matcher
-Kvot efter: använt 22.
+I1: 17 matcher (prio 1)
+E0: 13 matcher (prio 1)
+SP1: 15 matcher (prio 1)
+F1: 8 matcher (prio 1)
+P1: 4 matcher (prio 1)
+N1: väntar – dagens krediter är slut (40 använt, prio 2).
+D1: väntar – dagens krediter är slut (40 använt, prio 2).
+Kvot efter: använt 40.
